@@ -1853,8 +1853,8 @@ $$('.js-email-view').forEach(s=>s.textContent=CONFIG.EMAIL);
 /* header state */
 const hdr=$('.header');addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10),{passive:true});
 
-/* Meta Pixel (loads only if ID set) */
-if(CONFIG.META_PIXEL_ID){
+/* Meta Pixel (loads only if ID set; never on local test copies, so tests don't pollute ad stats) */
+if(CONFIG.META_PIXEL_ID && location.protocol!=='file:' && !/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)){
   // fbq navbati darhol yaratiladi (hodisalar yo‘qolmaydi), fbevents.js esa sahifa yuklangandan keyin
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];const go=()=>{t=b.createElement(e);t.async=!0;t.src=v;b.head.appendChild(t)};if(b.readyState==='complete')setTimeout(go,0);else addEventListener('load',()=>setTimeout(go,0))}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init',CONFIG.META_PIXEL_ID);fbq('track','PageView');
