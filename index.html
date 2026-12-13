@@ -1806,13 +1806,15 @@ $('#leadForm').addEventListener('submit',async e=>{
     if(CONFIG.ENDPOINT){
       const r=await fetch(CONFIG.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       if(!r.ok)throw new Error('HTTP '+r.status);
-      let j={};try{j=await r.json()}catch(_){}
-      if(j&&j.ok===false)throw new Error(j.error||'rejected');
+      let j=null;try{j=await r.json()}catch(_){}
+      // faqat skript aniq "ok:true" desa — qabul qilindi. Boshqa har qanday javob (xato sahifa, bo'sh) — xato.
+      if(!j||j.ok!==true)throw new Error((j&&j.error)||'bad_response');
+      try{localStorage.setItem('sm_last',JSON.stringify({phone,t:Date.now(),id}))}catch(_){}
     }else{console.warn('[SOF METAL] DEMO: CONFIG.ENDPOINT bo‘sh — ariza yuborilmadi.',payload)}
-    try{localStorage.setItem('sm_last',JSON.stringify({phone,t:Date.now(),id}))}catch(_){}
     track('track','Lead',{content_name:payload.products,content_category:payload.volume},{eventID:id});
     showOk({id,name,phone,method});
   }catch(ex){
+    console.error('[SOF METAL] lead send failed:',ex&&ex.message);
     err(`${t('e_net')} ${CONFIG.PHONE_VIEW}`);
   }finally{btn.disabled=false;btn.innerHTML=old}
 });
