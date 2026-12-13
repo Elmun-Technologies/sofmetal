@@ -1,14 +1,20 @@
 /**
- * SOFMETAL — arizalarni qabul qilish (Google Apps Script Web App)
- * Ariza  ->  Google Sheets (jadval)  +  Telegram (menejerlar guruhi)
+ * SOF METAL — arizalarni qabul qilish (Google Apps Script Web App)
  *
- * Bot token kod ichida emas, Script Properties'da saqlanadi (xavfsiz):
- *   TG_TOKEN    — @BotFather bergan token
- *   TG_CHAT_ID  — menejerlar guruhi ID si (masalan: -1001234567890)
+ *   Saytdagi ariza  ->  Telegram guruh (menejerlar)  +  Google Sheets (zaxira jadval, ixtiyoriy)
+ *
+ * Sozlash tartibi — README.md, "Arizalarni Telegram guruhga ulash" bo‘limi.
+ *
+ * Script Properties (Loyiha sozlamalari → Script properties):
+ *   TG_TOKEN    — @BotFather bergan bot token (majburiy)
+ *   TG_CHAT_ID  — guruh ID si, masalan -1001234567890 (findChatId() o‘zi yozib qo‘yadi)
+ *
+ * Skriptni Google Sheets ichidan oching (Kengaytmalar → Apps Script) — shunda har bir ariza
+ * "Leads" varag‘iga ham yoziladi. Jadvalsiz ham ishlaydi: unda arizalar faqat Telegram'ga boradi.
  */
 
 const SHEET_NAME = 'Leads';
-const DUP_MINUTES = 30; // shu raqamdan 30 daqiqa ichida takroriy ariza — Telegram'ga qayta yuborilmaydi
+const DUP_MINUTES = 30; // shu raqamdan 30 daqiqa ichida qayta kelgan ariza Telegram'ga yuborilmaydi
 
 const COLUMNS = [
   ['id', 'Заявка'], ['created_tashkent', 'Время (Ташкент)'], ['name', 'Имя'], ['phone', 'Телефон'],
@@ -18,8 +24,10 @@ const COLUMNS = [
   ['utm_source', 'utm_source'], ['utm_medium', 'utm_medium'], ['utm_campaign', 'utm_campaign'],
   ['utm_content', 'utm_content'], ['utm_term', 'utm_term'], ['fbclid', 'fbclid'], ['fbp', 'fbp'], ['fbc', 'fbc'],
   ['fill_seconds', 'Заполнял (сек)'], ['page', 'Страница'], ['referrer', 'Referrer'], ['user_agent', 'User-Agent'],
-  ['status', 'Статус']
+  ['status', 'Статус'], ['telegram', 'Telegram']
 ];
+
+/* ============================ WEB APP ============================ */
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -27,21 +35,26 @@ function doPost(e) {
   try {
     const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
 
-    // minimal server-side validation
+    // server-side validation (sayt ham tekshiradi, bu — ikkinchi himoya)
     const phone = String(data.phone || '');
     if (!/^\+998\d{9}$/.test(phone) || !String(data.name || '').trim()) {
       return json({ ok: false, error: 'invalid' });
     }
 
-    const sh = getSheet();
-    const isDup = isDuplicate(sh, phone);
+    const isDup = isDuplicate(phone);
     data.status = isDup ? 'Дубль' : 'Новая';
 
-    sh.appendRow(COLUMNS.map(c => clean(data[c[0]])));
-    if (!isDup) notifyTelegram(data);
+    let tg = 'skip (дубль)';
+    if (!isDup) tg = notifyTelegram(data);
+    data.telegram = tg;
 
+    const saved = saveToSheet(data);
+
+    // Telegram ham, jadval ham ishlamasa — saytga xato qaytaramiz (mijoz telefon raqamini ko‘radi)
+    if (!isDup && tg !== 'ok' && !saved) return json({ ok: false, error: 'delivery_failed' });
     return json({ ok: true, id: data.id });
   } catch (err) {
+    console.error(err);
     return json({ ok: false, error: String(err) });
   } finally {
     lock.releaseLock();
@@ -52,8 +65,73 @@ function doGet() {
   return json({ ok: true, service: 'sofmetal-leads' });
 }
 
+/* ============================ TELEGRAM ============================ */
+
+/** Arizani guruhga yuboradi. 'ok' yoki xato matnini qaytaradi. */
+function notifyTelegram(d) {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty('TG_TOKEN');
+  const chat = props.getProperty('TG_CHAT_ID');
+  if (!token || !chat) return 'not configured';
+
+  const pretty = String(d.phone).replace(/^\+998(\d{2})(\d{3})(\d{2})(\d{2})$/, '+998 $1 $2 $3 $4');
+  const utm = [d.utm_source, d.utm_campaign, d.utm_content].filter(Boolean).join(' / ');
+  const big = /20–100|Более 100/.test(d.volume || '');
+  const lines = [
+    `${big ? '🔥' : '🟢'} <b>Новая заявка ${esc(d.id)}</b>${d.work_time === 'нет' ? '  🌙 нерабочее время' : ''}`,
+    big ? '<b>КРУПНЫЙ ОБЪЁМ — позвонить в первую очередь</b>' : null,
+    '',
+    `👤 <b>${esc(d.name)}</b>${d.company ? ' · ' + esc(d.company) : ''}`,
+    `📞 ${esc(pretty)} · ${esc(d.contact_method)}`,   // Telegram raqamni o‘zi bosiladigan qiladi
+    '',
+    `🧱 <b>Что нужно:</b> ${esc(d.products)}`,
+    `⚖️ <b>Объём:</b> ${esc(d.volume)}`,
+    `⏱ <b>Когда:</b> ${esc(d.timing)}`,
+    `🚚 <b>Получение:</b> ${esc(d.delivery)}`,
+    `🏢 <b>Клиент:</b> ${esc(d.client_type)}`,
+    d.comment ? `💬 <b>Комментарий:</b> ${esc(d.comment)}` : null,
+    d.calc ? `🧮 ${esc(d.calc)}` : null,
+    '',
+    `🌐 ${esc(d.lang)} · кнопка: ${esc(d.source)}${d.quick_form === 'да' ? ' · быстрая форма' : ''}`,
+    utm ? `📣 ${esc(utm)}` : null,
+    `🕒 ${esc(d.created_tashkent)} · заполнял ${esc(d.fill_seconds)} сек`
+  ].filter(l => l !== null);
+
+  const body = {
+    chat_id: chat,
+    text: lines.join('\n'),
+    parse_mode: 'HTML',
+    disable_web_page_preview: true,
+    // "Написать в Telegram" — mijozning Telegram'ini raqam orqali ochadi
+    reply_markup: { inline_keyboard: [[{ text: '✈️ Написать в Telegram', url: 'https://t.me/' + d.phone }]] }
+  };
+
+  let res = tgCall(token, 'sendMessage', body);
+  if (!res.ok) {
+    // zaxira: formatlashsiz va tugmasiz oddiy matn
+    console.warn('Telegram HTML send failed: ' + res.description);
+    res = tgCall(token, 'sendMessage', { chat_id: chat, text: lines.join('\n').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') });
+  }
+  return res.ok ? 'ok' : ('error: ' + res.description);
+}
+
+function tgCall(token, method, body) {
+  try {
+    const r = UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/${method}`, {
+      method: 'post', contentType: 'application/json', payload: JSON.stringify(body), muteHttpExceptions: true
+    });
+    return JSON.parse(r.getContentText());
+  } catch (err) {
+    return { ok: false, description: String(err) };
+  }
+}
+
+/* ============================ SHEET (ixtiyoriy) ============================ */
+
 function getSheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let ss = null;
+  try { ss = SpreadsheetApp.getActiveSpreadsheet(); } catch (_) {}
+  if (!ss) return null;
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) sh = ss.insertSheet(SHEET_NAME);
   if (sh.getLastRow() === 0) {
@@ -64,67 +142,71 @@ function getSheet() {
   return sh;
 }
 
-function isDuplicate(sh, phone) {
-  const last = sh.getLastRow();
-  if (last < 2) return false;
-  const from = Math.max(2, last - 200);
-  const phoneCol = COLUMNS.findIndex(c => c[0] === 'phone') + 1;
-  const rows = sh.getRange(from, 1, last - from + 1, phoneCol).getValues();
-  const now = Date.now();
-  return rows.some(r => {
-    if (String(r[phoneCol - 1]) !== phone) return false;
-    const m = String(r[1]).match(/^(\d{2})\.(\d{2})\.(\d{4}) (\d{2}):(\d{2})$/);
-    if (!m) return false;
-    const t = new Date(`${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}:00+05:00`).getTime();
-    return now - t < DUP_MINUTES * 60000;
-  });
+function saveToSheet(d) {
+  try {
+    const sh = getSheet();
+    if (!sh) return false;
+    sh.appendRow(COLUMNS.map(c => clean(d[c[0]])));
+    return true;
+  } catch (err) {
+    console.error('Sheet write failed: ' + err);
+    return false;
+  }
 }
 
-function notifyTelegram(d) {
-  const props = PropertiesService.getScriptProperties();
-  const token = props.getProperty('TG_TOKEN');
-  const chat = props.getProperty('TG_CHAT_ID');
-  if (!token || !chat) return;
-
-  const pretty = d.phone.replace(/^\+998(\d{2})(\d{3})(\d{2})(\d{2})$/, '+998 $1 $2-$3-$4');
-  const utm = [d.utm_source, d.utm_campaign, d.utm_content].filter(Boolean).join(' / ');
-  const lines = [
-    `🟢 <b>Новая заявка ${esc(d.id)}</b>${d.work_time === 'нет' ? '  🌙 нерабочее время' : ''}`,
-    /20–100|Более 100/.test(d.volume || '') ? '🔥 <b>КРУПНЫЙ ОБЪЁМ — позвонить в первую очередь</b>' : null,
-    '',
-    `👤 <b>${esc(d.name)}</b>`,
-    `📞 <a href="tel:${esc(d.phone)}">${esc(pretty)}</a> · ${esc(d.contact_method)}`,
-    '',
-    `🧱 <b>Что нужно:</b> ${esc(d.products)}`,
-    `⚖️ <b>Объём:</b> ${esc(d.volume)}`,
-    `⏱ <b>Когда:</b> ${esc(d.timing)}`,
-    `🚚 <b>Получение:</b> ${esc(d.delivery)}`,
-    `🏢 <b>Клиент:</b> ${esc(d.client_type)}${d.company ? ' · ' + esc(d.company) : ''}`,
-    d.comment ? `💬 <b>Комментарий:</b> ${esc(d.comment)}` : null,
-    d.calc ? `🧮 ${esc(d.calc)}` : null,
-    '',
-    `🌐 Язык: ${esc(d.lang)} · кнопка: ${esc(d.source)}${d.quick_form === 'да' ? ' · быстрая форма' : ''}`,
-    utm ? `📣 ${esc(utm)}` : null,
-    `🕒 ${esc(d.created_tashkent)} · заполнял ${esc(d.fill_seconds)} сек`
-  ].filter(l => l !== null);
-
-  UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: 'post',
-    contentType: 'application/json',
-    payload: JSON.stringify({ chat_id: chat, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true }),
-    muteHttpExceptions: true
-  });
+/** Takroriy ariza: shu raqam oxirgi DUP_MINUTES daqiqada kelganmi (CacheService — tez, jadvalsiz ishlaydi) */
+function isDuplicate(phone) {
+  const cache = CacheService.getScriptCache();
+  const key = 'lead_' + phone;
+  if (cache.get(key)) return true;
+  cache.put(key, '1', DUP_MINUTES * 60);
+  return false;
 }
 
-/** Sozlamani tekshirish: Apps Script muharririda shu funksiyani ishga tushiring */
+/* ============================ SOZLASH YORDAMCHILARI ============================ */
+
+/**
+ * 1) Botni guruhga qo‘shing va guruhga /start yozing.
+ * 2) Shu funksiyani ishga tushiring (▶ Run). Guruh ID si topilsa — TG_CHAT_ID ga o‘zi yoziladi.
+ *    Natija pastdagi "Execution log" oynasida ko‘rinadi.
+ */
+function findChatId() {
+  const token = PropertiesService.getScriptProperties().getProperty('TG_TOKEN');
+  if (!token) throw new Error('Avval Script properties ga TG_TOKEN qo‘shing');
+  const res = tgCall(token, 'getUpdates', {});
+  if (!res.ok) throw new Error('Telegram: ' + res.description);
+  const chats = {};
+  (res.result || []).forEach(u => {
+    const m = u.message || u.my_chat_member || u.channel_post || u.edited_message;
+    if (m && m.chat) chats[m.chat.id] = { id: m.chat.id, title: m.chat.title || m.chat.username || m.chat.first_name, type: m.chat.type };
+  });
+  const list = Object.values(chats);
+  list.forEach(c => console.log(`${c.type}: "${c.title}" → ${c.id}`));
+  const groups = list.filter(c => c.type === 'group' || c.type === 'supergroup');
+  if (groups.length === 1) {
+    PropertiesService.getScriptProperties().setProperty('TG_CHAT_ID', String(groups[0].id));
+    console.log(`✅ TG_CHAT_ID saqlandi: ${groups[0].id} ("${groups[0].title}"). Endi testTelegram() ni ishga tushiring.`);
+  } else if (!groups.length) {
+    console.log('Guruh topilmadi. Botni guruhga qo‘shib, guruhga /start yozing va qayta ishga tushiring.');
+  } else {
+    console.log('Bir nechta guruh topildi — kerakli ID ni TG_CHAT_ID ga qo‘lda yozing.');
+  }
+}
+
+/** Sinov arizasi: guruhga test xabar keladi (va jadval bo‘lsa — qator qo‘shiladi). */
 function testTelegram() {
-  notifyTelegram({
+  const d = {
     id: 'SM-TEST', name: 'Test', phone: '+998901112233', contact_method: 'Звонок',
-    products: 'Арматура, Профнастил', volume: '1–5 тонн', timing: 'На этой неделе',
+    products: 'Арматура, Профнастил', volume: '20–100 тонн', timing: 'На этой неделе',
     delivery: 'Доставка на объект', client_type: 'Юрлицо', company: 'Test MChJ', comment: 'Тестовая заявка',
-    lang: 'UZ', source: 'test', created_tashkent: 'now', fill_seconds: 42, work_time: 'да'
-  });
+    lang: 'UZ', source: 'test', created_tashkent: Utilities.formatDate(new Date(), 'Asia/Tashkent', 'dd.MM.yyyy HH:mm'),
+    fill_seconds: 42, work_time: 'да', status: 'Тест'
+  };
+  d.telegram = notifyTelegram(d);
+  console.log('Telegram: ' + d.telegram + ' · Sheet: ' + (saveToSheet(d) ? 'ok' : 'yo‘q (skript jadvalga bog‘lanmagan)'));
 }
+
+/* ============================ UTIL ============================ */
 
 function clean(v) {
   if (v === undefined || v === null) return '';

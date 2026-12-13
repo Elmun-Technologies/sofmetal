@@ -281,18 +281,6 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .calc-note{font-size:13px;color:var(--muted)}
 
-/* faq */
-.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,80px)}
-.faq-l h2{font-size:clamp(38px,4.4vw,72px);margin-top:16px}
-.faq-l p{color:#757575;margin-top:20px;max-width:380px}
-.faq-list{display:flex;flex-direction:column;gap:10px}
-.faq details{background:#fff;border-radius:28px;padding:0 26px;transition:background .2s}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:clamp(17px,1.4vw,21px);font-weight:500;letter-spacing:-.02em}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--panel);display:grid;place-items:center;transition:transform .3s var(--ease),background .3s}
-.faq summary i svg{width:16px;height:16px}
-.faq details[open] summary i{transform:rotate(45deg);background:var(--ink);color:#fff}
-.faq details p{padding:0 50px 24px 0;color:#6f6f6f;line-height:1.55}
 
 /* final */
 .final{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--gap);position:relative}
@@ -487,7 +475,7 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
   .hero{grid-template-columns:1fr}
   .hero-left{min-height:auto}
   .hero-right{min-height:460px}
-  .about,.about-main,.calc,.faq,.event,.geo,.b2b{grid-template-columns:1fr}
+  .about,.about-main,.calc,.event,.geo,.b2b{grid-template-columns:1fr}
   .ev-photo{min-height:auto;aspect-ratio:4/3}
   .b2b-vis{min-height:420px}
   .final{grid-template-columns:1fr 1fr}
@@ -610,14 +598,11 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
   .step-n{font-size:44px}
   .proc-foot .btn{width:100%}
 
-  .calc-l h2,.faq-l h2{font-size:clamp(30px,8.6vw,38px)}
+  .calc-l h2{font-size:clamp(30px,8.6vw,38px)}
   .calc-res b{font-size:20px}
   .calc-res .big b{font-size:40px}
   .calc-r{padding:18px}
   .diam button{min-width:52px;height:42px;padding:0 12px}
-  .faq summary{font-size:16.5px;padding:18px 0}
-  .faq details{padding:0 18px;border-radius:22px}
-  .faq details p{padding-right:0;font-size:15px}
 
   .final{grid-template-columns:1fr}
   .final > div{min-height:auto}
@@ -723,7 +708,6 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
       <a href="#geo" data-i18n="nav_geo">Geografiya</a>
       <a href="#b2b" data-i18n="nav_b2b">Quruvchilarga</a>
       <a href="#calc" data-i18n="nav_calc">Kalkulyator</a>
-      <a href="#faq" data-i18n="nav_faq">Savollar</a>
       <a href="#contacts" data-i18n="nav_contacts">Kontaktlar</a>
     </nav>
     <div class="h-right">
@@ -985,19 +969,6 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section panel" id="faq" aria-labelledby="faq-h">
-    <div class="faq">
-      <div class="faq-l">
-        <span class="kicker" data-i18n="faq_kicker">Savollar</span>
-        <h2 id="faq-h" data-i18n-html="faq_title"></h2>
-        <p data-i18n="faq_text"></p>
-        <a class="btn btn-dark js-phone-link" style="margin-top:26px" href="tel:+998781137999" data-track="call_faq"><span class="js-phone-view">+998 78 113 79 99</span></a>
-      </div>
-      <div class="faq-list" id="faqList"></div>
-    </div>
-  </section>
-
   <!-- FINAL -->
   <section class="section final" id="contacts" aria-label="Kontaktlar">
     <div class="f-photo"><svg id="finalPipes" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><img class="slot-img" src="img/final.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
@@ -1248,7 +1219,7 @@ uz:{
   s_tip:'Qo‘ng‘iroq qilganingizda ariza raqamini ayting — {id}. Menejer arizangizni darhol topadi.',
   meta_title:'SOF METAL — metall prokat Toshkentda: armatura, truba, list, profnastil',
   meta_desc:'SOF METAL — Toshkentdagi metall prokat ombori. 1200+ nomenklatura, GOST va TU sertifikatlari, O‘zbekiston bo‘ylab yetkazib berish.',
-  nav_catalog:'Katalog',nav_why:'Afzalliklar',nav_process:'Qanday ishlaymiz',nav_calc:'Kalkulyator',nav_faq:'Savollar',nav_contacts:'Kontaktlar',
+  nav_catalog:'Katalog',nav_why:'Afzalliklar',nav_process:'Qanday ishlaymiz',nav_calc:'Kalkulyator',nav_contacts:'Kontaktlar',
   cta_price:'Narx so‘rash',
   hero_btn_primary:'Narxni bilish',hero_btn_secondary:'Katalogni ko‘rish',
   hero_note:'Yuridik va jismoniy shaxslar uchun · ulgurji va chakana',
@@ -1305,18 +1276,6 @@ uz:{
   calc_d:'Diametr, mm',calc_n:'Soni, dona',calc_len:'Bitta armatura uzunligi, m',
   calc_btn:'Shu hajmga narx olish',
   calc_note:'Hisob GOST 5781 bo‘yicha nazariy vaznga asoslangan. Haqiqiy vazn biroz farq qilishi mumkin.',
-  faq_kicker:'Savollar',faq_title:'Ko‘p beriladigan<br>savollar',
-  faq_text:'Javob topmadingizmi? Qo‘ng‘iroq qiling — menejer ish vaqtida maslahat beradi.',
-  faq:[
-    ['Katta hajmlarni (100 tonnadan ortiq) yetkazib bera olasizmi?','Ha — katta hajmlar asosiy yo‘nalishimiz. Smeta yoki ro‘yxatni yuboring: menejer hajm, narx va obyekt grafigi bo‘yicha partiyalarga bo‘lib yetkazishni kelishadi.'],
-    ['Yuridik shaxslar uchun qanday hujjatlar beriladi?','Shartnoma, hisob-faktura va har bir partiyaga GOST/TU sifat sertifikatlari.'],
-    ['Jismoniy shaxslarga sotasizmi?','Ha. Yuridik va jismoniy shaxslar bilan ulgurji va chakana ishlaymiz.'],
-    ['Yetkazib berish bormi?','Ha — Toshkent, butun O‘zbekiston va MDH davlatlari bo‘ylab. Narx manzil va hajmga bog‘liq, menejer hisoblab beradi.'],
-    ['Sertifikat berasizmi?','Har bir partiya GOST va TU standartlariga mos sifat sertifikatlari bilan yetkaziladi.'],
-    ['Qancha tez jo‘natasiz?','Mablag‘ hisob raqamga tushgan kuni yoki siz uchun qulay istalgan kunda. Mashinaga yuklash — 30 daqiqadan 1 soatgacha.'],
-    ['Narxni qanday bilsam bo‘ladi?','Ariza qoldiring yoki qo‘ng‘iroq qiling. Metall narxi tez o‘zgaradi, shuning uchun menejer ro‘yxatingiz bo‘yicha kunlik narxni aytadi.'],
-    ['Ombor qayerda joylashgan?','Toshkent, Yangihayot tumani, mo‘ljal — Yangihayot texnoparki. Ish vaqti: Dushanba–Shanba, 9:00–19:00.']
-  ],
   final_a:'Bitta<br>ariza',final_b:'butun<br>obyekt<br>uchun',
   contact_title:'aloqadamiz.',
   contact_hours:'Du–Sha · 9:00–19:00',
@@ -1391,7 +1350,7 @@ ru:{
   s_tip:'При звонке назовите номер заявки — {id}. Менеджер сразу найдёт вашу заявку.',
   meta_title:'SOF METAL — металлопрокат в Ташкенте: арматура, трубы, лист, профнастил',
   meta_desc:'SOF METAL — склад металлопроката в Ташкенте. 1200+ наименований, сертификаты ГОСТ и ТУ, доставка по Узбекистану.',
-  nav_catalog:'Каталог',nav_why:'Преимущества',nav_process:'Как работаем',nav_calc:'Калькулятор',nav_faq:'Вопросы',nav_contacts:'Контакты',
+  nav_catalog:'Каталог',nav_why:'Преимущества',nav_process:'Как работаем',nav_calc:'Калькулятор',nav_contacts:'Контакты',
   cta_price:'Узнать цену',
   hero_btn_primary:'Узнать цену',hero_btn_secondary:'Смотреть каталог',
   hero_note:'Для юрлиц и физлиц · опт и розница',
@@ -1448,18 +1407,6 @@ ru:{
   calc_d:'Диаметр, мм',calc_n:'Количество, шт',calc_len:'Длина одного прутка, м',
   calc_btn:'Получить цену на этот объём',
   calc_note:'Расчёт по теоретической массе ГОСТ 5781. Фактический вес может немного отличаться.',
-  faq_kicker:'Вопросы',faq_title:'Частые<br>вопросы',
-  faq_text:'Не нашли ответ? Позвоните — менеджер проконсультирует в рабочее время.',
-  faq:[
-    ['Можете поставить крупный объём (более 100 тонн)?','Да — крупные объёмы наше основное направление. Пришлите смету или список: менеджер согласует объём, цену и поставку партиями по графику объекта.'],
-    ['Какие документы для юрлиц?','Договор, счёт-фактура и сертификаты качества ГОСТ/ТУ на каждую партию.'],
-    ['Продаёте физическим лицам?','Да. Работаем с юридическими и физическими лицами, оптом и в розницу.'],
-    ['Есть доставка?','Да — по Ташкенту, всему Узбекистану и странам СНГ. Стоимость зависит от адреса и объёма, менеджер рассчитает.'],
-    ['Даёте сертификаты?','Каждая партия поставляется с сертификатами качества, соответствующими ГОСТ и ТУ.'],
-    ['Как быстро отгружаете?','В день поступления средств на расчётный счёт или в любой удобный для вас день. Загрузка машины — от 30 минут до часа.'],
-    ['Как узнать цену?','Оставьте заявку или позвоните. Цены на металл меняются быстро, поэтому менеджер назовёт актуальную цену по вашему списку.'],
-    ['Где находится склад?','Ташкент, Янгихаётский район, ориентир — Янгихаётский технопарк. Режим работы: Пн–Сб, 9:00–19:00.']
-  ],
   final_a:'Одна<br>заявка',final_b:'на весь<br>объект',
   contact_title:'на связи.',
   contact_hours:'Пн–Сб · 9:00–19:00',
@@ -1641,11 +1588,6 @@ function renderLive(){
   l.classList.toggle('on',on);$('span',l).textContent=on?t('live_on'):t('live_off').replace('{when}',nextOpenLabel());
 }
 function renderWho(){const w=$('#whoPills');w.innerHTML='';t('who_pills').forEach(x=>{const s=document.createElement('span');s.textContent=x;w.appendChild(s)})}
-function renderFaq(){
-  const l=$('#faqList');l.innerHTML='';
-  t('faq').forEach((q,i)=>{const d=document.createElement('details');if(i===0)d.open=true;
-    d.innerHTML=`<summary>${q[0]}<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>${q[1]}</p>`;l.appendChild(d)});
-}
 function optButtons(container,list,name,multi){
   const c=$(container);const prev=new Set($$('[aria-pressed="true"]',c).map(b=>b.dataset.v));c.innerHTML='';
   list.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.v=o[0];b.dataset.name=name;
@@ -1675,7 +1617,7 @@ function applyLang(lang){
   document.title=t('meta_title');
   $('meta[name="description"]').setAttribute('content',t('meta_desc'));
   $$('[data-i18n-alt]').forEach(n=>{n.alt=t(n.dataset.i18nAlt)});
-  renderCatalog();renderMarquee();renderPile();renderWho();renderFaq();renderModalOpts();renderClients();renderRegions();renderB2B();renderLive();
+  renderCatalog();renderMarquee();renderPile();renderWho();renderModalOpts();renderClients();renderRegions();renderB2B();renderLive();
   $('#fCompany').hidden=!sel('#optClient').includes('legal');
   updateStepNo();calc();observe();
   if(okState) fillOk(okState);

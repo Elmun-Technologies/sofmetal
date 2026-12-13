@@ -1,24 +1,45 @@
-# SOFMETAL — lid yig‘uvchi landing (UZ / RU)
+# SOF METAL — lid yig‘uvchi landing (UZ / RU)
 
 Fayllar:
 - `index.html` — landing sahifasining o‘zi. Bitta fayl, server kerak emas: istalgan hostingga yuklash mumkin.
-- `google-apps-script.gs` — arizalarni qabul qiladi, Google Sheets jadvaliga yozadi va menejerlarning Telegram guruhiga yuboradi.
+- `google-apps-script.gs` — arizalarni qabul qiladi, menejerlarning Telegram guruhiga yuboradi va Google Sheets jadvaliga zaxira sifatida yozadi.
 
-## 1. Arizalarni Telegram + Google Sheets'ga ulash (10 daqiqa)
+## 1. Arizalarni Telegram guruhga ulash (10 daqiqa)
 
-1. @BotFather orqali bot yarating va tokenini oling. Botni menejerlar guruhiga qo‘shing.
-2. Guruh ID sini oling. Masalan, guruhga @getidsbot ni qo‘shing: ID `-100…` ko‘rinishida bo‘ladi.
-3. Yangi Google Sheet oching → **Kengaytmalar → Apps Script**. `google-apps-script.gs` matnini to‘liq qo‘ying.
-4. **Project Settings → Script properties** bo‘limiga ikkita qiymat qo‘shing:
+Ariza saytdan Google Apps Script'ga, u yerdan menejerlarning Telegram guruhiga boradi. Google Sheets jadvali zaxira arxiv bo‘lib xizmat qiladi.
+
+**A. Telegram bot va guruh**
+1. Telegram'da **@BotFather** → `/newbot` → bot nomini kiriting. Berilgan **token**ni saqlab qo‘ying.
+2. Menejerlar guruhini oching (yoki mavjudini oling) va botni guruhga **a’zo qilib qo‘shing**.
+3. Guruhga `/start` deb yozing. Bu kerak: shu xabar orqali skript guruh ID'sini topadi.
+
+**B. Google Apps Script**
+4. Yangi **Google Sheet** yarating, nomi masalan «SOF METAL — Arizalar». So‘ng **Kengaytmalar → Apps Script** ni oching.
+5. Ochilgan `Code.gs` ichidagi hamma narsani o‘chirib, `google-apps-script.gs` matnini to‘liq joylang → **Save**.
+6. Chap menyuda ⚙️ **Project Settings → Script properties → Add script property**:
    - `TG_TOKEN` = bot tokeni
-   - `TG_CHAT_ID` = guruh ID si
-5. Muharrirda `testTelegram` funksiyasini ishga tushiring. Ruxsat so‘raladi — bering. Guruhga test xabar kelishi kerak.
-6. **Deploy → New deployment → Web app**:
+7. Muharrirda tepadagi ro‘yxatdan **`findChatId`** ni tanlab, **▶ Run** bosing:
+   - birinchi marta Google ruxsat so‘raydi: **Advanced → Go to … (unsafe) → Allow**;
+   - guruh topilsa, `TG_CHAT_ID` avtomatik saqlanadi. Bu "Execution log" da ko‘rinadi.
+8. **`testTelegram`** ni tanlab **▶ Run** bosing. Guruhga 🔥 test ariza kelishi va jadvalda «Leads» varag‘i paydo bo‘lishi kerak.
+
+**C. Web App sifatida chiqarish**
+9. O‘ng tepada **Deploy → New deployment** → ⚙️ turi: **Web app**:
    - Execute as: **Me**
    - Who has access: **Anyone**
-7. Berilgan URL ni (`https://script.google.com/macros/s/…/exec`) `index.html` ichidagi `CONFIG.ENDPOINT` ga qo‘ying.
+10. **Deploy** → berilgan URL ni nusxalang (`https://script.google.com/macros/s/…/exec`).
+11. URL ni `index.html` ichidagi `CONFIG.ENDPOINT` ga qo‘ying (yoki menga yuboring — qo‘yib, GitHub'ga push qilaman).
 
-> `ENDPOINT` bo‘sh tursa, sahifa DEMO rejimida ishlaydi: forma "yuborildi" deb ko‘rsatadi, lekin ariza hech qayerga ketmaydi. Reklamani yoqishdan oldin albatta ulang va bitta test ariza yuborib ko‘ring.
+> Skript kodini keyin o‘zgartirsangiz: **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**. Shunda URL o‘zgarmaydi.
+
+**Guruhga keladigan xabar:**
+- ariza raqami, mijoz ismi va kompaniyasi, telefon (Telegram'da bosiladigan bo‘ladi);
+- nima kerak, hajm, muddat, yetkazish, izoh, reklama manbasi (utm);
+- «✈️ Написать в Telegram» tugmasi: mijozning Telegram'ini raqami orqali ochadi;
+- 20+ tonnalik arizalar **🔥 КРУПНЫЙ ОБЪЁМ** belgisi bilan keladi;
+- bir raqamdan 30 daqiqa ichida kelgan takroriy ariza guruhga qayta yuborilmaydi (jadvalga «Дубль» deb yoziladi).
+
+> `ENDPOINT` bo‘sh tursa, sahifa DEMO rejimida ishlaydi: forma "yuborildi" deydi, lekin ariza hech qayerga ketmaydi. Reklamani yoqishdan oldin bitta test ariza yuborib, guruhga kelganini tekshiring.
 
 ## 2. Meta Pixel
 
