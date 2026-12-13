@@ -50,6 +50,9 @@ function doPost(e) {
 
     const saved = saveToSheet(data);
 
+    // raqam faqat ariza haqiqatan yetib borgandan keyin "eslab qolinadi"
+    if (!isDup && (tg === 'ok' || saved)) markSent(phone);
+
     // Telegram ham, jadval ham ishlamasa — saytga xato qaytaramiz (mijoz telefon raqamini ko‘radi)
     if (!isDup && tg !== 'ok' && !saved) return json({ ok: false, error: 'delivery_failed' });
     return json({ ok: true, id: data.id });
@@ -61,8 +64,14 @@ function doPost(e) {
   }
 }
 
+/** Brauzerda /exec havolani ochsangiz — sozlama holati ko'rinadi (token o'zi ko'rsatilmaydi). */
 function doGet() {
-  return json({ ok: true, service: 'sofmetal-leads' });
+  const p = PropertiesService.getScriptProperties();
+  return json({
+    ok: true, service: 'sofmetal-leads', version: 2,
+    tg_token: p.getProperty('TG_TOKEN') ? 'bor' : 'YO‘Q',
+    tg_chat_id: p.getProperty('TG_CHAT_ID') ? 'bor' : 'YO‘Q'
+  });
 }
 
 /* ============================ TELEGRAM ============================ */
@@ -156,11 +165,10 @@ function saveToSheet(d) {
 
 /** Takroriy ariza: shu raqam oxirgi DUP_MINUTES daqiqada kelganmi (CacheService — tez, jadvalsiz ishlaydi) */
 function isDuplicate(phone) {
-  const cache = CacheService.getScriptCache();
-  const key = 'lead_' + phone;
-  if (cache.get(key)) return true;
-  cache.put(key, '1', DUP_MINUTES * 60);
-  return false;
+  return !!CacheService.getScriptCache().get('lead_' + phone);
+}
+function markSent(phone) {
+  CacheService.getScriptCache().put('lead_' + phone, '1', DUP_MINUTES * 60);
 }
 
 /* ============================ SOZLASH YORDAMCHILARI ============================ */
