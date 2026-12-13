@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOF METAL — metall prokat Toshkentda: armatura, truba, list, profnastil</title>
+<meta name="description" content="SOF METAL — Toshkentdagi metall prokat ombori. 1200+ nomenklatura, GOST va TU sertifikatlari, O‘zbekiston bo‘ylab yetkazib berish.">
+<meta name="theme-color" content="#111214">
+<meta property="og:title" content="SOF METAL — metall prokat. Hammasi — bitta yetkazishda">
+<meta property="og:description" content="Armatura, truba, list, profnastil, burchak, shveller, balka. 1200+ nomenklatura omborda.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E0262D'/%3E%3Ctext x='32' y='46' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='32' fill='%23fff' text-anchor='middle'%3EFe%3C/text%3E%3Ctext x='9' y='17' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='11' fill='%23fff'%3E26%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#E6E6E6;
+  --panel:#F3F3F3;
+  --white:#FFFFFF;
+  --ink:#0D0D0D;
+  --ink-2:#2A2A2A;
+  --muted:#8B8B8B;
+  --muted-2:#B4B4B4;
+  --line:#D5D5D5;
+  --red:#E0262D;
+  --red-2:#BF1C23;
+  --yellow:#EEFF1F;
+  --green:#22D65A;
+  --dark:#0E0E0F;
+  --r-xl:44px;
+  --r-lg:32px;
+  --r-md:22px;
+  --pad:clamp(22px,3.4vw,52px);
+  --gap:12px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-size:16px;line-height:1.5;overflow-x:hidden}
+body.lock{overflow:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1480px;margin:0 auto;padding:0 var(--gap)}
+h1,h2,h3{font-weight:400;letter-spacing:-.04em;line-height:.98}
+
+/* ---------- buttons & pills ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:500;font-size:16px;letter-spacing:-.01em;transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#2b2b2b}
+.btn-light{background:#E4E4E4;color:var(--ink)}
+.btn-light:hover{background:#d9d9d9}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:#f0f0f0}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-2)}
+.btn-sm{height:42px;padding:0 18px;font-size:15px}
+.btn .arr{width:18px;height:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;font-size:15px;white-space:nowrap}
+.pill-soft{border:0;background:#EAEAEA}
+.kicker{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.kicker.light{background:#fff;color:var(--ink)}
+.circle-arrow{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#fff;transition:transform .35s var(--ease)}
+.circle-arrow svg{width:26px;height:26px;transition:transform .35s var(--ease)}
+.circle-arrow:hover svg,.card:hover .circle-arrow svg{transform:rotate(45deg)}
+
+/* ---------- header ---------- */
+.header{position:sticky;top:0;z-index:50;padding:10px 0;transition:background .3s,backdrop-filter .3s}
+.header.scrolled{background:rgba(230,230,230,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.header .wrap{display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.03em;padding-left:clamp(4px,1.2vw,20px)}
+.fe{position:relative;width:38px;height:38px;border-radius:9px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;letter-spacing:-.02em;line-height:1;padding-top:5px;flex:none}
+.fe small{position:absolute;left:5px;top:4px;font-size:8.5px;font-weight:600;letter-spacing:0;opacity:.92}
+.fe.sm{width:32px;height:32px;font-size:15px;border-radius:8px}
+.fe.sm small{font-size:7.5px;left:4px;top:3px}
+.nav{display:flex;gap:2px;margin-left:auto;margin-right:auto}
+.nav a{height:40px;display:flex;align-items:center;padding:0 15px;border-radius:999px;font-size:15px;color:var(--ink-2);transition:background .2s}
+.nav a:hover{background:rgba(0,0,0,.06)}
+.h-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav + .h-right{margin-left:0}
+.lang{display:flex;background:#D9D9D9;border-radius:999px;padding:4px;gap:2px}
+.lang button{height:34px;min-width:44px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:600;color:#666;transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.h-phone{font-weight:500;font-size:15px;padding:0 10px;white-space:nowrap}
+.h-call{display:none;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;place-items:center;flex:none}
+.h-call svg{width:19px;height:19px}
+html{-webkit-tap-highlight-color:transparent}
+.hero-bg{display:none;position:absolute!important;inset:0;z-index:0!important;overflow:hidden;border-radius:inherit}
+.hero-bg svg,.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,15,.35) 0%,rgba(12,13,15,.55) 30%,rgba(12,13,15,.9) 58%,#0C0D0F 80%)}
+.client img{width:72%;height:46px;object-fit:contain;opacity:.88;transition:opacity .3s,filter .3s}
+.client:hover img{opacity:1;filter:invert(1)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.marquee-track{animation:none!important}}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.08fr 1fr;gap:var(--gap);margin-top:4px}
+.hero-left{border-radius:var(--r-xl);padding:var(--pad);display:flex;flex-direction:column;min-height:min(820px,calc(100svh - 84px));position:relative;overflow:hidden;color:#fff;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),radial-gradient(120% 80% at 100% 0%,#2A2D33 0%,rgba(42,45,51,0) 60%),linear-gradient(165deg,#1A1C20 0%,#0C0D0F 100%)}
+.hero-left:after{content:"";position:absolute;right:-12%;bottom:-30%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(224,38,45,.22),rgba(224,38,45,0) 65%);pointer-events:none}
+.hero-left > *{position:relative;z-index:1}
+.hero-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kicker.red{background:var(--red);color:#fff}
+.live{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:13px;color:#cfd2d6}
+.live i{width:8px;height:8px;border-radius:50%;background:#7a7f86}
+.live.on i{background:var(--green);box-shadow:0 0 0 0 rgba(34,214,90,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,214,90,.55)}70%{box-shadow:0 0 0 9px rgba(34,214,90,0)}100%{box-shadow:0 0 0 0 rgba(34,214,90,0)}}
+.hero h1{font-size:clamp(38px,4.6vw,78px);margin-top:30px;color:#fff}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero-sub{max-width:580px;margin-top:26px;font-size:clamp(16px,1.2vw,19px);color:#A9ADB3;line-height:1.5}
+.hero-sub b{color:#fff;font-weight:500}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.3);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.btn-ghost svg{width:18px;height:18px}
+.hero-trust small{display:block;font-size:13px;color:#7d8187;margin-bottom:10px}
+.ht-list{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:clamp(16px,1.3vw,20px);font-weight:600;letter-spacing:-.02em;color:#E7E8EA}
+.ht-list span{opacity:.9}
+.hero-left .badge{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero-left .badge-num{background:var(--red)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.hero-bottom{margin-top:auto;padding-top:40px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero-note{font-size:14px;color:var(--muted)}
+.badge{display:flex;align-items:center;gap:18px;background:#fff;border-radius:999px;padding:12px 26px 12px 12px}
+.badge-num{width:78px;height:78px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:600;letter-spacing:-.03em}
+.badge-txt{font-size:16px;font-weight:500;line-height:1.25}
+
+.hero-right{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:540px;background:#1d2024}
+.hero-right svg.pipes{position:absolute;inset:-4%;width:108%;height:108%}
+.hero-img,.slot-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,0) 45%,rgba(10,11,13,.55) 100%);pointer-events:none}
+.fe-big{position:absolute;left:24px;top:24px;z-index:2;width:156px;height:178px;border-radius:24px;background:rgba(224,38,45,.94);color:#fff;padding:14px 16px 14px;display:flex;flex-direction:column;box-shadow:0 24px 50px -20px rgba(140,10,15,.6);transform:rotate(-4deg);transition:transform .5s var(--ease)}
+.fe-big:hover{transform:rotate(0)}
+.fe-big small{font-size:16px;font-weight:600}
+.fe-big b{font-size:76px;font-weight:600;letter-spacing:-.05em;line-height:.9;margin-top:auto}
+.fe-big span{font-size:13px;opacity:.85;margin-top:6px}
+.fe-big em{font-style:normal;font-size:15px;font-weight:500}
+.reeded{position:absolute;top:0;bottom:0;right:0;width:44%;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.24) 0 1.5px,rgba(255,255,255,.04) 1.5px 9px,rgba(0,0,0,.07) 9px 11px,rgba(255,255,255,.10) 11px 15px);
+  backdrop-filter:blur(9px) saturate(1.25) brightness(1.04);-webkit-backdrop-filter:blur(9px) saturate(1.25) brightness(1.04)}
+.hero-pills{position:absolute;top:22px;right:22px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;z-index:2}
+.hero-pills .pill{color:#fff;border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero-chip{position:absolute;left:24px;top:50%;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:500;font-size:15px;box-shadow:0 10px 30px rgba(20,30,50,.12)}
+.hero-chip i{width:30px;height:30px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.hero-chip i svg{width:16px;height:16px}
+.hero-right .circle-arrow{position:absolute;left:24px;bottom:24px;width:96px;height:96px;z-index:2;box-shadow:0 12px 36px rgba(15,25,40,.18)}
+.hero-right .circle-arrow svg{width:34px;height:34px}
+.hero-cap{position:absolute;right:24px;bottom:28px;z-index:2;color:#fff;text-align:right;font-size:14px;line-height:1.3;text-shadow:0 1px 10px rgba(0,0,0,.18)}
+.hero-cap b{display:block;font-size:30px;font-weight:500;letter-spacing:-.03em}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:var(--gap)}
+.stat{background:#fff;border-radius:999px;padding:22px 34px;min-height:136px;display:flex;flex-direction:column;justify-content:space-between}
+.stat-l{font-size:14px;color:var(--muted);font-style:italic;line-height:1.25}
+.stat-v{align-self:flex-end;font-size:clamp(28px,2.6vw,42px);font-weight:600;letter-spacing:-.04em;line-height:1}
+
+/* ---------- sections ---------- */
+.section{margin-top:var(--gap)}
+.panel{background:var(--panel);border-radius:var(--r-xl);padding:var(--pad)}
+.panel.white{background:#fff}
+.panel.dark{background:var(--dark);color:#fff}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);padding:28px 0;margin-bottom:clamp(28px,3vw,44px)}
+.dark .sec-head{border-color:#2a2a2a}
+.sec-head h2{font-size:clamp(38px,5vw,80px);margin-top:16px}
+.sec-num{font-size:clamp(56px,7vw,124px);font-weight:300;letter-spacing:-.05em;line-height:.8}
+.sec-sub{max-width:460px;color:#757575;font-size:17px;line-height:1.45}
+.dark .sec-sub{color:#9a9a9a}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.about-main{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,80px)}
+.about-lead{font-size:clamp(24px,2.3vw,36px);line-height:1.18;letter-spacing:-.025em;text-indent:1.6em}
+.about-text p{color:#727272;font-size:17px;line-height:1.55}
+.about-text p+p{margin-top:16px}
+.who{background:var(--dark);color:#fff;border-radius:var(--r-lg);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:22px;min-height:340px}
+.who-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.who-top small{color:#8d8d8d;font-size:14px}
+.who-num{font-size:clamp(44px,4.6vw,70px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.who hr{border:0;border-top:1.5px solid #2c2c2c}
+.who h3{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.who p{color:#cfcfcf;font-size:16px;max-width:520px}
+.who-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.who-pills span{background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
+.pile{position:relative;border:1.5px solid #BDBDBD;border-radius:var(--r-lg);min-height:340px;overflow:hidden;container-type:inline-size;background:#fff}
+.pile-in{position:absolute;inset:0}
+.pile span{position:absolute;padding:.28em .9em;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font-size:clamp(18px,4.6cqw,34px);letter-spacing:-.02em;white-space:nowrap;transform-origin:center;transition:transform .5s var(--ease)}
+.pile span:hover{transform:rotate(0deg) scale(1.04)!important;z-index:3}
+.pile .dot{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--green);left:56%;bottom:10px}
+.pile-cap{position:absolute;left:24px;top:20px;font-size:14px;color:var(--muted)}
+
+/* marquee */
+.marquee{overflow:hidden;margin-top:var(--gap);padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-track{display:flex;gap:10px;width:max-content;animation:mq 46s linear infinite}
+.marquee.rev .marquee-track{animation-direction:reverse;animation-duration:52s}
+.marquee-item{display:flex;align-items:center;gap:14px;height:76px;padding:0 30px 0 10px;border:1.5px solid #C9C9C9;border-radius:999px;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em;white-space:nowrap;background:rgba(255,255,255,.35)}
+.marquee-item i{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.marquee-item i svg{width:44px;height:44px}
+@keyframes mq{to{transform:translateX(calc(-50% - 5px))}}
+
+/* catalog */
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.card{background:#fff;border-radius:var(--r-lg);padding:12px;display:flex;flex-direction:column;cursor:pointer;transition:transform .45s var(--ease),box-shadow .45s var(--ease);text-align:left}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(0,0,0,.25)}
+.card-vis{position:relative;border-radius:24px;aspect-ratio:16/10;background:radial-gradient(120% 90% at 30% 20%,#FAFBFC 0%,#E9ECF0 55%,#DCE1E7 100%);display:grid;place-items:center;overflow:hidden}
+.card-vis svg.prof{width:62%;height:auto;filter:drop-shadow(0 18px 18px rgba(30,40,60,.22));transition:transform .6s var(--ease)}
+.card:hover .card-vis svg.prof{transform:scale(1.06) rotate(-2deg)}
+.card-no{position:absolute;left:16px;top:14px;font-size:14px;color:#7c8590;font-weight:500}
+.card-vis .circle-arrow{position:absolute;right:12px;top:12px;width:44px;height:44px;background:rgba(255,255,255,.85)}
+.card-vis .circle-arrow svg{width:18px;height:18px}
+.card-body{padding:18px 12px 8px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:clamp(24px,2vw,30px);letter-spacing:-.03em}
+.card p{color:#7a7a7a;font-size:15.5px;line-height:1.45;margin-top:10px}
+.card .card-cta{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px}
+.card .card-cta span{border-bottom:1.5px solid currentColor;line-height:1.3}
+.card-more{grid-column:1/-1;background:var(--red);color:#fff;border-radius:var(--r-lg);padding:clamp(26px,3vw,44px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.card-more h3{font-size:clamp(30px,3.4vw,54px);max-width:620px}
+.card-more p{color:rgba(255,255,255,.82);max-width:520px;margin-top:14px;font-size:17px}
+
+/* compare */
+.compare{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-xl);overflow:hidden}
+.cmp-col{padding:clamp(28px,4vw,64px);padding-top:clamp(100px,10vw,150px)}
+.cmp-col.l{background:#F3F3F3}
+.cmp-col.r{background:#E3E0CC}
+.cmp-tag{display:inline-block;padding:10px 18px;border-radius:14px;font-size:clamp(20px,1.8vw,28px);font-weight:500;letter-spacing:-.02em;margin-bottom:26px}
+.cmp-col.l .cmp-tag{background:#CFCFCF}
+.cmp-col.r .cmp-tag{background:var(--ink);color:#fff}
+.cmp-col ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.cmp-col li{display:flex;gap:14px;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.02em;line-height:1.25}
+.cmp-col li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor;margin-top:.5em}
+.cmp-col.l li{color:#6d6d6d}
+.sticker{position:absolute;left:50%;top:clamp(18px,3vw,36px);transform:translateX(-50%) rotate(-9deg);background:var(--red);color:#fff;font-size:clamp(28px,4vw,66px);letter-spacing:-.04em;padding:.12em .55em .22em;border-radius:.42em;z-index:2;white-space:nowrap;box-shadow:0 20px 40px -18px rgba(224,38,45,.5)}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:var(--gap)}
+.value{border:1.5px solid #D2D2D2;border-radius:var(--r-lg);padding:clamp(22px,2.4vw,34px);display:flex;flex-direction:column;gap:56px;background:#fff;min-height:260px}
+.value h3{font-size:clamp(22px,1.8vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.08}
+.value p{color:#7a7a7a;font-size:15.5px;line-height:1.5;margin-top:auto}
+.value .v-ico{width:48px;height:48px;border-radius:50%;background:var(--panel);display:grid;place-items:center}
+.value .v-ico svg{width:22px;height:22px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid #2a2a2a}
+.step{padding:30px 26px 34px 0;border-right:1.5px solid #2a2a2a;display:flex;flex-direction:column;gap:18px;min-height:280px}
+.step+.step{padding-left:26px}
+.step:last-child{border-right:0}
+.step-n{font-size:clamp(54px,5vw,84px);font-weight:300;letter-spacing:-.05em;line-height:.85}
+.step h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.step p{color:#a1a1a1;font-size:15.5px;line-height:1.5}
+.proc-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:34px}
+.proc-foot .pill{color:#fff}
+
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.calc-l{display:flex;flex-direction:column}
+.calc-l h2{font-size:clamp(38px,4.4vw,72px);margin-top:16px}
+.calc-l p{color:#757575;font-size:17px;max-width:460px;margin-top:22px}
+.calc-res{margin-top:auto;padding-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-res > div{background:var(--panel);border-radius:22px;padding:16px 20px}
+.calc-res > div small{display:block;color:var(--muted);font-size:13.5px}
+.calc-res b{font-size:24px;font-weight:600;letter-spacing:-.03em}
+.calc-res .big{grid-column:1/-1;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:flex-end;padding:22px 26px}
+.calc-res .big small{color:#9a9a9a}
+.calc-res .big b{font-size:clamp(40px,4vw,62px);letter-spacing:-.05em;line-height:.9}
+.calc-r{background:var(--panel);border-radius:var(--r-lg);padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:22px}
+.field label,.flabel{display:block;font-size:14px;color:#6f6f6f;margin-bottom:8px}
+.diam{display:flex;flex-wrap:wrap;gap:8px}
+.diam button,.opt{height:44px;min-width:56px;padding:0 16px;border-radius:999px;background:#fff;border:1.5px solid #E0E0E0;font-weight:500;font-size:15px;transition:background .2s,border-color .2s,color .2s}
+.diam button:hover,.opt:hover{border-color:#bdbdbd}
+.diam button[aria-pressed="true"],.opt[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.inp{width:100%;height:56px;border-radius:18px;background:#fff;border:1.5px solid #E0E0E0;padding:0 18px;font-size:17px;transition:border-color .2s,box-shadow .2s;outline:none}
+.inp:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(0,0,0,.06)}
+textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-height:1.4}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc-note{font-size:13px;color:var(--muted)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,80px)}
+.faq-l h2{font-size:clamp(38px,4.4vw,72px);margin-top:16px}
+.faq-l p{color:#757575;margin-top:20px;max-width:380px}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq details{background:#fff;border-radius:28px;padding:0 26px;transition:background .2s}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:clamp(17px,1.4vw,21px);font-weight:500;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--panel);display:grid;place-items:center;transition:transform .3s var(--ease),background .3s}
+.faq summary i svg{width:16px;height:16px}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--ink);color:#fff}
+.faq details p{padding:0 50px 24px 0;color:#6f6f6f;line-height:1.55}
+
+/* final */
+.final{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--gap);position:relative}
+.final > div{border-radius:var(--r-xl);min-height:560px;position:relative;overflow:hidden}
+.f-photo{background:#1d2024}
+.f-photo svg{position:absolute;inset:0;width:100%;height:100%}
+.f-dark{background:#000;color:#fff;padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between}
+.f-dark .big{font-size:clamp(44px,4.6vw,86px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;font-weight:500}
+.f-dark .big.r{text-align:right}
+.f-red{background:var(--red);color:#fff;padding:14px;display:flex;flex-direction:column}
+.f-red-top{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.f-red-top .pill{color:#fff;border-color:rgba(255,255,255,.9)}
+.f-red-mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 18px}
+.f-red-mid h2{font-size:clamp(52px,5.4vw,96px);letter-spacing:-.05em}
+.f-info{margin-top:22px;display:flex;flex-direction:column;gap:6px;font-size:16px;color:rgba(255,255,255,.88)}
+.f-info a{color:#fff;font-weight:500}
+.f-cta{display:flex;align-items:center;justify-content:space-between;height:84px;border:1.5px solid #fff;border-radius:999px;padding:0 30px;font-size:clamp(22px,2vw,30px);letter-spacing:-.02em;transition:background .3s,color .3s}
+.f-cta span{border-bottom:1.5px solid currentColor;line-height:1.2}
+.f-cta svg{width:34px;height:34px;transition:transform .35s var(--ease)}
+.f-cta:hover{background:#fff;color:var(--red)}
+.f-cta:hover svg{transform:rotate(45deg)}
+.yellow-btn{position:absolute;left:calc(33.333% - 70px);top:50%;transform:translateY(-50%);width:140px;height:140px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;z-index:3;transition:transform .4s var(--ease)}
+.yellow-btn svg{width:48px;height:48px;transition:transform .4s var(--ease)}
+.yellow-btn:hover{transform:translateY(-50%) scale(1.06)}
+.yellow-btn:hover svg{transform:rotate(45deg)}
+
+.footer{padding:34px clamp(10px,2vw,30px) 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#7d7d7d;font-size:14px}
+
+/* clients */
+.clients{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.client{height:128px;border-radius:26px;background:var(--panel);display:grid;place-items:center;text-align:center;padding:10px 14px;font-size:clamp(18px,1.55vw,25px);font-weight:600;letter-spacing:-.035em;color:#2b2b2b;transition:background .3s,color .3s,transform .3s var(--ease)}
+.client:hover{background:var(--ink);color:#fff;transform:translateY(-3px)}
+.client.more{background:var(--red);color:#fff;font-size:16px;font-weight:500;letter-spacing:-.01em;line-height:1.3;cursor:pointer;gap:6px}
+.client.more:hover{background:var(--red-2)}
+.clients-note{margin-top:18px;font-size:13.5px;color:var(--muted)}
+
+/* event */
+.event{display:grid;grid-template-columns:1.35fr 1fr;gap:var(--gap)}
+.ev-photo{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:540px;background:#1b1c1f}
+.ev-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform 1.2s var(--ease)}
+.ev-photo:hover img{transform:scale(1.03)}
+.ev-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.55));pointer-events:none}
+.ev-tags{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+.ev-tags .pill{color:#fff;border-color:rgba(255,255,255,.75);background:rgba(0,0,0,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ev-card{background:var(--dark);color:#fff;border-radius:var(--r-xl);padding:var(--pad);display:flex;flex-direction:column;gap:22px}
+.ev-card h2{font-size:clamp(32px,3.2vw,54px)}
+.ev-card p{color:#b4b4b4;font-size:17px;line-height:1.55}
+.ev-card p b{color:#fff;font-weight:500}
+.ev-org{margin-top:auto;border-top:1.5px solid #2a2a2a;padding-top:20px;display:flex;flex-direction:column;gap:8px}
+.ev-org small{color:#7d7d7d;font-size:13px}
+.ev-org span{font-size:15px;color:#dcdcdc;display:flex;gap:10px;align-items:baseline}
+.ev-org span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:none;transform:translateY(-2px)}
+
+/* geography */
+.geo{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(18px,3vw,48px);align-items:stretch}
+.regions{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.region{height:50px;padding:0 20px;border-radius:999px;border:1.5px solid #34363a;display:inline-flex;align-items:center;gap:10px;font-size:clamp(15px,1.15vw,18px);color:#e9e9e9;transition:border-color .25s,background .25s,color .25s}
+.region:before{content:"";width:8px;height:8px;border-radius:50%;background:#5d6066;transition:background .25s}
+.region:hover{border-color:#fff;background:#fff;color:var(--ink)}
+.region:hover:before{background:var(--red)}
+.region.hq{background:var(--red);border-color:var(--red);color:#fff}
+.region.hq:before{background:#fff}
+.region.hq small{font-size:12px;opacity:.85;border-left:1px solid rgba(255,255,255,.4);padding-left:10px}
+.geo-hint{margin-top:22px;color:#8f8f8f;font-size:14.5px}
+.geo-card{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:440px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),linear-gradient(160deg,#2b2e33,#111214)}
+.geo-road{position:absolute;inset:0;width:100%;height:100%}
+.geo-card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6))}
+.geo-num{position:absolute;left:26px;bottom:18px;z-index:2;font-size:clamp(120px,12vw,210px);font-weight:500;letter-spacing:-.07em;line-height:.78;color:#fff}
+.geo-lbl{position:absolute;right:24px;bottom:26px;z-index:2;text-align:right;color:#fff;font-size:15px;line-height:1.3;max-width:200px}
+.geo-lbl b{display:block;font-size:24px;font-weight:500;letter-spacing:-.03em}
+.geo-card .pill{position:absolute;left:22px;top:22px;z-index:2;color:#fff;border-color:rgba(255,255,255,.7);background:rgba(0,0,0,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.geo-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px;padding-top:28px;border-top:1.5px solid #2a2a2a}
+.geo-foot p{color:#bdbdbd;max-width:560px;font-size:16px}
+
+/* b2b */
+.b2b{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--gap)}
+.b2b-vis{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:580px;background:radial-gradient(90% 70% at 30% 25%,#3a3e45 0%,#16181b 70%)}
+.b2b-vis svg.prof{position:absolute;width:74%;left:13%;top:8%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+.b2b-vis .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.65))}
+.b2b-big{position:absolute;left:28px;bottom:22px;z-index:2;color:#fff}
+.b2b-big b{display:block;font-size:clamp(92px,10vw,170px);font-weight:500;letter-spacing:-.07em;line-height:.8}
+.b2b-big span{display:block;margin-top:14px;font-size:16px;color:#d2d2d2;max-width:340px}
+.b2b-txt{background:#fff;border-radius:var(--r-xl);padding:var(--pad);display:flex;flex-direction:column}
+.b2b-txt .kicker{align-self:flex-start}
+.b2b-txt h2{font-size:clamp(34px,3.7vw,62px);margin-top:18px}
+.b2b-list{list-style:none;margin-top:30px;border-top:1.5px solid var(--line)}
+.b2b-list li{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:18px 0;border-bottom:1.5px solid var(--line)}
+.b2b-list i{font-style:normal;color:var(--red);font-weight:600;font-size:15px;padding-top:3px}
+.b2b-list b{display:block;font-size:clamp(18px,1.4vw,21px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.b2b-list span{display:block;color:#777;font-size:15.5px;margin-top:4px;line-height:1.45}
+.b2b-cta{margin-top:auto;padding-top:30px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* mobile bar */
+.mbar{display:none}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;visibility:hidden;pointer-events:none}
+.modal.open{visibility:visible;pointer-events:auto}
+.modal-bg{position:absolute;inset:0;background:rgba(18,18,20,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .35s}
+.modal.open .modal-bg{opacity:1}
+.mbox{position:relative;width:min(680px,100%);max-height:calc(100svh - 32px);overflow:auto;background:#fff;border-radius:36px;padding:clamp(22px,3.4vw,40px);transform:translateY(30px) scale(.98);opacity:0;transition:transform .45s var(--ease),opacity .35s;overscroll-behavior:contain}
+.modal.open .mbox{transform:none;opacity:1}
+.m-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.m-brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.03em}
+.m-close{width:44px;height:44px;border-radius:50%;background:var(--panel);display:grid;place-items:center;flex:none;transition:background .2s}
+.m-close:hover{background:#e6e6e6}
+.m-close svg{width:18px;height:18px}
+.m-prog{display:flex;gap:6px;margin-top:22px}
+.m-prog i{flex:1;height:5px;border-radius:9px;background:#ECECEC;overflow:hidden;position:relative}
+.m-prog i:after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.m-prog i.on:after{transform:none}
+.m-stepno{margin-top:12px;font-size:13px;color:var(--muted)}
+.m-step{display:none;animation:fadeIn .45s var(--ease)}
+.m-step.act{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.m-step h3{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.04em;margin-top:8px;line-height:1.02}
+.m-hint{color:var(--muted);margin-top:10px;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.opts.col{flex-direction:column}
+.opts.col .opt{justify-content:flex-start;text-align:left;height:auto;min-height:54px;padding:12px 20px;border-radius:20px;display:flex;align-items:center;gap:12px;font-size:16px}
+.opt{display:inline-flex;align-items:center;gap:8px;height:46px}
+.opt .ico{width:30px;height:30px;flex:none}
+.grp{margin-top:20px}
+.grp .flabel{margin-bottom:10px}
+.grp .opts{margin-top:0}
+.m-quick{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:14.5px;color:#555;border-bottom:1px dashed #9a9a9a;padding-bottom:1px}
+.m-quick:hover{color:var(--ink);border-color:var(--ink)}
+.m-err{color:#D92D20;font-size:14px;margin-top:12px;min-height:0}
+.m-err:empty{display:none}
+.m-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:28px}
+.m-actions .btn-light{background:var(--panel)}
+.m-actions .grow{flex:1}
+.phone-wrap{display:flex;align-items:center;height:56px;border-radius:18px;background:#fff;border:1.5px solid #E0E0E0;transition:border-color .2s,box-shadow .2s}
+.phone-wrap:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(0,0,0,.06)}
+.phone-wrap span{padding:0 4px 0 18px;font-size:17px;font-weight:500}
+.phone-wrap input{flex:1;height:100%;border:0;outline:none;background:transparent;font-size:17px;padding-right:16px;min-width:0;letter-spacing:.01em}
+.field{margin-top:16px}
+.field.bad .inp,.field.bad .phone-wrap{border-color:#D92D20}
+.f-msg{font-size:13px;color:#D92D20;margin-top:6px;display:none}
+.field.bad .f-msg{display:block}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:14px;color:#4a4a4a;line-height:1.4;cursor:pointer}
+.consent input{position:absolute;opacity:0;pointer-events:none}
+.consent .box{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid #BDBDBD;display:grid;place-items:center;transition:background .2s,border-color .2s;margin-top:-1px}
+.consent .box svg{width:14px;height:14px;opacity:0;transition:opacity .2s}
+.consent input:checked + .box{background:var(--ink);border-color:var(--ink)}
+.consent input:checked + .box svg{opacity:1}
+.consent input:focus-visible + .box{outline:2px solid var(--red);outline-offset:2px}
+.consent.bad .box{border-color:#D92D20}
+.m-privacy{font-size:12.5px;color:var(--muted);margin-top:14px;display:flex;gap:8px;align-items:flex-start}
+.m-privacy svg{width:14px;height:14px;flex:none;margin-top:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.ok-head{display:flex;align-items:center;gap:16px;margin-top:6px}
+.ok-head h3{margin-top:0}
+.ok-ico{width:64px;height:64px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+.ok-ico svg{width:30px;height:30px}
+.ok-id{display:inline-flex;gap:10px;align-items:center;margin-top:22px;background:var(--panel);border-radius:999px;padding:10px 18px;font-size:15px}
+.ok-id b{font-weight:600;letter-spacing:.02em}
+.ok-text{font-size:18px;line-height:1.45;margin-top:18px;color:#333}
+.ok-hours{margin-top:10px;color:var(--muted);font-size:15px}
+.ok-call{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:22px 24px;border-radius:26px;background:var(--red);color:#fff;transition:background .25s,transform .25s var(--ease)}
+.ok-call:hover{background:var(--red-2)}
+.ok-call:active{transform:scale(.985)}
+.ok-call small{display:block;font-size:14.5px;color:rgba(255,255,255,.88);line-height:1.35}
+.ok-call b{display:block;font-size:clamp(26px,3.4vw,36px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-top:6px;white-space:nowrap}
+.ok-call em{display:block;font-style:normal;font-size:13px;color:rgba(255,255,255,.8);margin-top:6px}
+.ok-call i{flex:none;width:62px;height:62px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center}
+.ok-call i svg{width:26px;height:26px}
+.ok-tip{margin-top:12px;font-size:14px;color:#555;display:flex;gap:8px;align-items:flex-start;line-height:1.4}
+.ok-tip svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--muted)}
+.ok-save{margin-top:14px;background:var(--dark);color:#fff;border-radius:26px;padding:20px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ok-save b{display:block;font-size:18px;letter-spacing:-.02em}
+.ok-save small{color:#a7a7a7;font-size:14px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .nav{display:none}
+  .h-right{margin-left:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .values{grid-template-columns:repeat(2,1fr)}
+  .catalog{grid-template-columns:repeat(2,1fr)}
+  .card-more{grid-column:auto;flex-direction:column;align-items:flex-start}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .clients{grid-template-columns:repeat(4,1fr)}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(3){padding-left:0}
+  .step:nth-child(n+3){border-top:1.5px solid #2a2a2a}
+}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .hero-left{min-height:auto}
+  .hero-right{min-height:460px}
+  .about,.about-main,.calc,.faq,.event,.geo,.b2b{grid-template-columns:1fr}
+  .ev-photo{min-height:auto;aspect-ratio:4/3}
+  .b2b-vis{min-height:420px}
+  .final{grid-template-columns:1fr 1fr}
+  .f-photo{display:none}
+  .yellow-btn{left:auto;right:calc(50% - 60px);top:auto;bottom:-10px;transform:none;width:120px;height:120px;display:none}
+  .final > div{min-height:440px}
+}
+@media (max-width:760px){
+  :root{--gap:8px;--r-xl:28px;--r-lg:22px;--pad:22px}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .header{padding:8px 0}
+  .header .wrap{gap:8px}
+  .h-phone,.header .btn{display:none}
+  .h-call{display:grid}
+  .logo{font-size:18px;gap:8px;padding-left:4px}
+  .fe{width:34px;height:34px;font-size:16px}
+  .lang button{height:32px;min-width:40px;padding:0 10px}
+
+  /* hero: one full-screen card with photo background */
+  .hero{grid-template-columns:1fr;margin-top:0}
+  .hero-right{display:none}
+  .hero-left{min-height:calc(100svh - 66px);padding:20px 20px 22px;border-radius:28px;justify-content:flex-start}
+  .hero-left > .hero-bg{display:block}
+  .hero-top{gap:8px}
+  .kicker{height:30px;font-size:11.5px;padding:0 12px}
+  .live{height:30px;font-size:12px;padding:0 12px;background:rgba(0,0,0,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .hero h1{font-size:clamp(34px,10vw,44px);margin-top:auto;padding-top:28px;line-height:1}
+  .hero-sub{font-size:15.5px;margin-top:16px;color:#C4C7CC;line-height:1.45}
+  .hero-ctas{margin-top:22px;flex-wrap:nowrap;gap:8px}
+  .hero-ctas .btn-red{flex:1;height:56px;font-size:17px}
+  .hero-ctas .btn-ghost{width:56px;height:56px;padding:0;flex:none;background:rgba(255,255,255,.08)}
+  .hero-ctas .btn-ghost span{display:none}
+  .hero-ctas .btn-ghost svg{width:22px;height:22px}
+  .hero-bottom{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+  .hero-left .badge{display:none}
+  .hero-trust small{font-size:12px;margin-bottom:8px}
+  .ht-list{font-size:15px;gap:4px 14px}
+
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-radius:24px;padding:14px 18px;min-height:96px}
+  .stat-l{font-size:12.5px}
+  .stat-v{font-size:26px}
+
+  .sec-head{flex-direction:column;align-items:flex-start;position:relative;padding:20px 0;gap:12px;margin-bottom:22px}
+  .sec-head h2{font-size:clamp(30px,8.6vw,38px);margin-top:12px}
+  .sec-num{position:absolute;right:0;top:18px;font-size:44px}
+  .sec-sub{font-size:15px}
+
+  .clients{grid-template-columns:repeat(3,1fr);gap:6px}
+  .client{height:84px;border-radius:18px;font-size:15px;padding:8px}
+  .client img{height:30px;width:76%}
+  .client.more{font-size:12.5px}
+
+  .about-lead{font-size:21px;text-indent:0}
+  .about-text p{font-size:15.5px}
+  .pile{display:none}
+  .who{min-height:0}
+
+  .ev-card{padding:22px}
+  .ev-card p{font-size:15.5px}
+
+  .marquee{margin-top:8px}
+  .marquee-item{height:52px;padding:0 18px 0 6px;font-size:20px}
+  .marquee-item i{width:40px;height:40px}
+  .marquee-item i svg{width:30px;height:30px}
+
+  /* catalog: compact 2 columns */
+  .catalog{grid-template-columns:1fr 1fr;gap:8px}
+  .card{padding:6px;border-radius:22px}
+  .card-vis{border-radius:17px;aspect-ratio:1/1}
+  .card-vis svg.prof{width:72%}
+  .card-vis .circle-arrow{display:none}
+  .card-no{left:10px;top:8px;font-size:12px}
+  .card-body{padding:10px 6px 6px}
+  .card h3{font-size:17px;letter-spacing:-.02em;line-height:1.1}
+  .card p{display:none}
+  .card .card-cta{padding-top:8px;font-size:13.5px;color:var(--red)}
+  .catalog .card:nth-child(9){grid-column:1/-1}
+  .catalog .card:nth-child(9) .card-vis{aspect-ratio:2/1}
+  .catalog .card:nth-child(9) svg.prof{width:38%}
+  .ev-tags{left:12px;bottom:12px;gap:6px}
+  .ev-tags .pill{height:32px;font-size:13px;padding:0 12px}
+  .card-more{grid-column:1/-1;padding:22px;flex-direction:column;align-items:flex-start;gap:16px}
+  .card-more h3{font-size:26px}
+  .card-more p{font-size:15px}
+  .card-more .btn{width:100%}
+
+  .region{height:42px;padding:0 15px;font-size:15px}
+  .geo-card{min-height:260px}
+  .geo-num{font-size:110px}
+  .geo-foot{margin-top:24px;padding-top:20px}
+  .geo-foot .btn{width:100%}
+
+  .compare{grid-template-columns:1fr}
+  .cmp-col{padding:22px}
+  .cmp-col.l{padding-top:86px}
+  .cmp-col.r{padding-top:26px}
+  .cmp-col li{font-size:16.5px}
+  .cmp-tag{font-size:18px;margin-bottom:16px}
+  .sticker{top:14px;font-size:30px}
+  .values{grid-template-columns:1fr 1fr;gap:8px}
+  .value{min-height:0;gap:14px;padding:18px;border-radius:22px}
+  .value h3{font-size:17px}
+  .value p{font-size:13.5px}
+  .value .v-ico{width:38px;height:38px}
+
+  .b2b-vis{min-height:220px}
+  .b2b-vis svg.prof{width:44%;left:auto;right:6%;top:10%}
+  .b2b-big b{font-size:84px}
+  .b2b-big span{font-size:14px;max-width:220px}
+  .b2b-txt h2{font-size:30px}
+  .b2b-list li{grid-template-columns:36px 1fr;padding:14px 0}
+  .b2b-list b{font-size:16.5px}
+  .b2b-list span{font-size:14px}
+  .b2b-cta .btn{flex:1}
+
+  .steps{grid-template-columns:1fr}
+  .step,.step+.step{padding:20px 0;border-right:0;border-top:1.5px solid #2a2a2a;min-height:0;gap:10px}
+  .step:first-child{border-top:0}
+  .step-n{font-size:44px}
+  .proc-foot .btn{width:100%}
+
+  .calc-l h2,.faq-l h2{font-size:clamp(30px,8.6vw,38px)}
+  .calc-res b{font-size:20px}
+  .calc-res .big b{font-size:40px}
+  .calc-r{padding:18px}
+  .diam button{min-width:52px;height:42px;padding:0 12px}
+  .faq summary{font-size:16.5px;padding:18px 0}
+  .faq details{padding:0 18px;border-radius:22px}
+  .faq details p{padding-right:0;font-size:15px}
+
+  .final{grid-template-columns:1fr}
+  .final > div{min-height:auto}
+  .f-dark{display:none!important}
+  .f-red-mid{padding:30px 10px}
+  .f-red-mid h2{font-size:52px}
+  .f-cta{height:68px;font-size:21px;padding:0 24px}
+  .two{grid-template-columns:1fr 1fr}
+
+  /* sticky bottom bar — appears after the hero CTA scrolls away */
+  .mbar{display:flex;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:60;gap:8px;padding:6px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.18);transform:translateY(140%);transition:transform .4s var(--ease)}
+  .mbar.show{transform:none}
+  body.lock .mbar{transform:translateY(140%)}
+  .mbar .btn{flex:1;height:52px}
+  .mbar .btn svg{width:18px;height:18px}
+
+  /* modal = bottom sheet */
+  .modal{padding:0;align-items:flex-end}
+  .mbox{width:100%;border-radius:26px 26px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));max-height:calc(100svh - 24px);max-height:calc(100dvh - 24px);transform:translateY(100%)}
+  .modal.open .mbox{transform:none}
+  .mbox:before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:#ddd;margin:0 auto 12px}
+  .m-close{width:40px;height:40px}
+  .m-prog{margin-top:16px}
+  .m-step h3{font-size:27px}
+  .m-hint{font-size:14.5px}
+  .opts{gap:6px;margin-top:16px}
+  #optProducts{display:grid;grid-template-columns:1fr 1fr}
+  #optProducts .opt{height:52px;padding:0 10px;font-size:14.5px;justify-content:flex-start;border-radius:16px;gap:6px}
+  #optProducts .opt .ico{width:26px;height:26px}
+  .opts.col .opt{min-height:52px;font-size:15.5px;padding:10px 16px}
+  .grp{margin-top:16px}
+  .m-actions{position:sticky;bottom:-18px;background:#fff;margin:20px -18px -18px;padding:12px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid #f0f0f0}
+  .m-actions .btn{height:54px}
+  .ok-call{padding:18px}
+  .ok-call i{width:50px;height:50px}
+  .ok-call b{font-size:27px}
+  #mOk .m-actions{position:static;border:0;margin:16px 0 0;padding:0}
+}
+@media (max-width:360px){
+  .hero h1{font-size:31px}
+  .logo span:last-child{font-size:16px}
+  .client{font-size:13.5px}
+  #optProducts .opt{font-size:13.5px}
+}
+@media (hover:none){
+  .card:hover,.client:hover{transform:none;box-shadow:none}
+  .client:hover{background:var(--panel);color:#2b2b2b}
+  .client.more:hover{background:var(--red);color:#fff}
+  .region:hover{background:transparent;color:#e9e9e9;border-color:#34363a}
+  .region.hq:hover{background:var(--red);color:#fff;border-color:var(--red)}
+}
+</style>
+</head>
+<body>
+
+<!-- shared SVG defs (gradients & profile faces) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".38" stop-color="#D8DDE3"/>
+      <stop offset=".72" stop-color="#9DA6B1"/>
+      <stop offset="1" stop-color="#E7EAEE"/>
+    </linearGradient>
+    <radialGradient id="gPipeOuter" cx=".34" cy=".3" r=".78">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".35" stop-color="#DADFE5"/>
+      <stop offset=".72" stop-color="#9AA3AE"/>
+      <stop offset="1" stop-color="#66707B"/>
+    </radialGradient>
+    <radialGradient id="gPipeInner" cx=".62" cy=".66" r=".72">
+      <stop offset="0" stop-color="#5A636E"/>
+      <stop offset=".45" stop-color="#22272D"/>
+      <stop offset="1" stop-color="#0C0E11"/>
+    </radialGradient>
+    <linearGradient id="gRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B3036"/>
+      <stop offset=".55" stop-color="#8E98A3" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".9"/>
+    </linearGradient>
+    <radialGradient id="gPipeRed" cx=".34" cy=".3" r=".8">
+      <stop offset="0" stop-color="#FF8A8E"/>
+      <stop offset=".45" stop-color="#E0262D"/>
+      <stop offset="1" stop-color="#8E1217"/>
+    </radialGradient>
+    <radialGradient id="gPipeYellow" cx=".34" cy=".3" r=".8">
+      <stop offset="0" stop-color="#FBFFB0"/>
+      <stop offset=".45" stop-color="#E4F21A"/>
+      <stop offset="1" stop-color="#9AA30C"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<header class="header" id="top">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="SOF METAL">
+      <span class="fe" aria-hidden="true"><small>26</small>Fe</span>
+      <span>SOF METAL</span>
+    </a>
+    <nav class="nav" aria-label="Menu">
+      <a href="#catalog" data-i18n="nav_catalog">Katalog</a>
+      <a href="#clients" data-i18n="nav_clients">Mijozlar</a>
+      <a href="#geo" data-i18n="nav_geo">Geografiya</a>
+      <a href="#b2b" data-i18n="nav_b2b">Quruvchilarga</a>
+      <a href="#calc" data-i18n="nav_calc">Kalkulyator</a>
+      <a href="#faq" data-i18n="nav_faq">Savollar</a>
+      <a href="#contacts" data-i18n="nav_contacts">Kontaktlar</a>
+    </nav>
+    <div class="h-right">
+      <div class="lang" role="group" aria-label="Til / Язык">
+        <button type="button" data-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="h-call js-phone-link" href="tel:+998781137999" data-track="call_header_m" aria-label="Qo‘ng‘iroq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
+      <a class="h-phone js-phone-link" href="tel:+998781137999" data-track="call_header"><span class="js-phone-view">+998 78 113 79 99</span></a>
+      <button class="btn btn-red btn-sm" data-open="header" type="button"><span data-i18n="cta_price">Narx so‘rash</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-left">
+      <div class="hero-bg" aria-hidden="true"><svg id="heroRebarM" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice"></svg><img src="img/hero-m.jpg" alt="" onerror="this.remove()"></div>
+      <div class="hero-top rv">
+        <span class="kicker red" data-i18n="hero_kicker">Metall treyding kompaniyasi</span>
+        <span class="live" id="liveStatus"><i></i><span></span></span>
+      </div>
+      <h1 id="h1" class="rv d1" data-i18n-html="hero_title"></h1>
+      <p class="hero-sub rv d2" data-i18n-html="hero_sub"></p>
+      <div class="hero-ctas rv d3">
+        <button class="btn btn-red" type="button" data-open="hero">
+          <span data-i18n="hero_btn_primary">Narxni bilish</span>
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </button>
+        <a class="btn btn-ghost js-phone-link" href="tel:+998781137999" data-track="call_hero_btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span class="js-phone-view">+998 78 113 79 99</span></a>
+      </div>
+      <div class="hero-bottom">
+        <div class="hero-trust">
+          <small data-i18n="hero_trust">Bizga ishonch bildirgan kompaniyalar:</small>
+          <div class="ht-list"><span>UzAuto</span><span>Akfa</span><span>KIA</span><span>BYD</span><span>Coca-Cola</span><span>Ucell</span></div>
+        </div>
+        <div class="badge rv">
+          <span class="badge-num">1200+</span>
+          <span class="badge-txt" data-i18n-html="hero_badge"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <svg class="pipes" id="heroPipes" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Armatura"></svg>
+      <img class="hero-img" src="img/hero.jpg" alt="" onerror="this.remove()">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="reeded" aria-hidden="true"></div>
+      <div class="fe-big" aria-hidden="true"><small>26</small><b>Fe</b><span>55,845</span><em data-i18n="fe_name">Temir</em></div>
+      <div class="hero-pills">
+        <a class="pill" href="https://sofmetal.uz" target="_blank" rel="noopener">sofmetal.uz</a>
+        <a class="pill" href="https://www.instagram.com/sofmetaluz/" target="_blank" rel="noopener">@sofmetaluz</a>
+      </div>
+      <div class="hero-chip"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></i><span data-i18n="hero_chip">GOST · TU sertifikatlari</span></div>
+      <button class="circle-arrow" type="button" data-open="hero_circle" aria-label="Ariza">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 18L18 6M8 6h10v10"/></svg>
+      </button>
+      <div class="hero-cap"><b data-i18n="hero_cap_t">Butun O‘zbekiston</b><span data-i18n="hero_cap_d">14 hududga yetkazib berish</span></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="Raqamlar">
+    <div class="stat rv"><span class="stat-l" data-i18n-html="stat1_l"></span><span class="stat-v" data-count="1200" data-suffix="+">1200+</span></div>
+    <div class="stat rv d1"><span class="stat-l" data-i18n-html="statg_l"></span><span class="stat-v" data-i18n="statg_v"></span></div>
+    <div class="stat rv d2"><span class="stat-l" data-i18n-html="stat2_l"></span><span class="stat-v" data-i18n="stat2_v"></span></div>
+    <div class="stat rv d3"><span class="stat-l" data-i18n-html="stat3_l"></span><span class="stat-v" data-i18n="stat3_v"></span></div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="section panel white" id="clients" aria-labelledby="cl-h">
+    <div class="sec-head">
+      <div><span class="kicker" data-i18n="cl_kicker">Mijozlarimiz</span><h2 id="cl-h" data-i18n-html="cl_title"></h2></div>
+      <p class="sec-sub" data-i18n="cl_sub"></p>
+    </div>
+    <div class="clients" id="clientsGrid"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section panel white" id="about" aria-labelledby="about-h">
+    <div class="sec-head">
+      <div><span class="kicker" data-i18n="about_kicker">Biz haqimizda</span><h2 id="about-h" data-i18n-html="about_title"></h2></div>
+      <div class="sec-num">01.</div>
+    </div>
+    <div class="about">
+      <div class="about-main">
+        <p class="about-lead rv" data-i18n="about_lead"></p>
+        <div class="about-text rv d1"><p data-i18n="about_p1"></p><p data-i18n="about_p2"></p></div>
+      </div>
+      <div class="who rv">
+        <div class="who-top"><div><small data-i18n="who_small">mijozlar</small><div class="who-num">B2B · B2C</div></div></div>
+        <hr>
+        <div><h3 data-i18n="who_title"></h3><p style="margin-top:10px" data-i18n="who_text"></p></div>
+        <div class="who-pills" id="whoPills"></div>
+      </div>
+      <div class="pile rv d1" aria-hidden="true">
+        <span class="pile-cap" data-i18n="pile_cap">assortiment</span>
+        <div class="pile-in" id="pile"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRY EVENT -->
+  <section class="section event" id="industry" aria-labelledby="ev-h">
+    <div class="ev-photo rv">
+      <img src="img/event-1.jpg" alt="" loading="lazy" data-i18n-alt="ev_alt">
+      <div class="ev-tags">
+        <span class="pill" data-i18n="ev_tag1">Samarqand · dekabr 2026</span>
+        <span class="pill" data-i18n="ev_tag2">2026-yil yakunlari</span>
+      </div>
+    </div>
+    <div class="ev-card rv d1">
+      <span class="kicker light" style="align-self:flex-start" data-i18n="ev_kicker">Soha bilan birga</span>
+      <h2 id="ev-h" data-i18n-html="ev_title"></h2>
+      <p data-i18n-html="ev_text"></p>
+      <div class="ev-org">
+        <small data-i18n="ev_org">Tashkilotchilar:</small>
+        <span data-i18n="ev_org1">O‘zbekiston Metallurgiya Uyushmasi</span>
+        <span data-i18n="ev_org2">O‘zbekiston Respublikasi Tog‘-kon sanoati va geologiya vazirligi</span>
+        <span data-i18n="ev_org3">Samarqand viloyati hokimligi</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq1"></div></div>
+
+  <!-- CATALOG -->
+  <section class="section panel" id="catalog" aria-labelledby="cat-h">
+    <div class="sec-head">
+      <div><span class="kicker" data-i18n="catalog_kicker">Katalog</span><h2 id="cat-h" data-i18n-html="catalog_title"></h2></div>
+      <p class="sec-sub" data-i18n="catalog_sub"></p>
+      <div class="sec-num">02.</div>
+    </div>
+    <div class="catalog" id="catalogGrid"></div>
+  </section>
+
+  <!-- GEOGRAPHY -->
+  <section class="section panel dark" id="geo" aria-labelledby="geo-h">
+    <div class="sec-head">
+      <div><span class="kicker light" data-i18n="geo_kicker">Geografiya</span><h2 id="geo-h" data-i18n-html="geo_title"></h2></div>
+      <div class="sec-num">03.</div>
+    </div>
+    <div class="geo">
+      <div>
+        <div class="regions" id="regions"></div>
+        <p class="geo-hint" data-i18n="geo_hint"></p>
+      </div>
+      <div class="geo-card rv">
+        <svg class="geo-road" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="gRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2c30" stop-opacity="0"/><stop offset=".35" stop-color="#26282c"/><stop offset="1" stop-color="#1a1b1e"/></linearGradient></defs>
+          <path d="M282 120L318 120L560 460L40 460Z" fill="url(#gRoad)"/>
+          <path d="M300 128L300 460" stroke="#E0262D" stroke-width="6" stroke-dasharray="26 22" opacity=".95"><animate attributeName="stroke-dashoffset" from="0" to="-96" dur="1.4s" repeatCount="indefinite"/></path>
+          <path d="M282 120L40 460M318 120L560 460" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+          <circle cx="300" cy="116" r="7" fill="#fff"/><circle cx="300" cy="116" r="16" fill="none" stroke="#fff" stroke-opacity=".4"/>
+        </svg>
+        <img class="slot-img" src="img/truck.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <div class="shade"></div>
+        <span class="pill" data-i18n="geo_pill">Toshkent ombori → obyektingiz</span>
+        <div class="geo-num">14</div>
+        <div class="geo-lbl"><b data-i18n="geo_lbl_t">hudud</b><span data-i18n="geo_lbl_d">Qoraqalpog‘istondan Farg‘ona vodiysigacha</span></div>
+      </div>
+    </div>
+    <div class="geo-foot">
+      <p data-i18n="geo_foot"></p>
+      <button class="btn btn-red" type="button" data-open="geo"><span data-i18n="geo_btn">Yetkazish narxini bilish</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section" id="why" aria-labelledby="why-h">
+    <div class="panel white" style="padding-bottom:var(--pad)">
+      <div class="sec-head">
+        <div><span class="kicker" data-i18n="why_kicker">Afzalliklar</span><h2 id="why-h" data-i18n="why_title">Nega SOF METAL</h2></div>
+        <div class="sec-num">04.</div>
+      </div>
+      <div class="compare rv">
+        <div class="sticker" data-i18n="cmp_sticker">taqqoslash</div>
+        <div class="cmp-col l">
+          <span class="cmp-tag" data-i18n="cmp_l_t">Odatda</span>
+          <ul><li data-i18n="cmp_l1"></li><li data-i18n="cmp_l2"></li><li data-i18n="cmp_l3"></li><li data-i18n="cmp_l4"></li></ul>
+        </div>
+        <div class="cmp-col r">
+          <span class="cmp-tag">SOF METAL</span>
+          <ul><li data-i18n="cmp_r1"></li><li data-i18n="cmp_r2"></li><li data-i18n="cmp_r3"></li><li data-i18n="cmp_r4"></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="values">
+      <div class="value rv"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3 data-i18n="v1_t"></h3></div><p data-i18n="v1_d"></p></div>
+      <div class="value rv d1"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span><div><h3 data-i18n="v2_t"></h3></div><p data-i18n="v2_d"></p></div>
+      <div class="value rv d2"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3 data-i18n="v3_t"></h3></div><p data-i18n="v3_d"></p></div>
+      <div class="value rv d3"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><h3 data-i18n="v4_t"></h3></div><p data-i18n="v4_d"></p></div>
+    </div>
+  </section>
+
+  <!-- B2B -->
+  <section class="section b2b" id="b2b" aria-labelledby="b2b-h">
+    <div class="b2b-vis rv" id="b2bVis">
+      <img class="slot-img" src="img/site.jpg" alt="" loading="lazy" onerror="this.remove()">
+      <div class="shade"></div>
+      <div class="b2b-big"><b>B2B</b><span data-i18n="b2b_vis">Qurilish kompaniyalari, pudratchilar va ishlab chiqarish uchun</span></div>
+    </div>
+    <div class="b2b-txt rv d1">
+      <span class="kicker red" data-i18n="b2b_kicker">Quruvchilar uchun</span>
+      <h2 id="b2b-h" data-i18n-html="b2b_title"></h2>
+      <ul class="b2b-list" id="b2bList"></ul>
+      <div class="b2b-cta">
+        <button class="btn btn-red" type="button" data-open="b2b" data-client="legal"><span data-i18n="b2b_btn">Smetani yuborish</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
+        <a class="btn btn-light js-phone-link" href="tel:+998781137999" data-track="call_b2b"><span class="js-phone-view">+998 78 113 79 99</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section panel dark" id="process" aria-labelledby="proc-h">
+    <div class="sec-head">
+      <div><span class="kicker light" data-i18n="proc_kicker">Jarayon</span><h2 id="proc-h" data-i18n-html="proc_title"></h2></div>
+      <div class="sec-num">05.</div>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="step-n">01</span><h3 data-i18n="p1_t"></h3><p data-i18n="p1_d"></p></div>
+      <div class="step rv d1"><span class="step-n">02</span><h3 data-i18n="p2_t"></h3><p data-i18n="p2_d"></p></div>
+      <div class="step rv d2"><span class="step-n">03</span><h3 data-i18n="p3_t"></h3><p data-i18n="p3_d"></p></div>
+      <div class="step rv d3"><span class="step-n">04</span><h3 data-i18n="p4_t"></h3><p data-i18n="p4_d"></p></div>
+    </div>
+    <div class="proc-foot">
+      <span class="pill" data-i18n="proc_pill">Du–Sha · 9:00–19:00</span>
+      <button class="btn btn-white" type="button" data-open="process"><span data-i18n="proc_btn">Arizani boshlash</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="section panel white" id="calc" aria-labelledby="calc-h">
+    <div class="calc">
+      <div class="calc-l">
+        <span class="kicker" style="align-self:flex-start" data-i18n="calc_kicker">Kalkulyator</span>
+        <h2 id="calc-h" data-i18n-html="calc_title"></h2>
+        <p data-i18n="calc_text"></p>
+        <div class="calc-res" aria-live="polite">
+          <div><small data-i18n="calc_mpm">1 metr vazni</small><b id="cMpm">0,888 kg</b></div>
+          <div><small data-i18n="calc_total">Umumiy uzunlik</small><b id="cLen">1 170 m</b></div>
+          <div class="big"><div><small data-i18n="calc_res">Taxminiy vazn</small><b id="cT">1,04 t</b></div><small id="cKg">1 039 kg</small></div>
+        </div>
+      </div>
+      <div class="calc-r">
+        <div>
+          <span class="flabel" data-i18n="calc_d">Diametr, mm</span>
+          <div class="diam" id="diam" role="group"></div>
+        </div>
+        <div class="two">
+          <div class="field" style="margin:0"><label for="cN" data-i18n="calc_n">Soni, dona</label><input class="inp" id="cN" type="number" inputmode="numeric" min="1" value="100"></div>
+          <div class="field" style="margin:0"><label for="cL" data-i18n="calc_len">Uzunligi, m</label><input class="inp" id="cL" type="number" inputmode="decimal" min="0.1" step="0.1" value="11.7"></div>
+        </div>
+        <button class="btn btn-dark" type="button" id="calcBtn"><span data-i18n="calc_btn">Shu hajmga narx olish</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
+        <p class="calc-note" data-i18n="calc_note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section panel" id="faq" aria-labelledby="faq-h">
+    <div class="faq">
+      <div class="faq-l">
+        <span class="kicker" data-i18n="faq_kicker">Savollar</span>
+        <h2 id="faq-h" data-i18n-html="faq_title"></h2>
+        <p data-i18n="faq_text"></p>
+        <a class="btn btn-dark js-phone-link" style="margin-top:26px" href="tel:+998781137999" data-track="call_faq"><span class="js-phone-view">+998 78 113 79 99</span></a>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="section final" id="contacts" aria-label="Kontaktlar">
+    <div class="f-photo"><svg id="finalPipes" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><img class="slot-img" src="img/final.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+    <div class="f-dark">
+      <div class="big" data-i18n-html="final_a"></div>
+      <div class="big r" data-i18n-html="final_b"></div>
+    </div>
+    <div class="f-red">
+      <div class="f-red-top">
+        <a class="pill" href="https://sofmetal.uz" target="_blank" rel="noopener">sofmetal.uz</a>
+        <a class="pill" href="https://www.instagram.com/sofmetaluz/" target="_blank" rel="noopener">Instagram</a>
+        <a class="pill js-email-link" href="mailto:info@sofmetal.uz"><span class="js-email-view">info@sofmetal.uz</span></a>
+      </div>
+      <div class="f-red-mid">
+        <h2 data-i18n="contact_title">aloqadamiz.</h2>
+        <div class="f-info">
+          <a class="js-phone-link" href="tel:+998781137999" data-track="call_final"><span class="js-phone-view">+998 78 113 79 99</span></a>
+          <span data-i18n="contact_hours"></span>
+          <span data-i18n="contact_addr"></span>
+        </div>
+      </div>
+      <button class="f-cta" type="button" data-open="final"><span data-i18n="contact_btn">Ariza qoldirish</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 18L18 6M8 6h10v10"/></svg></button>
+    </div>
+    <button class="yellow-btn" type="button" data-open="final_yellow" aria-label="Ariza"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><path d="M6 18L18 6M8 6h10v10"/></svg></button>
+  </section>
+
+  <footer class="footer">
+    <span data-i18n="footer_l">© SOF METAL — metall prokat yetkazib berish</span>
+    <span data-i18n="footer_r">Toshkent, O‘zbekiston</span>
+  </footer>
+</main>
+
+<!-- mobile sticky bar -->
+<div class="mbar">
+  <a class="btn btn-light js-phone-link" href="tel:+998781137999" data-track="call_mbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span data-i18n="mobile_call">Qo‘ng‘iroq</span></a>
+  <button class="btn btn-red" type="button" data-open="mobile_bar"><span data-i18n="cta_price">Narx so‘rash</span></button>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-top">
+      <div class="m-brand"><span class="fe sm" aria-hidden="true"><small>26</small>Fe</span>SOF METAL</div>
+      <button class="m-close" type="button" data-close aria-label="Yopish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    <form id="leadForm" novalidate autocomplete="on">
+      <div id="mHead">
+        <div class="m-prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="m-stepno" id="mStepNo"></div>
+      </div>
+
+      <!-- step 1 -->
+      <div class="m-step act" data-step="1">
+        <h3 id="mTitle" data-i18n="m_s1_t">Qaysi metall prokat kerak?</h3>
+        <p class="m-hint" data-i18n="m_s1_h"></p>
+        <div class="opts" id="optProducts" role="group"></div>
+        <button type="button" class="m-quick" id="mQuick"><span data-i18n="m_quick"></span> →</button>
+      </div>
+
+      <!-- step 2 -->
+      <div class="m-step" data-step="2">
+        <h3 data-i18n="m_s2_t">Taxminan qancha hajm?</h3>
+        <p class="m-hint" data-i18n="m_s2_h"></p>
+        <div class="opts col" id="optVolume" role="radiogroup"></div>
+      </div>
+
+      <!-- step 3 -->
+      <div class="m-step" data-step="3">
+        <h3 data-i18n="m_s3_t">Qachon va qanday?</h3>
+        <div class="grp"><span class="flabel" data-i18n="g_when"></span><div class="opts" id="optWhen" role="radiogroup"></div></div>
+        <div class="grp"><span class="flabel" data-i18n="g_deliv"></span><div class="opts" id="optDeliv" role="radiogroup"></div></div>
+        <div class="grp"><span class="flabel" data-i18n="g_client"></span><div class="opts" id="optClient" role="radiogroup"></div></div>
+      </div>
+
+      <!-- step 4 -->
+      <div class="m-step" data-step="4">
+        <h3 data-i18n="m_s4_t">Narxni kimga aytaylik?</h3>
+        <p class="m-hint" data-i18n="m_s4_h"></p>
+        <div class="field" id="fName">
+          <label for="inName" data-i18n="f_name">Ismingiz</label>
+          <input class="inp" id="inName" name="name" type="text" autocomplete="given-name" maxlength="60" data-i18n-ph="f_name_ph">
+          <div class="f-msg" data-i18n="e_name"></div>
+        </div>
+        <div class="field" id="fCompany" hidden>
+          <label for="inCompany" data-i18n="f_company">Kompaniya nomi (ixtiyoriy)</label>
+          <input class="inp" id="inCompany" name="organization" type="text" autocomplete="organization" maxlength="80" data-i18n-ph="f_company_ph">
+        </div>
+        <div class="field" id="fPhone">
+          <label for="inPhone" data-i18n="f_phone">Telefon raqamingiz</label>
+          <div class="phone-wrap"><span>+998</span><input id="inPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(90) 123-45-67" maxlength="20"></div>
+          <div class="f-msg" id="phoneMsg"></div>
+        </div>
+        <div class="grp"><span class="flabel" data-i18n="f_method"></span><div class="opts" id="optMethod" role="radiogroup"></div></div>
+        <div class="field">
+          <label for="inComment" data-i18n="f_comment">Izoh</label>
+          <textarea class="inp" id="inComment" name="comment" rows="2" maxlength="600" data-i18n-ph="f_comment_ph"></textarea>
+        </div>
+        <input class="hp" type="text" name="company_site" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent" id="fConsent">
+          <input type="checkbox" id="inConsent">
+          <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M5 12l5 5 9-10"/></svg></span>
+          <span data-i18n="f_consent"></span>
+        </label>
+        <p class="m-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span data-i18n="m_privacy"></span></p>
+      </div>
+
+      <div class="m-err" id="mErr" role="alert"></div>
+
+      <div class="m-actions" id="mActions">
+        <button type="button" class="btn btn-light" id="mBack" data-i18n="m_back">Orqaga</button>
+        <button type="button" class="btn btn-dark grow" id="mNext"><span data-i18n="m_next">Davom etish</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="submit" class="btn btn-red grow" id="mSubmit" hidden><span data-i18n="m_submit">Arizani yuborish</span></button>
+      </div>
+    </form>
+
+    <!-- success -->
+    <div class="m-step" id="mOk" data-step="ok">
+      <div class="ok-head">
+        <span class="ok-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span>
+        <h3 data-i18n="s_title">Rahmat! Arizangiz qabul qilindi</h3>
+      </div>
+      <div class="ok-id"><span data-i18n="s_num">Ariza raqami</span><b id="okId">SM-000000</b></div>
+      <p class="ok-text" id="okText"></p>
+      <p class="ok-hours" id="okHours"></p>
+      <a class="ok-call js-phone-link" href="tel:+998781137999" data-track="call_success">
+        <span><small id="okCallLead"></small><b class="js-phone-view">+998 78 113 79 99</b><em data-i18n="s_call_note">SOF METAL rasmiy raqami · Du–Sha, 9:00–19:00</em></span>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></i>
+      </a>
+      <p class="ok-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span id="okTip"></span></p>
+      <div class="ok-save">
+        <div><b data-i18n="s_save_t"></b><small id="okSave"></small></div>
+        <button class="btn btn-white btn-sm" type="button" id="vcfBtn"><span data-i18n="s_vcf">Kontaktni saqlash</span></button>
+      </div>
+      <div class="m-actions"><button class="btn btn-light grow" type="button" data-close data-i18n="s_close">Yopish</button></div>
+    </div>
+  </div>
+</div>
+
+<noscript><div style="position:fixed;bottom:0;left:0;right:0;padding:14px;background:#000;color:#fff;text-align:center;z-index:200">SOF METAL: <a href="tel:+998781137999" style="color:#EEFF1F">+998 78 113 79 99</a></div></noscript>
+
+<script>
+/* =====================================================================
+   SOZLAMALAR / НАСТРОЙКИ — faqat shu blokni o‘zgartiring
+   ===================================================================== */
+const CONFIG = {
+  // Arizalar yuboriladigan manzil (Google Apps Script Web App URL yoki o‘z backend).
+  // Bo‘sh qolsa — DEMO rejim: ariza hech qayerga ketmaydi, faqat konsolga chiqadi.
+  ENDPOINT: '',
+  // Meta (Facebook) Pixel ID. Bo‘sh qolsa — pixel yuklanmaydi.
+  META_PIXEL_ID: '',
+  PHONE: '+998781137999',
+  PHONE_VIEW: '+998 78 113 79 99',
+  EMAIL: 'info@sofmetal.uz',
+  WORK_DAYS: [1,2,3,4,5,6],      // 1 = Dushanba ... 6 = Shanba
+  WORK_FROM: 9, WORK_TO: 19,     // Toshkent vaqti
+  MIN_FILL_MS: 3500,             // bundan tez to‘ldirilgan forma = bot
+  DUP_WINDOW_MIN: 30,            // shu raqamdan takroriy ariza bloklanadi (daqiqa)
+  // Ish vaqtida menejer necha daqiqada qo‘ng‘iroq qiladi. Raqam qo‘ysangiz (masalan 15) — tasdiqlash
+  // oynasida «15 daqiqa ichida» deb aniq yoziladi. null — «tez orada».
+  CALLBACK_MIN: null
+};
+
+/* ===================== DATA ===================== */
+const PRODUCTS = [
+  {id:'rebar',      face:'rebar',   uz:'Armatura',          ru:'Арматура',
+   duz:'Poydevor, karkas va monolit ishlar uchun. Turli diametrlar, GOST bo‘yicha.',
+   dru:'Для фундамента, каркаса и монолитных работ. Разные диаметры, по ГОСТ.'},
+  {id:'pipe',       face:'pipe',    uz:'Dumaloq trubalar',  ru:'Трубы круглые',
+   duz:'Elektr payvandlangan va choksiz trubalar — kommunikatsiya va konstruksiyalar uchun.',
+   dru:'Электросварные и бесшовные — для коммуникаций и конструкций.'},
+  {id:'profile',    face:'profile', uz:'Profil trubalar',   ru:'Трубы профильные',
+   duz:'Kvadrat va to‘g‘ri to‘rtburchak kesim — karkas, darvoza, naves va metall konstruksiyalar uchun.',
+   dru:'Квадратное и прямоугольное сечение — для каркасов, ворот, навесов и металлоконструкций.'},
+  {id:'sheet',      face:'sheet',   uz:'List metall',       ru:'Листовой металл',
+   duz:'Issiq va sovuq prokatlangan list — turli qalinliklarda.',
+   dru:'Горячекатаный и холоднокатаный лист — разной толщины.'},
+  {id:'profnastil', face:'prof',    uz:'Profnastil',        ru:'Профнастил',
+   duz:'Tom, devor va to‘siqlar uchun profillangan list.',
+   dru:'Профилированный лист для кровли, стен и заборов.'},
+  {id:'angle',      face:'angle',   uz:'Burchak',           ru:'Уголок',
+   duz:'Teng va teng bo‘lmagan tomonli burchak — rama, tayanch va mustahkamlash uchun.',
+   dru:'Равнополочный и неравнополочный — для рам, опор и усиления.'},
+  {id:'channel',    face:'channel', uz:'Shveller',          ru:'Швеллер',
+   duz:'Yuk ko‘taruvchi konstruksiyalar, oraliqlar va ramalar uchun.',
+   dru:'Для несущих конструкций, пролётов и рам.'},
+  {id:'beam',       face:'beam',    uz:'Balka (qo‘shtavr)', ru:'Балка (двутавр)',
+   duz:'Oraliq yopmalar va og‘ir yuk tushadigan konstruksiyalar uchun.',
+   dru:'Для перекрытий и тяжело нагруженных конструкций.'},
+  {id:'mesh',       face:'mesh',    uz:'Setka (to‘r)',      ru:'Сетка',
+   duz:'Armatura va kladka to‘ri — devor, pol va beton ishlari uchun.',
+   dru:'Арматурная и кладочная сетка — для стен, стяжки и бетонных работ.'}
+];
+const OTHER = {id:'other', uz:'Boshqa', ru:'Другое'};
+
+// Option sets: [key, uz, ru]
+const VOLUMES = [['lt5','5 tonnagacha','До 5 тонн'],['5_20','5–20 tonna','5–20 тонн'],['20_100','20–100 tonna','20–100 тонн'],['100p','100 tonnadan ko‘p — obyekt / loyiha','Более 100 тонн — объект / проект'],['unk','Aniq bilmayman — smeta bo‘yicha hisoblab bering','Точно не знаю — посчитайте по смете']];
+// Mijozlar: [nomi, logotip fayli img/clients/ ichida]. Logotip fayli bo‘lmasa — '' qoldiring, nomi yoziladi.
+const CLIENT_LIST = [['UzAuto',''],['Akfa',''],['KIA','kia.svg'],['BYD',''],['Coca-Cola','cocacola.svg'],['Pepsi','pepsi.svg'],['Ucell',''],['Golden House',''],['NRG',''],['Discover Invest',''],['APEX','']];
+const REGIONS = {
+  uz:['Toshkent shahri','Toshkent viloyati','Andijon','Farg‘ona','Namangan','Sirdaryo','Jizzax','Samarqand','Qashqadaryo','Surxondaryo','Buxoro','Navoiy','Xorazm','Qoraqalpog‘iston'],
+  ru:['г. Ташкент','Ташкентская обл.','Андижан','Фергана','Наманган','Сырдарья','Джизак','Самарканд','Кашкадарья','Сурхандарья','Бухара','Навои','Хорезм','Каракалпакстан']
+};
+const WHENS   = [['now','Bugun-ertaga','Сегодня-завтра'],['week','Shu hafta','На этой неделе'],['month','Shu oy ichida','В течение месяца'],['price','Hozircha narxni bilmoqchiman','Пока узнаю цену']];
+const DELIVS  = [['site','Obyektga yetkazish','Доставка на объект'],['pick','O‘zim olib ketaman','Самовывоз со склада']];
+const CLIENTS = [['legal','Yuridik shaxs','Юрлицо'],['person','Jismoniy shaxs','Физлицо']];
+const METHODS = [['call','Qo‘ng‘iroq','Звонок'],['tg','Telegram','Telegram']];
+
+// GOST 5781 theoretical mass, kg per 1 m
+const REBAR = {6:.222,8:.395,10:.617,12:.888,14:1.21,16:1.58,18:2.0,20:2.47,22:2.98,25:3.85,28:4.83,32:6.31,36:7.99,40:9.87};
+
+const T = {
+uz:{
+  nav_clients:'Mijozlar',nav_geo:'Geografiya',nav_b2b:'Quruvchilarga',
+  hero_kicker:'Metall treyding kompaniyasi',
+  hero_title:'Metall prokat<br>katta hajmda —<br><em>butun O‘zbekistonga</em>',
+  hero_sub:'Ishlab chiqaruvchilardan katta partiyalarda olib, <b>qurilish kompaniyalari, pudratchilar va zavodlarga</b> yetkazamiz. Omborda 1200+ nomenklatura, har bir partiya GOST/TU sertifikati bilan — 14 hududning istalgan obyektiga.',
+  hero_trust:'Bizga ishonch bildirgan kompaniyalar:',
+  fe_name:'Temir',
+  live_on:'Menejerlar onlayn · 19:00 gacha',live_off:'Menejerlar {when} 9:00 dan',
+  w_today:'bugun',w_tomorrow:'ertaga',w_days:['dushanba','seshanba','chorshanba','payshanba','juma','shanba','yakshanba'],
+  statg_l:'yetkazib berish —<br>butun O‘zbekiston',statg_v:'14 hudud',
+  cl_kicker:'Mijozlarimiz',cl_title:'Bizga ishonch<br>bildiradigan kompaniyalar',
+  cl_sub:'Avtomobil sanoati, FMCG, telekom va yirik developerlar — talabchan mijozlar bilan ishlash bizning odatiy ishimiz.',
+  cl_more:'Keyingi — sizning<br>kompaniyangiz →',
+  ev_kicker:'Soha bilan birga',
+  ev_title:'O‘zbekiston Metallurgiya Uyushmasining umumiy yig‘ilishi',
+  ev_text:'2026-yil yakunlari bo‘yicha yig‘ilishda <b>SOF METAL jamoasi</b> metallurgiya korxonalari, ishlab chiqaruvchilar va davlat tashkilotlari vakillari bilan birga ishtirok etdi. Bozorni ichkaridan bilamiz — bu mijozlarimiz uchun katta hajmlarda ham barqaror ta’minot degani.',
+  ev_tag1:'Samarqand · dekabr 2026',ev_tag2:'2026-yil yakunlari',ev_alt:'SOF METAL jamoasi O‘zbekiston Metallurgiya Uyushmasining umumiy yig‘ilishida',
+  ev_org:'Tashkilotchilar:',ev_org1:'O‘zbekiston Metallurgiya Uyushmasi',ev_org2:'Tog‘-kon sanoati va geologiya vazirligi',ev_org3:'Samarqand viloyati hokimligi',
+  geo_kicker:'Geografiya',geo_title:'Butun O‘zbekiston bo‘ylab —<br>har qanday hajmda',
+  geo_hint:'Hududingizni bosing — menejer aynan shu manzilga yetkazish narxini hisoblaydi.',
+  geo_pill:'Toshkent ombori → obyektingiz',geo_lbl_t:'hudud',geo_lbl_d:'Qoraqalpog‘istondan Farg‘ona vodiysigacha',
+  geo_hq:'ombor',
+  geo_foot:'Bitta mashinadan tortib butun obyekt uchun katta partiyalargacha — obyekt grafigiga moslab yetkazamiz.',
+  geo_btn:'Yetkazish narxini bilish',
+  geo_comment:'Yetkazish manzili: {r}',
+  b2b_kicker:'Quruvchilar uchun',
+  b2b_title:'Smetani yuboring —<br>butun obyektni<br>metall bilan yopamiz',
+  b2b_vis:'Qurilish kompaniyalari, pudratchilar va ishlab chiqarish korxonalari uchun',
+  b2b_list:[['Katta hajmlar — doimiy zaxiradan','Omborda 1200+ nomenklatura: armatura, truba, list, balka va boshqalar.'],['Smeta bo‘yicha to‘liq komplektatsiya','Bitta buyurtma, bitta mas’ul menejer — butun ro‘yxat bitta joydan.'],['Yuridik shaxslar uchun to‘liq hujjatlar','Shartnoma, hisob-faktura va har bir partiyaga GOST/TU sertifikatlari.'],['Obyekt grafigi bo‘yicha yetkazish','Toshkent va 14 hududning istalgan nuqtasiga, kerakli partiyalarda.']],
+  b2b_btn:'Smetani yuborish',
+  f_company:'Kompaniya nomi (ixtiyoriy)',f_company_ph:'Masalan, «Qurilish Invest» MChJ',
+  s_call_lead_in:'Kutishni istamasangiz — hoziroq qo‘ng‘iroq qiling:',
+  s_call_lead_out:'Kutishni istamasangiz — {when} 9:00 dan qo‘ng‘iroq qiling:',
+  s_call_note:'SOF METAL rasmiy raqami · Du–Sha, 9:00–19:00',
+  s_tip:'Qo‘ng‘iroq qilganingizda ariza raqamini ayting — {id}. Menejer arizangizni darhol topadi.',
+  meta_title:'SOF METAL — metall prokat Toshkentda: armatura, truba, list, profnastil',
+  meta_desc:'SOF METAL — Toshkentdagi metall prokat ombori. 1200+ nomenklatura, GOST va TU sertifikatlari, O‘zbekiston bo‘ylab yetkazib berish.',
+  nav_catalog:'Katalog',nav_why:'Afzalliklar',nav_process:'Qanday ishlaymiz',nav_calc:'Kalkulyator',nav_faq:'Savollar',nav_contacts:'Kontaktlar',
+  cta_price:'Narx so‘rash',
+  hero_btn_primary:'Narxni bilish',hero_btn_secondary:'Katalogni ko‘rish',
+  hero_note:'Yuridik va jismoniy shaxslar uchun · ulgurji va chakana',
+  hero_badge:'nomenklatura<br>omborda mavjud',
+  hero_chip:'GOST · TU sertifikatlari',
+  hero_cap_t:'Butun O‘zbekiston',hero_cap_d:'14 hududga yetkazib berish',
+  stat1_l:'omborda mavjud<br>nomenklatura',
+  stat2_l:'mashinaga<br>yuklash vaqti',stat2_v:'30–60 daq',
+  stat3_l:'jo‘natish — to‘lov<br>tushgan kuniyoq',stat3_v:'Shu kuni',
+  stat4_l:'bozorda —<br>shu yildan beri',
+  about_kicker:'Biz haqimizda',
+  about_title:'Zavod va obyekt<br>o‘rtasidagi ishonchli bo‘g‘in',
+  about_lead:'SOF METAL — O‘zbekistondagi yirik metall treyding kompaniyalaridan biri. Ishlab chiqaruvchilardan katta partiyalarda olamiz va metall prokatni qurilish obyektlarigacha yetkazamiz.',
+  about_p1:'Murakkab buyurtmalarga ixtisoslashganmiz: obyektingizga kerak bo‘lgan butun assortimentni bitta yetkazishda jamlaymiz. Bir nechta bazani aylanib chiqish, vaqt va transportga ortiqcha pul sarflash shart emas.',
+  about_p2:'2022 yildan beri bozordamiz. Ombor Toshkentning Yangihayot tumanida joylashgan. Mijozlarimiz — qurilish kompaniyalari, pudratchilar, ishlab chiqarish korxonalari va xususiy buyurtmachilar.',
+  who_small:'mijozlarimiz',
+  who_title:'Kimlar bilan ishlaymiz',
+  who_text:'Ulgurji va chakana — hajmidan qat’i nazar, har bir buyurtmaga bir xil e’tibor.',
+  who_pills:['Qurilish kompaniyalari','Pudratchilar','Ishlab chiqarish','Metall konstruksiyalar','Xususiy uy qurilishi'],
+  pile_cap:'assortiment',
+  mq_extra:['GOST · TU','1200+ pozitsiya','14 hudud','Katta hajmlar'],
+  catalog_kicker:'Katalog',
+  catalog_title:'Omborda doim<br>mavjud pozitsiyalar',
+  catalog_sub:'Aniq o‘lcham, marka va kunlik narxni menejer ro‘yxatingiz bo‘yicha aytib beradi.',
+  card_cta:'Narx so‘rash',
+  more_title:'Kerakli pozitsiya ro‘yxatda yo‘qmi?',
+  more_text:'Omborda 1200 dan ortiq nomenklatura bor. Ro‘yxat, smeta yoki chizmani yuboring — topamiz va bitta yetkazishda jamlaymiz.',
+  more_btn:'Ro‘yxatni yuborish',
+  why_kicker:'Afzalliklar',why_title:'Nega SOF METAL',
+  cmp_sticker:'taqqoslash',cmp_l_t:'Odatda',
+  cmp_l1:'Har bir pozitsiya uchun alohida baza qidirasiz',
+  cmp_l2:'Kerakli o‘lcham «keyingi haftaga» qoladi',
+  cmp_l3:'Sertifikat va hujjatlarni so‘rab olish kerak',
+  cmp_l4:'Yuklash uchun yarim kun navbat',
+  cmp_r1:'Butun ro‘yxat — bitta ombor va bitta yetkazishda',
+  cmp_r2:'1200+ nomenklatura doim omborda',
+  cmp_r3:'Har bir partiya GOST/TU sertifikati bilan',
+  cmp_r4:'Mashinaga yuklash — 30 daqiqadan 1 soatgacha',
+  v1_t:'Sertifikatlangan sifat',v1_d:'Har bir partiya GOST va TU standartlariga mos sifat sertifikatlari bilan yetkaziladi.',
+  v2_t:'Hammasi bitta yetkazishda',v2_d:'Murakkab buyurtmani bitta yetkazishda jamlaymiz — armaturadan profnastilgacha.',
+  v3_t:'To‘lov kuni jo‘natish',v3_d:'Mablag‘ hisob raqamga tushgan kuni yoki siz uchun qulay istalgan kunda jo‘natamiz.',
+  v4_t:'O‘zbekiston va MDH bo‘ylab',v4_d:'Metall prokatni obyektingizgacha qulay shartlarda yetkazib beramiz.',
+  proc_kicker:'Jarayon',
+  proc_title:'Arizadan obyektgacha —<br>4 qadam',
+  p1_t:'Ariza',p1_d:'Saytda ariza qoldiring yoki qo‘ng‘iroq qiling. Ro‘yxat, smeta yoki chizma bo‘lsa — menejerga yuboring.',
+  p2_t:'Hisob-kitob',p2_d:'Menejer pozitsiyalar, o‘lchamlar va hajmni aniqlab, joriy narx va yetkazish shartlarini aytadi.',
+  p3_t:'Shartnoma va to‘lov',p3_d:'Yuridik va jismoniy shaxslar uchun. Har bir partiyaga sifat sertifikatlari beriladi.',
+  p4_t:'Yuklash va yetkazish',p4_d:'To‘lov kuni yoki qulay kunda 30–60 daqiqada yuklaymiz va obyektingizga yetkazamiz.',
+  proc_pill:'Du–Sha · 9:00–19:00',proc_btn:'Arizani boshlash',
+  calc_kicker:'Kalkulyator',
+  calc_title:'Necha tonna<br>armatura kerak?',
+  calc_text:'Diametr va miqdorni kiriting — nazariy vaznni hisoblaymiz. Natijani bir tugma bilan menejerga yuboring va aniq narxni oling.',
+  calc_mpm:'1 metr vazni',calc_total:'Umumiy uzunlik',calc_res:'Taxminiy vazn',
+  calc_d:'Diametr, mm',calc_n:'Soni, dona',calc_len:'Bitta armatura uzunligi, m',
+  calc_btn:'Shu hajmga narx olish',
+  calc_note:'Hisob GOST 5781 bo‘yicha nazariy vaznga asoslangan. Haqiqiy vazn biroz farq qilishi mumkin.',
+  faq_kicker:'Savollar',faq_title:'Ko‘p beriladigan<br>savollar',
+  faq_text:'Javob topmadingizmi? Qo‘ng‘iroq qiling — menejer ish vaqtida maslahat beradi.',
+  faq:[
+    ['Katta hajmlarni (100 tonnadan ortiq) yetkazib bera olasizmi?','Ha — katta hajmlar asosiy yo‘nalishimiz. Smeta yoki ro‘yxatni yuboring: menejer hajm, narx va obyekt grafigi bo‘yicha partiyalarga bo‘lib yetkazishni kelishadi.'],
+    ['Yuridik shaxslar uchun qanday hujjatlar beriladi?','Shartnoma, hisob-faktura va har bir partiyaga GOST/TU sifat sertifikatlari.'],
+    ['Jismoniy shaxslarga sotasizmi?','Ha. Yuridik va jismoniy shaxslar bilan ulgurji va chakana ishlaymiz.'],
+    ['Yetkazib berish bormi?','Ha — Toshkent, butun O‘zbekiston va MDH davlatlari bo‘ylab. Narx manzil va hajmga bog‘liq, menejer hisoblab beradi.'],
+    ['Sertifikat berasizmi?','Har bir partiya GOST va TU standartlariga mos sifat sertifikatlari bilan yetkaziladi.'],
+    ['Qancha tez jo‘natasiz?','Mablag‘ hisob raqamga tushgan kuni yoki siz uchun qulay istalgan kunda. Mashinaga yuklash — 30 daqiqadan 1 soatgacha.'],
+    ['Narxni qanday bilsam bo‘ladi?','Ariza qoldiring yoki qo‘ng‘iroq qiling. Metall narxi tez o‘zgaradi, shuning uchun menejer ro‘yxatingiz bo‘yicha kunlik narxni aytadi.'],
+    ['Ombor qayerda joylashgan?','Toshkent, Yangihayot tumani, mo‘ljal — Yangihayot texnoparki. Ish vaqti: Dushanba–Shanba, 9:00–19:00.']
+  ],
+  final_a:'Bitta<br>ariza',final_b:'butun<br>obyekt<br>uchun',
+  contact_title:'aloqadamiz.',
+  contact_hours:'Du–Sha · 9:00–19:00',
+  contact_addr:'Toshkent, Yangihayot tumani, mo‘ljal: Yangihayot texnoparki',
+  contact_btn:'Ariza qoldirish',
+  footer_l:'© SOF METAL — metall prokat yetkazib berish',footer_r:'Toshkent, O‘zbekiston',
+  mobile_call:'Qo‘ng‘iroq',
+  m_step:'Qadam',m_of:'/',
+  m_s1_t:'Qaysi metall prokat kerak?',m_s1_h:'Bir nechtasini tanlash mumkin',
+  m_quick:'Shoshyapsizmi? Faqat telefon qoldiring',
+  m_s2_t:'Taxminan qancha hajm?',m_s2_h:'Aniq bilmasangiz — taxminiysini tanlang',
+  m_s3_t:'Qachon va qanday?',
+  g_when:'Qachon kerak?',g_deliv:'Qanday olasiz?',g_client:'Kim nomidan? (ixtiyoriy)',
+  m_s4_t:'Narxni kimga aytaylik?',
+  m_s4_h:'Menejer ro‘yxatingiz bo‘yicha joriy narx va yetkazish narxini aytadi',
+  f_name:'Ismingiz',f_name_ph:'Masalan, Aziz',
+  f_phone:'Telefon raqamingiz',
+  f_method:'Qanday bog‘lanaylik?',
+  f_comment:'Izoh (ixtiyoriy)',f_comment_ph:'Masalan: Ø12 — 3 t, profnastil — 40 list, Chilonzorga yetkazish',
+  f_consent:'Arizani o‘zim to‘ldirdim va SOF METAL menejeri ko‘rsatilgan raqamga bog‘lanishiga roziman',
+  m_next:'Davom etish',m_back:'Orqaga',m_submit:'Arizani yuborish',m_sending:'Yuborilmoqda…',
+  m_privacy:'Ma’lumotlaringiz faqat buyurtma bo‘yicha aloqa uchun ishlatiladi va uchinchi shaxslarga berilmaydi.',
+  e_pick:'Kamida bitta pozitsiyani tanlang',e_vol:'Hajmni tanlang',e_when:'Qachon kerakligini tanlang',e_deliv:'Qanday olishingizni tanlang',
+  e_name:'Ismingizni kiriting',e_phone:'Raqamni to‘liq kiriting',e_code:'Operator kodi noto‘g‘ri — raqamni tekshiring',e_fake:'Raqam noto‘g‘ri ko‘rinadi — tekshirib qayta kiriting',
+  e_consent:'Iltimos, rozilikni belgilang',
+  e_net:'Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring yoki qo‘ng‘iroq qiling:',
+  s_title:'Rahmat! Arizangiz qabul qilindi',s_num:'Ariza raqami',
+  s_text_call:'{name}, menejerimiz {soon} {phone} raqamiga qo‘ng‘iroq qiladi va ro‘yxatingiz bo‘yicha joriy narx hamda yetkazish shartlarini aytadi.',
+  s_text_tg:'{name}, menejerimiz {soon} Telegram’da {phone} raqamiga yozadi va ro‘yxatingiz bo‘yicha narxni yuboradi.',
+  s_hours_in:'Ish vaqti: Dushanba–Shanba, 9:00–19:00.',
+  s_hours_out:'Hozir ish vaqtidan tashqari. Ish vaqti: Du–Sha, 9:00–19:00.',soon_in:'tez orada',soon_min:'{n} daqiqa ichida',soon_out:'{when} soat 9:00 dan keyin',
+  s_save_t:'Raqamimizni saqlab qo‘ying',
+  s_save_d:'Menejer qo‘ng‘irog‘ini o‘tkazib yubormaslik uchun SOF METAL raqamini telefoningizga saqlab qo‘ying.',
+  s_vcf:'Kontaktni saqlash',s_close:'Yopish',
+  s_dup:'Bu raqamdan ariza yaqinda qabul qilingan — menejer albatta bog‘lanadi.',
+  calc_comment:'Kalkulyator: armatura Ø{d}, {n} dona × {l} m ≈ {t} t'
+},
+ru:{
+  nav_clients:'Клиенты',nav_geo:'География',nav_b2b:'Строителям',
+  hero_kicker:'Металлотрейдинговая компания',
+  hero_title:'Металлопрокат<br>большими объёмами —<br><em>по всему Узбекистану</em>',
+  hero_sub:'Закупаем у производителей крупными партиями и поставляем <b>строительным компаниям, подрядчикам и заводам</b>. 1200+ наименований на складе, каждая партия с сертификатом ГОСТ/ТУ — на любой объект в 14 регионах.',
+  hero_trust:'Нам доверяют:',
+  fe_name:'Железо',
+  live_on:'Менеджеры на связи · до 19:00',live_off:'Менеджеры на связи {when} с 9:00',
+  w_today:'сегодня',w_tomorrow:'завтра',w_days:['в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу','в воскресенье'],
+  statg_l:'доставка —<br>весь Узбекистан',statg_v:'14 регионов',
+  cl_kicker:'Клиенты',cl_title:'Компании,<br>которые нам доверяют',
+  cl_sub:'Автопром, FMCG, телеком и крупные девелоперы — работа с требовательными клиентами для нас обычное дело.',
+  cl_more:'Следующая —<br>ваша компания →',
+  ev_kicker:'Вместе с отраслью',
+  ev_title:'Общее собрание Металлургической ассоциации Узбекистана',
+  ev_text:'На собрании по итогам 2026 года <b>команда SOF METAL</b> участвовала вместе с представителями металлургических предприятий, производителей и госорганов. Мы знаем рынок изнутри — для клиентов это стабильные поставки даже на больших объёмах.',
+  ev_tag1:'Самарканд · декабрь 2026',ev_tag2:'Итоги 2026 года',ev_alt:'Команда SOF METAL на общем собрании Металлургической ассоциации Узбекистана',
+  ev_org:'Организаторы:',ev_org1:'Металлургическая ассоциация Узбекистана',ev_org2:'Министерство горнодобывающей промышленности и геологии',ev_org3:'Хокимият Самаркандской области',
+  geo_kicker:'География',geo_title:'По всему Узбекистану —<br>в любом объёме',
+  geo_hint:'Нажмите на свой регион — менеджер рассчитает доставку именно по этому адресу.',
+  geo_pill:'Склад в Ташкенте → ваш объект',geo_lbl_t:'регионов',geo_lbl_d:'от Каракалпакстана до Ферганской долины',
+  geo_hq:'склад',
+  geo_foot:'От одной машины до крупных партий на весь объект — доставляем по графику вашей стройки.',
+  geo_btn:'Узнать стоимость доставки',
+  geo_comment:'Адрес доставки: {r}',
+  b2b_kicker:'Для строителей',
+  b2b_title:'Пришлите смету —<br>закроем весь объект<br>по металлу',
+  b2b_vis:'Для строительных компаний, подрядчиков и производств',
+  b2b_list:[['Большие объёмы — из постоянного запаса','1200+ наименований на складе: арматура, трубы, лист, балка и другое.'],['Полная комплектация по смете','Один заказ, один ответственный менеджер — весь список из одного места.'],['Полный пакет документов для юрлиц','Договор, счёт-фактура и сертификаты ГОСТ/ТУ на каждую партию.'],['Поставки по графику объекта','В Ташкент и любую точку 14 регионов, нужными партиями.']],
+  b2b_btn:'Отправить смету',
+  f_company:'Название компании (необязательно)',f_company_ph:'Например, ООО «Курилиш Инвест»',
+  s_call_lead_in:'Не хотите ждать — позвоните прямо сейчас:',
+  s_call_lead_out:'Не хотите ждать — позвоните {when} с 9:00:',
+  s_call_note:'Официальный номер SOF METAL · Пн–Сб, 9:00–19:00',
+  s_tip:'При звонке назовите номер заявки — {id}. Менеджер сразу найдёт вашу заявку.',
+  meta_title:'SOF METAL — металлопрокат в Ташкенте: арматура, трубы, лист, профнастил',
+  meta_desc:'SOF METAL — склад металлопроката в Ташкенте. 1200+ наименований, сертификаты ГОСТ и ТУ, доставка по Узбекистану.',
+  nav_catalog:'Каталог',nav_why:'Преимущества',nav_process:'Как работаем',nav_calc:'Калькулятор',nav_faq:'Вопросы',nav_contacts:'Контакты',
+  cta_price:'Узнать цену',
+  hero_btn_primary:'Узнать цену',hero_btn_secondary:'Смотреть каталог',
+  hero_note:'Для юрлиц и физлиц · опт и розница',
+  hero_badge:'наименований<br>в наличии',
+  hero_chip:'Сертификаты ГОСТ · ТУ',
+  hero_cap_t:'Весь Узбекистан',hero_cap_d:'доставка в 14 регионов',
+  stat1_l:'наименований<br>в наличии на складе',
+  stat2_l:'время загрузки<br>машины',stat2_v:'30–60 мин',
+  stat3_l:'отгрузка — в день<br>поступления оплаты',stat3_v:'День в день',
+  stat4_l:'на рынке<br>с года',
+  about_kicker:'О компании',
+  about_title:'Надёжное звено<br>между заводом и объектом',
+  about_lead:'SOF METAL — одна из крупных металлотрейдинговых компаний Узбекистана. Закупаем у производителей крупными партиями и доставляем металлопрокат до строительных объектов.',
+  about_p1:'Специализируемся на сложных заказах: собираем весь нужный объекту ассортимент в одной поставке. Не нужно объезжать несколько баз и переплачивать за время и транспорт.',
+  about_p2:'На рынке с 2022 года. Склад находится в Янгихаётском районе Ташкента. Наши клиенты — строительные компании, подрядчики, производства и частные заказчики.',
+  who_small:'наши клиенты',
+  who_title:'С кем работаем',
+  who_text:'Опт и розница — одинаковое внимание к каждому заказу, независимо от объёма.',
+  who_pills:['Строительные компании','Подрядчики','Производства','Металлоконструкции','Частное строительство'],
+  pile_cap:'ассортимент',
+  mq_extra:['ГОСТ · ТУ','1200+ позиций','14 регионов','Большие объёмы'],
+  catalog_kicker:'Каталог',
+  catalog_title:'Позиции, которые<br>всегда на складе',
+  catalog_sub:'Точные размеры, марки и цену на сегодня менеджер назовёт по вашему списку.',
+  card_cta:'Узнать цену',
+  more_title:'Не нашли нужную позицию?',
+  more_text:'На складе более 1200 наименований. Пришлите список, смету или чертёж — подберём и соберём в одну поставку.',
+  more_btn:'Отправить список',
+  why_kicker:'Преимущества',why_title:'Почему SOF METAL',
+  cmp_sticker:'сравнение',cmp_l_t:'Обычно',
+  cmp_l1:'Под каждую позицию ищете отдельную базу',
+  cmp_l2:'Нужный размер — «на следующей неделе»',
+  cmp_l3:'Сертификаты и документы приходится выпрашивать',
+  cmp_l4:'Полдня в очереди на загрузку',
+  cmp_r1:'Весь список — один склад и одна поставка',
+  cmp_r2:'1200+ наименований всегда в наличии',
+  cmp_r3:'Каждая партия — с сертификатом ГОСТ/ТУ',
+  cmp_r4:'Загрузка машины — от 30 минут до часа',
+  v1_t:'Сертифицированное качество',v1_d:'Каждая партия поставляется с сертификатами качества, соответствующими ГОСТ и ТУ.',
+  v2_t:'Всё в одной поставке',v2_d:'Собираем сложный заказ в одну поставку — от арматуры до профнастила.',
+  v3_t:'Отгрузка в день оплаты',v3_d:'Отгружаем в день поступления средств на расчётный счёт или в любой удобный для вас день.',
+  v4_t:'По Узбекистану и СНГ',v4_d:'Доставляем металлопрокат до вашего объекта на выгодных условиях.',
+  proc_kicker:'Процесс',
+  proc_title:'От заявки до объекта —<br>4 шага',
+  p1_t:'Заявка',p1_d:'Оставьте заявку на сайте или позвоните. Есть список, смета или чертёж — отправьте менеджеру.',
+  p2_t:'Расчёт',p2_d:'Менеджер уточнит позиции, размеры и объём, назовёт актуальную цену и условия доставки.',
+  p3_t:'Договор и оплата',p3_d:'Для юрлиц и физлиц. На каждую партию — сертификаты качества.',
+  p4_t:'Загрузка и доставка',p4_d:'В день оплаты или в удобный день загружаем за 30–60 минут и доставляем на объект.',
+  proc_pill:'Пн–Сб · 9:00–19:00',proc_btn:'Начать заявку',
+  calc_kicker:'Калькулятор',
+  calc_title:'Сколько тонн<br>арматуры нужно?',
+  calc_text:'Укажите диаметр и количество — посчитаем теоретический вес. Отправьте результат менеджеру в один клик и получите точную цену.',
+  calc_mpm:'Вес 1 метра',calc_total:'Общая длина',calc_res:'Ориентировочный вес',
+  calc_d:'Диаметр, мм',calc_n:'Количество, шт',calc_len:'Длина одного прутка, м',
+  calc_btn:'Получить цену на этот объём',
+  calc_note:'Расчёт по теоретической массе ГОСТ 5781. Фактический вес может немного отличаться.',
+  faq_kicker:'Вопросы',faq_title:'Частые<br>вопросы',
+  faq_text:'Не нашли ответ? Позвоните — менеджер проконсультирует в рабочее время.',
+  faq:[
+    ['Можете поставить крупный объём (более 100 тонн)?','Да — крупные объёмы наше основное направление. Пришлите смету или список: менеджер согласует объём, цену и поставку партиями по графику объекта.'],
+    ['Какие документы для юрлиц?','Договор, счёт-фактура и сертификаты качества ГОСТ/ТУ на каждую партию.'],
+    ['Продаёте физическим лицам?','Да. Работаем с юридическими и физическими лицами, оптом и в розницу.'],
+    ['Есть доставка?','Да — по Ташкенту, всему Узбекистану и странам СНГ. Стоимость зависит от адреса и объёма, менеджер рассчитает.'],
+    ['Даёте сертификаты?','Каждая партия поставляется с сертификатами качества, соответствующими ГОСТ и ТУ.'],
+    ['Как быстро отгружаете?','В день поступления средств на расчётный счёт или в любой удобный для вас день. Загрузка машины — от 30 минут до часа.'],
+    ['Как узнать цену?','Оставьте заявку или позвоните. Цены на металл меняются быстро, поэтому менеджер назовёт актуальную цену по вашему списку.'],
+    ['Где находится склад?','Ташкент, Янгихаётский район, ориентир — Янгихаётский технопарк. Режим работы: Пн–Сб, 9:00–19:00.']
+  ],
+  final_a:'Одна<br>заявка',final_b:'на весь<br>объект',
+  contact_title:'на связи.',
+  contact_hours:'Пн–Сб · 9:00–19:00',
+  contact_addr:'Ташкент, Янгихаётский район, ориентир: Янгихаётский технопарк',
+  contact_btn:'Оставить заявку',
+  footer_l:'© SOF METAL — поставка металлопроката',footer_r:'Ташкент, Узбекистан',
+  mobile_call:'Позвонить',
+  m_step:'Шаг',m_of:'/',
+  m_s1_t:'Какой металлопрокат нужен?',m_s1_h:'Можно выбрать несколько',
+  m_quick:'Торопитесь? Оставьте только телефон',
+  m_s2_t:'Какой примерно объём?',m_s2_h:'Если точно не знаете — выберите примерно',
+  m_s3_t:'Когда и как?',
+  g_when:'Когда нужно?',g_deliv:'Как получите?',g_client:'От кого заказ? (необязательно)',
+  m_s4_t:'Кому сообщить цену?',
+  m_s4_h:'Менеджер назовёт актуальную цену и стоимость доставки по вашему списку',
+  f_name:'Ваше имя',f_name_ph:'Например, Азиз',
+  f_phone:'Номер телефона',
+  f_method:'Как с вами связаться?',
+  f_comment:'Комментарий (необязательно)',f_comment_ph:'Например: Ø12 — 3 т, профнастил — 40 листов, доставка на Чиланзар',
+  f_consent:'Я сам(а) заполнил(а) заявку и согласен(на), чтобы менеджер SOF METAL связался со мной по указанному номеру',
+  m_next:'Далее',m_back:'Назад',m_submit:'Отправить заявку',m_sending:'Отправляем…',
+  m_privacy:'Данные используются только для связи по заказу и не передаются третьим лицам.',
+  e_pick:'Выберите хотя бы одну позицию',e_vol:'Выберите объём',e_when:'Укажите, когда нужно',e_deliv:'Выберите способ получения',
+  e_name:'Введите имя',e_phone:'Введите номер полностью',e_code:'Неверный код оператора — проверьте номер',e_fake:'Номер выглядит некорректно — проверьте и введите снова',
+  e_consent:'Пожалуйста, подтвердите согласие',
+  e_net:'Не удалось отправить. Проверьте интернет и попробуйте ещё раз или позвоните:',
+  s_title:'Спасибо! Заявка принята',s_num:'Номер заявки',
+  s_text_call:'{name}, наш менеджер {soon} позвонит на номер {phone} и назовёт актуальную цену и условия доставки по вашему списку.',
+  s_text_tg:'{name}, наш менеджер {soon} напишет вам в Telegram на номер {phone} и пришлёт цену по вашему списку.',
+  s_hours_in:'Режим работы: Пн–Сб, 9:00–19:00.',
+  s_hours_out:'Сейчас нерабочее время. Режим работы: Пн–Сб, 9:00–19:00.',soon_in:'в ближайшее время',soon_min:'в течение {n} минут',soon_out:'{when} после 9:00',
+  s_save_t:'Сохраните наш номер',
+  s_save_d:'Сохраните номер SOF METAL в телефоне, чтобы не пропустить звонок менеджера.',
+  s_vcf:'Сохранить контакт',s_close:'Закрыть',
+  s_dup:'Заявка с этого номера уже принята — менеджер обязательно свяжется.',
+  calc_comment:'Калькулятор: арматура Ø{d}, {n} шт × {l} м ≈ {t} т'
+}};
+
+/* ===================== HELPERS ===================== */
+const $ = (s,c=document)=>c.querySelector(s);
+const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+let LANG = 'uz';
+const t = k => (T[LANG][k] ?? T.uz[k] ?? '');
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag,attrs={},parent)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n};
+const fmtNum = (n,d=0)=>n.toLocaleString(LANG==='ru'?'ru-RU':'uz-UZ',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/ /g,' ');
+
+/* ===================== VISUALS ===================== */
+// Profile faces (100x100 box) — extruded by stacking copies
+const FACES = {
+  rebar:{d:'M22 62a14 14 0 1 0 28 0a14 14 0 1 0-28 0zM50 62a14 14 0 1 0 28 0a14 14 0 1 0-28 0zM36 38a14 14 0 1 0 28 0a14 14 0 1 0-28 0z'},
+  pipe:{d:'M20 56a28 28 0 1 0 56 0a28 28 0 1 0-56 0zM27 56a21 21 0 1 1 42 0a21 21 0 1 1-42 0z',eo:1},
+  profile:{d:'M20 28h56v56H20zM27 35v42h42V35z',eo:1},
+  sheet:{d:'M8 62h80v6H8z',steps:26},
+  prof:{d:'M6 70h10l6-20h12l6 20h10l6-20h12l6 20h10',stroke:4},
+  angle:{d:'M24 28h10v48h44v10H24z'},
+  channel:{d:'M26 26h48v9H36v42h38v9H26z'},
+  beam:{d:'M22 26h54v9H54v42h22v9H22v-9h22V35H22z'},
+  mesh:{d:'M12 40h72M12 56h72M12 72h72M24 28v56M44 28v56M64 28v56',stroke:2.6,steps:6}
+};
+function lerpHex(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function profileSVG(key){
+  const f=FACES[key];const svg=el('svg',{viewBox:'-4 -22 128 124',class:'prof','aria-hidden':'true'});
+  const steps=f.steps||18,dx=1.25,dy=-1.0;
+  for(let i=steps;i>0;i--){
+    const c=lerpHex('#2F343B','#8D96A1',1-i/steps);
+    const a={d:f.d,transform:`translate(${(i*dx).toFixed(2)} ${(i*dy).toFixed(2)})`};
+    if(f.stroke){Object.assign(a,{fill:'none',stroke:c,'stroke-width':f.stroke,'stroke-linejoin':'round','stroke-linecap':'round'})}else{Object.assign(a,{fill:c});if(f.eo)a['fill-rule']='evenodd'}
+    el('path',a,svg);
+  }
+  const front={d:f.d};
+  if(f.stroke){Object.assign(front,{fill:'none',stroke:'url(#gSteel)','stroke-width':f.stroke,'stroke-linejoin':'round','stroke-linecap':'round'})}
+  else{Object.assign(front,{fill:'url(#gSteel)',stroke:'rgba(255,255,255,.7)','stroke-width':.8});if(f.eo)front['fill-rule']='evenodd'}
+  el('path',front,svg);
+  return svg;
+}
+function pipesSVG(svg,seed=7,r=50,accents=true){
+  let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const W=600,H=720,dy=r*1.73;let idx=0;
+  for(let row=-1,y=-r*.3;y<H+r;row++,y+=dy){
+    const off=(row%2)?r:0;
+    for(let x=-r+off;x<W+r;x+=r*2){
+      idx++;
+      const rr=r*(.9+rnd()*.09), cx=x+(rnd()-.5)*3, cy=y+(rnd()-.5)*3;
+      const g=el('g',{},svg);
+      let fill='url(#gPipeOuter)';
+      if(accents){ if(idx===17||idx===41) fill='url(#gPipeRed)'; }
+      el('circle',{cx,cy,r:rr,fill},g);
+      el('circle',{cx,cy,r:rr*.79,fill:'url(#gPipeInner)'},g);
+      el('circle',{cx,cy,r:rr*.79,fill:'none',stroke:'url(#gRim)','stroke-width':2},g);
+      el('circle',{cx:cx-rr*.05,cy:cy-rr*.05,r:rr*.985,fill:'none',stroke:'rgba(255,255,255,.55)','stroke-width':1.2},g);
+    }
+  }
+}
+
+// Rebar bundle (ribbed bars, diagonal) — metal visual used until real photos are added
+function rebarSVG(svg,seed=3,angle=-24){
+  let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  svg.innerHTML='';const id='rb'+seed;
+  const defs=el('defs',{},svg);
+  const g1=el('linearGradient',{id:id+'g',x1:0,y1:0,x2:0,y2:1},defs);
+  [['0','#2a2d31'],['.18','#7d848c'],['.38','#d9dde1'],['.5','#9aa1a9'],['.78','#3d4247'],['1','#16181b']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},g1));
+  const g2=el('linearGradient',{id:id+'r',x1:0,y1:0,x2:0,y2:1},defs);
+  [['0','#3a1013'],['.38','#ff5a60'],['.5','#e0262d'],['1','#4a0b0e']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},g2));
+  const pt=el('pattern',{id:id+'p',width:16,height:40,patternUnits:'userSpaceOnUse',patternTransform:'skewX(-28)'},defs);
+  el('rect',{x:0,y:0,width:4,height:40,fill:'rgba(0,0,0,.32)'},pt);el('rect',{x:4,y:0,width:2,height:40,fill:'rgba(255,255,255,.22)'},pt);
+  el('rect',{x:0,y:0,width:600,height:720,fill:'#141619'},svg);
+  const G=el('g',{transform:`rotate(${angle} 300 360)`},svg);
+  const H=30;let row=0;
+  for(let y=-420;y<1140;y+=H-3,row++){
+    const x0=-500+rnd()*120, w=1700, red=(row===27);
+    const b=el('g',{},G);
+    el('rect',{x:x0,y,width:w,height:H,rx:H/2,fill:`url(#${id}${red?'r':'g'})`},b);
+    el('rect',{x:x0,y:y+2,width:w,height:H-4,rx:(H-4)/2,fill:`url(#${id}p)`,opacity:.9},b);
+    el('rect',{x:x0,y:y+H*.47,width:w,height:1.6,fill:'rgba(255,255,255,.35)'},b);
+    // bar end (cut face) for some bars
+    if(rnd()>.55){const ex=x0+rnd()*500+620;el('ellipse',{cx:ex,cy:y+H/2,rx:7,ry:H/2-1,fill:'#5b6168',stroke:'#2a2d31','stroke-width':1.5},b);el('rect',{x:ex,y,width:w,height:H,fill:'#141619'},b)}
+  }
+  el('rect',{x:0,y:0,width:600,height:720,fill:'url(#'+id+'v)'},svg);
+  const v=el('radialGradient',{id:id+'v',cx:.5,cy:.45,r:.75},defs);el('stop',{offset:'.55','stop-color':'#000','stop-opacity':0},v);el('stop',{offset:'1','stop-color':'#000','stop-opacity':.55},v);
+}
+
+/* ===================== RENDER (language dependent) ===================== */
+function renderCatalog(){
+  const g=$('#catalogGrid');g.innerHTML='';
+  PRODUCTS.forEach((p,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='card rv';b.dataset.product=p.id;b.dataset.open='catalog_'+p.id;
+    b.innerHTML=`<div class="card-vis"><span class="card-no">${String(i+1).padStart(2,'0')}</span><span class="circle-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18L18 6M8 6h10v10"/></svg></span></div>
+      <div class="card-body"><h3>${p[LANG]}</h3><p>${p['d'+LANG]}</p><span class="card-cta"><span>${t('card_cta')}</span> →</span></div>`;
+    b.querySelector('.card-vis').appendChild(profileSVG(p.face));
+    g.appendChild(b);
+  });
+  const m=document.createElement('div');m.className='card-more rv';
+  m.innerHTML=`<div><h3>${t('more_title')}</h3><p>${t('more_text')}</p></div><button class="btn btn-white" type="button" data-open="catalog_more" data-product="other">${t('more_btn')}<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></button>`;
+  g.appendChild(m);
+}
+function renderMarquee(){
+  const items=[...PRODUCTS.map(p=>({t:p[LANG],f:p.face})),...t('mq_extra').map(x=>({t:x}))];
+  const tr=$('#mq1');tr.innerHTML='';
+  for(let k=0;k<2;k++) items.forEach(it=>{
+    const d=document.createElement('div');d.className='marquee-item';
+    const i=document.createElement('i');
+    if(it.f) i.appendChild(profileSVG(it.f)); else i.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#22D65A"/></svg>';
+    d.appendChild(i);d.append(it.t);tr.appendChild(d);
+  });
+}
+function renderPile(){
+  const pos=[[2,20,44],[16,3,-24],[28,40,-33],[31,17,7],[46,3,0],[50,40,-6],[59,22,52],[69,44,-38],[74,8,-14],[86,30,68]];
+  const words=[...PRODUCTS.map(p=>p[LANG].replace(/\s*\(.*\)/,'')),'GOST'];
+  const box=$('#pile');box.innerHTML='';
+  pos.forEach((p,i)=>{if(!words[i])return;const s=document.createElement('span');s.textContent=words[i];s.style.left=p[0]+'%';s.style.bottom=p[1]+'%';s.style.transform=`rotate(${p[2]}deg)`;box.appendChild(s)});
+  const dot=document.createElement('span');dot.className='dot';box.appendChild(dot);
+}
+function renderClients(){
+  const g=$('#clientsGrid');g.innerHTML='';
+  CLIENT_LIST.forEach(([n,file])=>{const d=document.createElement('div');d.className='client rv';d.textContent=n;
+    if(file){const im=new Image();im.alt=n;im.decoding='async';im.onload=()=>{d.textContent='';d.appendChild(im)};im.src='img/clients/'+file}
+    g.appendChild(d)});
+  const m=document.createElement('button');m.type='button';m.className='client more rv';m.dataset.open='clients_more';m.dataset.client='legal';m.innerHTML=t('cl_more');g.appendChild(m);
+}
+function renderRegions(){
+  const g=$('#regions');g.innerHTML='';
+  REGIONS[LANG].forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.className='region'+(i===0?' hq':'');b.dataset.open='geo_region';b.dataset.regionView=r;
+    b.textContent=r;if(i===0){const sm=document.createElement('small');sm.textContent=t('geo_hq');b.appendChild(sm)}g.appendChild(b)});
+}
+function renderB2B(){
+  const l=$('#b2bList');l.innerHTML='';
+  t('b2b_list').forEach((x,i)=>{const li=document.createElement('li');li.innerHTML=`<i>${String(i+1).padStart(2,'0')}</i><div><b>${x[0]}</b><span>${x[1]}</span></div>`;l.appendChild(li)});
+}
+/* Tashkent time helpers for live status & success screen */
+function nextOpenLabel(){
+  const n=tashkentNow();
+  if(CONFIG.WORK_DAYS.includes(n.wd)&&n.h<CONFIG.WORK_FROM) return t('w_today');
+  for(let i=1;i<=7;i++){const wd=((n.wd-1+i)%7)+1;if(CONFIG.WORK_DAYS.includes(wd))return i===1?t('w_tomorrow'):t('w_days')[wd-1]}
+  return t('w_tomorrow');
+}
+function renderLive(){
+  const l=$('#liveStatus');if(!l)return;const on=isWorkTime();
+  l.classList.toggle('on',on);$('span',l).textContent=on?t('live_on'):t('live_off').replace('{when}',nextOpenLabel());
+}
+function renderWho(){const w=$('#whoPills');w.innerHTML='';t('who_pills').forEach(x=>{const s=document.createElement('span');s.textContent=x;w.appendChild(s)})}
+function renderFaq(){
+  const l=$('#faqList');l.innerHTML='';
+  t('faq').forEach((q,i)=>{const d=document.createElement('details');if(i===0)d.open=true;
+    d.innerHTML=`<summary>${q[0]}<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>${q[1]}</p>`;l.appendChild(d)});
+}
+function optButtons(container,list,name,multi){
+  const c=$(container);const prev=new Set($$('[aria-pressed="true"]',c).map(b=>b.dataset.v));c.innerHTML='';
+  list.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.v=o[0];b.dataset.name=name;
+    b.setAttribute('aria-pressed',prev.has(o[0])?'true':'false');if(!multi)b.setAttribute('role','radio');
+    if(o[3]){b.appendChild(o[3])}b.append(o[1]);c.appendChild(b)});
+}
+function renderModalOpts(){
+  const prods=PRODUCTS.map(p=>{const ic=profileSVG(p.face);ic.setAttribute('class','ico');return [p.id,p[LANG],p.ru,ic]});
+  prods.push([OTHER.id,OTHER[LANG],OTHER.ru]);
+  optButtons('#optProducts',prods,'products',true);
+  optButtons('#optVolume',VOLUMES.map(v=>[v[0],v[LANG==='ru'?2:1]]),'volume');
+  optButtons('#optWhen',WHENS.map(v=>[v[0],v[LANG==='ru'?2:1]]),'when');
+  optButtons('#optDeliv',DELIVS.map(v=>[v[0],v[LANG==='ru'?2:1]]),'deliv');
+  optButtons('#optClient',CLIENTS.map(v=>[v[0],v[LANG==='ru'?2:1]]),'client');
+  optButtons('#optMethod',METHODS.map(v=>[v[0],v[LANG==='ru'?2:1]]),'method');
+  if(!$('#optMethod [aria-pressed="true"]')) $('#optMethod .opt').setAttribute('aria-pressed','true');
+}
+
+function applyLang(lang){
+  LANG = (lang==='ru')?'ru':'uz';
+  document.documentElement.lang = LANG==='ru'?'ru':'uz';
+  try{localStorage.setItem('sm_lang',LANG)}catch(e){}
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG?'true':'false'));
+  $$('[data-i18n]').forEach(n=>{const v=t(n.dataset.i18n);if(typeof v==='string')n.textContent=v});
+  $$('[data-i18n-html]').forEach(n=>{n.innerHTML=t(n.dataset.i18nHtml)});
+  $$('[data-i18n-ph]').forEach(n=>{n.placeholder=t(n.dataset.i18nPh)});
+  document.title=t('meta_title');
+  $('meta[name="description"]').setAttribute('content',t('meta_desc'));
+  $$('[data-i18n-alt]').forEach(n=>{n.alt=t(n.dataset.i18nAlt)});
+  renderCatalog();renderMarquee();renderPile();renderWho();renderFaq();renderModalOpts();renderClients();renderRegions();renderB2B();renderLive();
+  $('#fCompany').hidden=!sel('#optClient').includes('legal');
+  updateStepNo();calc();observe();
+  if(okState) fillOk(okState);
+}
+
+/* ===================== REVEAL ===================== */
+let io;
+function observe(){
+  if(!('IntersectionObserver' in window)){$$('.rv').forEach(n=>n.classList.add('in'));return}
+  io = io || new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  $$('.rv:not(.in)').forEach(n=>io.observe(n));
+}
+
+/* ===================== CALCULATOR ===================== */
+let cD=12;
+function buildDiam(){const c=$('#diam');Object.keys(REBAR).forEach(d=>{const b=document.createElement('button');b.type='button';b.textContent='Ø'+d;b.dataset.d=d;b.setAttribute('aria-pressed',+d===cD?'true':'false');c.appendChild(b)});
+  c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cD=+b.dataset.d;$$('button',c).forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));calc()});
+  ['#cN','#cL'].forEach(s=>$(s).addEventListener('input',calc));
+}
+let calcState={};
+function calc(){
+  const n=Math.max(0,parseFloat($('#cN').value)||0), l=Math.max(0,parseFloat(String($('#cL').value).replace(',','.'))||0);
+  const mpm=REBAR[cD], len=n*l, kg=len*mpm, tn=kg/1000;
+  $('#cMpm').textContent=fmtNum(mpm,3)+(LANG==='ru'?' кг':' kg');
+  $('#cLen').textContent=fmtNum(len,len%1?1:0)+(LANG==='ru'?' м':' m');
+  $('#cT').textContent=fmtNum(tn,2)+(LANG==='ru'?' т':' t');
+  $('#cKg').textContent=fmtNum(kg,0)+(LANG==='ru'?' кг':' kg');
+  calcState={d:cD,n,l,t:tn};
+}
+function volFromTons(tn){return tn<5?'lt5':tn<=20?'5_20':tn<=100?'20_100':'100p'}
+
+/* ===================== MODAL / FORM ===================== */
+const modal=$('#modal');let step=1,openedAt=0,lastFocus=null,source='',fromCalc=null,okState=null,quick=false;
+function openModal(src,product,client,region){
+  source=src||'';if(region)source+=':'+region;lastFocus=document.activeElement;openedAt=Date.now();okState=null;quick=false;
+  $('#leadForm').hidden=false;$('#mOk').classList.remove('act');$('#mHead').hidden=false;
+  if(product){$$('#optProducts .opt').forEach(b=>{if(b.dataset.v===product)b.setAttribute('aria-pressed','true')})}
+  if(fromCalc){
+    $$('#optProducts .opt').forEach(b=>{if(b.dataset.v==='rebar')b.setAttribute('aria-pressed','true')});
+    const v=volFromTons(fromCalc.t);$$('#optVolume .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'));
+  }
+  if(client){$$('#optClient .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===client?'true':'false'));$('#fCompany').hidden=client!=='legal'}
+  if(region){$$('#optDeliv .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='site'?'true':'false'));
+    const c=$('#inComment');if(!c.value.trim()||/^(Yetkazish manzili|Адрес доставки):/.test(c.value))c.value=t('geo_comment').replace('{r}',region)}
+  // if products preselected skip to step 2
+  goStep(product||fromCalc ? (fromCalc?3:2) : 1);
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');
+  setTimeout(()=>{const f=$('.m-step.act .opt, .m-step.act input',modal)||$('.m-close');f&&f.focus({preventScroll:true})},60);
+  track('trackCustom','FormOpen',{source});
+}
+function closeModal(){
+  modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('lock');
+  fromCalc=null;if(lastFocus)lastFocus.focus({preventScroll:true});
+  if(okState) resetForm();
+}
+function resetForm(){
+  $('#leadForm').reset();$$('#leadForm .opt').forEach(b=>b.setAttribute('aria-pressed','false'));
+  $('#optMethod .opt').setAttribute('aria-pressed','true');okState=null;clearErr();$('#fCompany').hidden=true;
+}
+function updateStepNo(){const n=$('#mStepNo');if(n)n.textContent=`${t('m_step')} ${Math.min(step,4)} ${t('m_of')} 4`}
+function goStep(n){
+  step=n;$$('#leadForm .m-step').forEach(s=>s.classList.toggle('act',+s.dataset.step===n));
+  $$('.m-prog i').forEach((i,k)=>i.classList.toggle('on',k<n));
+  $('#mBack').style.visibility=n>1?'visible':'hidden';
+  $('#mNext').hidden=n===4;$('#mSubmit').hidden=n!==4;
+  updateStepNo();clearErr();
+  $('.mbox').scrollTop=0;
+  if(n===4) setTimeout(()=>$('#inName').focus({preventScroll:true}),80);
+  track('trackCustom','FormStep',{step:n});
+}
+function clearErr(){$('#mErr').textContent='';$$('#leadForm .bad').forEach(n=>n.classList.remove('bad'))}
+function sel(container){return $$(`${container} [aria-pressed="true"]`).map(b=>b.dataset.v)}
+function err(msg){$('#mErr').textContent=msg}
+function validStep(n){
+  clearErr();
+  if(n===1&&!sel('#optProducts').length){err(t('e_pick'));return false}
+  if(n===2&&!sel('#optVolume').length){err(t('e_vol'));return false}
+  if(n===3){if(!sel('#optWhen').length){err(t('e_when'));return false}if(!sel('#optDeliv').length){err(t('e_deliv'));return false}}
+  return true;
+}
+// option clicks
+modal.addEventListener('click',e=>{
+  const o=e.target.closest('.opt');if(!o)return;
+  const c=o.parentElement;const multi=c.id==='optProducts';
+  if(multi){o.setAttribute('aria-pressed',o.getAttribute('aria-pressed')==='true'?'false':'true')}
+  else{$$('.opt',c).forEach(b=>b.setAttribute('aria-pressed',b===o?'true':'false'))}
+  clearErr();
+  if(c.id==='optVolume') setTimeout(()=>goStep(3),220);
+  if(c.id==='optClient') $('#fCompany').hidden=o.dataset.v!=='legal';
+});
+$('#mNext').addEventListener('click',()=>{if(validStep(step))goStep(step+1)});
+$('#mBack').addEventListener('click',()=>{if(quick&&step===4){quick=false;goStep(1);return}goStep(Math.max(1,step-1))});
+$('#mQuick').addEventListener('click',()=>{quick=true;goStep(4)});
+modal.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeModal()});
+document.addEventListener('keydown',e=>{
+  if(!modal.classList.contains('open'))return;
+  if(e.key==='Escape')closeModal();
+  if(e.key==='Tab'){const f=$$('button:not([hidden]),input:not(.hp),textarea,[href]',$('.mbox')).filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+  if(e.key==='Enter'&&step<4&&e.target.tagName!=='TEXTAREA'&&!e.target.closest('.opt')){e.preventDefault();$('#mNext').click()}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-open]');if(!b)return;
+  e.preventDefault();openModal(b.dataset.open,b.dataset.product,b.dataset.client,b.dataset.regionView);
+});
+
+/* phone */
+const CODES=['20','33','50','55','61','62','65','66','67','69','70','71','72','73','74','75','76','77','78','79','87','88','90','91','93','94','95','97','98','99'];
+function phoneDigits(v){let d=String(v).replace(/\D/g,'');if(d.length>9&&d.startsWith('998'))d=d.slice(3);return d.slice(0,9)}
+function phoneFmt(d){let o='';if(d.length>0)o='('+d.slice(0,2);if(d.length>=2)o+=') ';if(d.length>2)o+=d.slice(2,5);if(d.length>5)o+='-'+d.slice(5,7);if(d.length>7)o+='-'+d.slice(7,9);return o}
+function phoneCheck(d){
+  if(d.length<9)return 'e_phone';
+  if(!CODES.includes(d.slice(0,2)))return 'e_code';
+  const rest=d.slice(2);if(/^(\d)\1{6}$/.test(rest)||rest==='1234567'||rest==='7654321')return 'e_fake';
+  return '';
+}
+const inPhone=$('#inPhone');
+inPhone.addEventListener('input',()=>{const d=phoneDigits(inPhone.value);inPhone.value=phoneFmt(d);$('#fPhone').classList.remove('bad')});
+inPhone.addEventListener('keydown',e=>{if(e.key==='Backspace'&&/[)\s-]$/.test(inPhone.value)){e.preventDefault();const d=phoneDigits(inPhone.value);inPhone.value=phoneFmt(d.slice(0,-1))}});
+$('#inName').addEventListener('input',()=>$('#fName').classList.remove('bad'));
+$('#inConsent').addEventListener('change',()=>$('#fConsent').classList.remove('bad'));
+
+/* tracking & context */
+const UTM=(()=>{const keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','yclid'];
+  let saved={};try{saved=JSON.parse(sessionStorage.getItem('sm_utm')||'{}')}catch(e){}
+  const q=new URLSearchParams(location.search);let ch=false;keys.forEach(k=>{if(q.get(k)){saved[k]=q.get(k);ch=true}});
+  if(ch)try{sessionStorage.setItem('sm_utm',JSON.stringify(saved))}catch(e){}return saved})();
+function cookie(n){const m=document.cookie.match('(^|;)\\s*'+n+'=([^;]*)');return m?decodeURIComponent(m[2]):''}
+function track(type,name,params,opts){try{if(window.fbq)fbq(type,name,params||{},opts||{})}catch(e){}}
+function tashkentNow(){
+  const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tashkent',weekday:'short',hour:'2-digit',minute:'2-digit',year:'numeric',month:'2-digit',day:'2-digit',hour12:false}).formatToParts(new Date());
+  const g=k=>(p.find(x=>x.type===k)||{}).value;const wd={Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:7}[g('weekday')];const h=+g('hour');
+  return {wd,h,str:`${g('day')}.${g('month')}.${g('year')} ${g('hour')}:${g('minute')}`};
+}
+function isWorkTime(){const n=tashkentNow();return CONFIG.WORK_DAYS.includes(n.wd)&&n.h>=CONFIG.WORK_FROM&&n.h<CONFIG.WORK_TO}
+function labelRu(list,keys){return keys.map(k=>{const o=list.find(x=>x[0]===k);return o?o[2]:k})}
+
+/* submit */
+$('#leadForm').addEventListener('submit',async e=>{
+  e.preventDefault();clearErr();
+  const name=$('#inName').value.trim().replace(/\s+/g,' ');const d=phoneDigits(inPhone.value);let bad=false;
+  if(name.length<2||!/[\p{L}]/u.test(name)){$('#fName').classList.add('bad');bad=true}
+  const pe=phoneCheck(d);if(pe){$('#phoneMsg').textContent=t(pe);$('#fPhone').classList.add('bad');bad=true}
+  if(!$('#inConsent').checked){$('#fConsent').classList.add('bad');if(!bad)err(t('e_consent'));bad=true}
+  if(bad){const f=$('#leadForm .bad .inp, #leadForm .bad input');f&&f.focus();return}
+
+  const phone='+998'+d;const method=sel('#optMethod')[0]||'call';
+  // duplicate guard
+  try{const last=JSON.parse(localStorage.getItem('sm_last')||'null');if(last&&last.phone===phone&&Date.now()-last.t<CONFIG.DUP_WINDOW_MIN*60000){showOk({id:last.id,name,phone,method,dup:true});return}}catch(_){}
+  const id='SM-'+String(Date.now()).slice(-6);
+  // bot guard: honeypot or too-fast fill -> fake success, nothing is sent
+  if($('#hp').value||Date.now()-openedAt<CONFIG.MIN_FILL_MS){showOk({id,name,phone,method});return}
+
+  const prodKeys=sel('#optProducts');
+  const prodLabels=prodKeys.map(k=>{const p=PRODUCTS.find(x=>x.id===k);return p?p.ru:OTHER.ru});
+  let comment=$('#inComment').value.trim();
+  const calcNote=fromCalc?T.ru.calc_comment.replace('{d}',fromCalc.d).replace('{n}',fromCalc.n).replace('{l}',fromCalc.l).replace('{t}',fmtNum(fromCalc.t,2)):'';
+  const now=tashkentNow();
+  const payload={
+    id,created_at:new Date().toISOString(),created_tashkent:now.str,
+    name,phone,contact_method:method==='tg'?'Telegram':'Звонок',
+    products:prodLabels.join(', ')||'—',
+    volume:labelRu(VOLUMES,sel('#optVolume')).join('')||'—',
+    timing:labelRu(WHENS,sel('#optWhen')).join('')||'—',
+    delivery:labelRu(DELIVS,sel('#optDeliv')).join('')||'—',
+    client_type:labelRu(CLIENTS,sel('#optClient')).join('')||'—',
+    company:$('#fCompany').hidden?'':$('#inCompany').value.trim(),
+    comment,calc:calcNote,quick_form:quick?'да':'нет',
+    lang:LANG.toUpperCase(),source,page:location.href.split('#')[0],referrer:document.referrer,
+    utm_source:UTM.utm_source||'',utm_medium:UTM.utm_medium||'',utm_campaign:UTM.utm_campaign||'',utm_content:UTM.utm_content||'',utm_term:UTM.utm_term||'',
+    fbclid:UTM.fbclid||'',fbp:cookie('_fbp'),fbc:cookie('_fbc')||(UTM.fbclid?`fb.1.${Date.now()}.${UTM.fbclid}`:''),
+    fill_seconds:Math.round((Date.now()-openedAt)/1000),user_agent:navigator.userAgent,work_time:isWorkTime()?'да':'нет'
+  };
+  const btn=$('#mSubmit');const old=btn.innerHTML;btn.disabled=true;btn.innerHTML=`<span class="spin"></span><span>${t('m_sending')}</span>`;
+  try{
+    if(CONFIG.ENDPOINT){
+      const r=await fetch(CONFIG.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      let j={};try{j=await r.json()}catch(_){}
+      if(j&&j.ok===false)throw new Error(j.error||'rejected');
+    }else{console.warn('[SOF METAL] DEMO: CONFIG.ENDPOINT bo‘sh — ariza yuborilmadi.',payload)}
+    try{localStorage.setItem('sm_last',JSON.stringify({phone,t:Date.now(),id}))}catch(_){}
+    track('track','Lead',{content_name:payload.products,content_category:payload.volume},{eventID:id});
+    showOk({id,name,phone,method});
+  }catch(ex){
+    err(`${t('e_net')} ${CONFIG.PHONE_VIEW}`);
+  }finally{btn.disabled=false;btn.innerHTML=old}
+});
+function fillOk(s){
+  $('#okId').textContent=s.id;
+  const pv='+998 '+phoneFmt(s.phone.slice(4));const work=isWorkTime();const when=nextOpenLabel();
+  const soon=work?(CONFIG.CALLBACK_MIN?t('soon_min').replace('{n}',CONFIG.CALLBACK_MIN):t('soon_in')):t('soon_out').replace('{when}',when);
+  $('#okText').textContent=s.dup?t('s_dup'):t(s.method==='tg'?'s_text_tg':'s_text_call').replace('{name}',s.name).replace('{phone}',pv).replace('{soon}',soon);
+  $('#okHours').textContent=work?'':t('s_hours_out');$('#okHours').hidden=work;
+  $('#okCallLead').textContent=work?t('s_call_lead_in'):t('s_call_lead_out').replace('{when}',when);
+  $('#okTip').textContent=t('s_tip').replace('{id}',s.id);
+  $('#okSave').textContent=t('s_save_d');
+}
+function showOk(s){
+  okState=s;$('#leadForm').hidden=true;$('#mOk').classList.add('act');fillOk(s);$('.mbox').scrollTop=0;
+}
+$('#vcfBtn').addEventListener('click',()=>{
+  const v=['BEGIN:VCARD','VERSION:3.0','FN:SOF METAL — metall prokat','ORG:SOF METAL','TEL;TYPE=WORK,VOICE:'+CONFIG.PHONE,'EMAIL:'+CONFIG.EMAIL,'URL:https://sofmetal.uz','END:VCARD'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='SOF-METAL.vcf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+});
+$('#calcBtn').addEventListener('click',()=>{calc();fromCalc={...calcState};openModal('calculator')});
+
+/* phone/email from config */
+$$('.js-phone-link').forEach(a=>{a.href='tel:'+CONFIG.PHONE;a.addEventListener('click',()=>track('track','Contact',{method:'phone',place:a.dataset.track||''}))});
+$$('.js-phone-view').forEach(s=>s.textContent=CONFIG.PHONE_VIEW);
+$$('.js-email-link').forEach(a=>a.href='mailto:'+CONFIG.EMAIL);
+$$('.js-email-view').forEach(s=>s.textContent=CONFIG.EMAIL);
+
+/* header state */
+const hdr=$('.header');addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10),{passive:true});
+
+/* Meta Pixel (loads only if ID set) */
+if(CONFIG.META_PIXEL_ID){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',CONFIG.META_PIXEL_ID);fbq('track','PageView');
+}
+
+/* lang switch */
+$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+
+/* counters */
+(function(){
+  const els=$$('[data-count]');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const n=e.target,to=+n.dataset.count,suf=n.dataset.suffix||'',t0=performance.now();
+    const f=now=>{const k=Math.min(1,(now-t0)/1400),v=Math.round(to*(1-Math.pow(1-k,3)));n.textContent=v+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.4});
+  els.forEach(n=>co.observe(n));
+})();
+setInterval(renderLive,60000);
+
+/* init */
+rebarSVG($('#heroPipes'),11,-24);
+rebarSVG($('#heroRebarM'),5,-58);
+rebarSVG($('#finalPipes'),23,-64);
+/* mobile bar: show after hero CTAs leave the screen */
+(function(){const bar=$('.mbar'),cta=$('.hero-ctas');if(!bar||!cta)return;
+  if(!('IntersectionObserver' in window)){bar.classList.add('show');return}
+  new IntersectionObserver(es=>es.forEach(e=>bar.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0))).observe(cta)})();
+(function(){const v=$('#b2bVis');v.insertBefore(profileSVG('beam'),v.firstChild)})();
+buildDiam();
+(function(){
+  const q=new URLSearchParams(location.search).get('lang');
+  let saved='';try{saved=localStorage.getItem('sm_lang')||''}catch(e){}
+  const nav=(navigator.language||'').toLowerCase();
+  applyLang(q||saved||(nav.startsWith('ru')?'ru':'uz'));
+})();
+</script>
+</body>
+</html>

@@ -1,1 +1,115 @@
-# sofmetal
+# SOFMETAL — lid yig‘uvchi landing (UZ / RU)
+
+Fayllar:
+- `index.html` — landing sahifasining o‘zi. Bitta fayl, server kerak emas: istalgan hostingga yuklash mumkin.
+- `google-apps-script.gs` — arizalarni qabul qiladi, Google Sheets jadvaliga yozadi va menejerlarning Telegram guruhiga yuboradi.
+
+## 1. Arizalarni Telegram + Google Sheets'ga ulash (10 daqiqa)
+
+1. @BotFather orqali bot yarating va tokenini oling. Botni menejerlar guruhiga qo‘shing.
+2. Guruh ID sini oling. Masalan, guruhga @getidsbot ni qo‘shing: ID `-100…` ko‘rinishida bo‘ladi.
+3. Yangi Google Sheet oching → **Kengaytmalar → Apps Script**. `google-apps-script.gs` matnini to‘liq qo‘ying.
+4. **Project Settings → Script properties** bo‘limiga ikkita qiymat qo‘shing:
+   - `TG_TOKEN` = bot tokeni
+   - `TG_CHAT_ID` = guruh ID si
+5. Muharrirda `testTelegram` funksiyasini ishga tushiring. Ruxsat so‘raladi — bering. Guruhga test xabar kelishi kerak.
+6. **Deploy → New deployment → Web app**:
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+7. Berilgan URL ni (`https://script.google.com/macros/s/…/exec`) `index.html` ichidagi `CONFIG.ENDPOINT` ga qo‘ying.
+
+> `ENDPOINT` bo‘sh tursa, sahifa DEMO rejimida ishlaydi: forma "yuborildi" deb ko‘rsatadi, lekin ariza hech qayerga ketmaydi. Reklamani yoqishdan oldin albatta ulang va bitta test ariza yuborib ko‘ring.
+
+## 2. Meta Pixel
+
+`CONFIG.META_PIXEL_ID` ga pixel ID ni yozing. Sahifa quyidagi hodisalarni yuboradi:
+- `PageView` — sahifa ochilganda
+- `FormOpen`, `FormStep` (custom) — forma ochilganda va har bir qadamda
+- `Lead` — faqat ariza serverga muvaffaqiyatli yetib borgandan keyin. `eventID` = ariza raqami, shuning uchun keyinchalik Conversions API ulansa, hodisalar dublikat bo‘lmaydi.
+- `Contact` — telefon raqami bosilganda
+
+Reklamada maqsadni **Leads → Website**, konversiya hodisasini esa **Lead** qilib qo‘ying (Instant Forms o‘rniga).
+
+## 3. Reklama havolalari
+
+Til `?lang=` orqali tanlanadi. UZ va RU auditoriyalariga alohida havola bering:
+
+```
+https://SIZNING-DOMEN/?lang=uz&utm_source=facebook&utm_campaign={{campaign.name}}&utm_content={{ad.name}}
+https://SIZNING-DOMEN/?lang=ru&utm_source=facebook&utm_campaign={{campaign.name}}&utm_content={{ad.name}}
+```
+
+UTM, `fbclid`, `_fbp` va `_fbc` qiymatlari har bir arizaga qo‘shib yuboriladi va jadvalda alohida ustunlarda turadi. Shu orqali qaysi kreativdan qanday sifatli lid kelayotganini ko‘rasiz.
+
+## 4. "Men ariza qoldirmovdim" muammosiga qarshi nima qilingan
+
+| Muammo (FB Instant Form) | Landingdagi yechim |
+|---|---|
+| Ism va telefon avtomatik to‘ladi, odam bilmay bosib yuboradi | Avval 3 ta savol (nima kerak, hajm, qachon). Telefonni odam o‘zi kiritadi |
+| Odam nimaga ariza qoldirganini eslamaydi | Menejer xabarda mahsulot, hajm, muddat va izohni ko‘radi va suhbatni shundan boshlaydi |
+| "Men emasman" | Majburiy belgi: *"Arizani o‘zim to‘ldirdim va menejer bog‘lanishiga roziman"* |
+| Notanish raqamdan qo‘ng‘iroqni ko‘tarmaydi | Muvaffaqiyat oynasida ariza raqami, kompaniya raqami va **"Kontaktni saqlash"** (vCard) tugmasi chiqadi |
+| Noto‘g‘ri yoki soxta raqamlar | +998 niqobi, operator kodini tekshirish, `1111111` / `1234567` kabi raqamlarni rad etish |
+| Botlar va spam | Yashirin honeypot maydoni, 3,5 soniyadan tez to‘ldirilgan formalar yuborilmaydi |
+| Bir odam bir necha marta yuboradi | 30 daqiqa ichidagi takroriy ariza brauzerda ham, serverda ham bloklanadi ("Дубль" statusi) |
+| Kechasi kelgan lid "sovib" qoladi | Ish vaqtidan tashqari: "menejer ertalab 9:00 dan keyin bog‘lanadi" deb yoziladi, Telegram'da 🌙 belgisi chiqadi |
+
+## 5. Hosting
+
+`index.html` ni istalgan statik hostingga yuklang: Netlify, Vercel, Cloudflare Pages yoki oddiy cPanel. Subdomen qulay, masalan `go.sofmetal.uz`.
+
+## 6. Mijoz bilan tasdiqlash kerak bo‘lgan joylar
+
+Barcha ma'lumot sofmetal.uz saytidan olingan (qidiruv natijalari orqali). Sahifani ishga tushirishdan oldin quyidagilarni SOFMETAL bilan bir tekshirib oling:
+- Telefon raqam (+998 78 113-79-99), manzil va ish vaqti (Du–Sha, 9:00–19:00)
+- Mahsulotlar ro‘yxati va tavsiflar
+- Haqiqiy logotip va mahsulot fotosuratlari. Hozir vizual qismdagi metall profillar kod bilan chizilgan.
+
+---
+
+## 2-versiya: yangiliklar
+
+- **Brend:** qizil "Fe 26" logotip, qizil asosiy rang, "SOF METAL" nomi.
+- **Hero:** qorong‘i, metall fakturali blok. Asosiy xabar: katta hajm va butun O‘zbekiston, ostida ishonch bildirgan kompaniyalar ro‘yxati. Toshkent vaqti bo‘yicha jonli holat ko‘rsatiladi («Menejerlar onlayn» yoki «ertaga 9:00 dan»).
+- **Yangi bo‘limlar:**
+  - Mijozlar.
+  - Metallurgiya Uyushmasi yig‘ilishi (fotosurat).
+  - Geografiya: 14 hudud. Hudud bosilsa, ariza manzil bilan ochiladi.
+  - Quruvchilar uchun (B2B). Ariza «Yuridik shaxs» tanlangan holda ochiladi.
+- **Forma:**
+  - Hajm variantlari yiriklashtirildi: 5 / 20 / 100 / 100+ tonna.
+  - Yuridik shaxs tanlansa, «Kompaniya nomi» maydoni chiqadi.
+- **Tasdiqlash oynasi:**
+  - Menejer qachon qo‘ng‘iroq qilishi aniq ko‘rsatiladi («tez orada» yoki «ertaga soat 9:00 dan keyin»).
+  - Katta qizil tugma: rasmiy raqam +998 78 113 79 99.
+  - Qo‘ng‘iroqda ariza raqamini aytish bo‘yicha maslahat.
+- **Telegram:** 20–100 va 100+ tonnalik arizalar 🔥 «КРУПНЫЙ ОБЪЁМ» belgisi bilan keladi. Jadvalga «Компания» ustuni qo‘shildi.
+
+### Sozlash
+- `CONFIG.CALLBACK_MIN`: masalan `15` qo‘ysangiz, ish vaqtida «15 daqiqa ichida qo‘ng‘iroq qiladi» deb yoziladi. Faqat jamoa bu muddatga rioya qila olsa qo‘ying.
+- **Rasmlar** (`img/` papkasi, index.html yonida turishi shart):
+  - `event-1.jpg`: uyushma yig‘ilishi (bor).
+  - `hero.jpg`, `truck.jpg`, `site.jpg`: ixtiyoriy. Fayl bo‘lmasa, metall uslubidagi zaxira fon ko‘rsatiladi.
+
+---
+
+## 3-versiya: mobil va logotiplar
+
+- **Mobil versiya qayta ishlandi** (Instagram/Reels'dan kirish uchun):
+  - Birinchi ekranda: sarlavha, «Narxni bilish» tugmasi, qo‘ng‘iroq tugmasi va mijozlar ro‘yxati.
+  - Pastki panel faqat hero'dan o‘tgandan keyin chiqadi.
+  - Forma pastdan ochiladigan oyna ko‘rinishida; tugmalar doim ko‘rinib turadi.
+  - Katalog 2 ustunda.
+- **Kalkulyator:** natija bloki oq bo‘lib qolish xatosi tuzatildi.
+- **Mijozlar logotiplari** `img/clients/` papkasida turadi. Yangisini qo‘shish uchun faylni shu papkaga joylang va `index.html` dagi `CLIENT_LIST` ro‘yxatida nom yoniga fayl nomini yozing:
+  `['UzAuto','uzauto.svg']`.
+  SVG yoki shaffof fonli PNG eng yaxshi ishlaydi.
+- **Dumaloqchalar olib tashlandi:** ularning o‘rnida armatura vizuali.
+- **Rasm qo‘yiladigan joylar** (ixtiyoriy, `img/` ichida):
+  - `hero.jpg`: kompyuter hero rasmi;
+  - `hero-m.jpg`: mobil hero foni;
+  - `truck.jpg`, `site.jpg`, `final.jpg`.
+
+## GitHub Pages
+- Repozitoriyda **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`** ni tanlang.
+- 1–2 daqiqadan keyin sayt `https://<akkaunt>.github.io/<repo>/` manzilida ochiladi.
