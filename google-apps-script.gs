@@ -8,7 +8,7 @@
  * Script Properties (Loyiha sozlamalari → Script properties):
  *   TG_TOKEN    — @BotFather bergan bot token (majburiy)
  *   TG_CHAT_ID  — guruh ID si, masalan -1001234567890 (findChatId() o‘zi yozib qo‘yadi)
- *   TG_THREAD_ID — guruhdagi mavzu (Topics) ID si, ixtiyoriy (createTopic() o‘zi yozib qo‘yadi)
+ *   TG_THREAD_ID — guruhdagi mavzu (Topics) ID si, ixtiyoriy (findTopic() yoki createTopic() o‘zi yozib qo‘yadi)
  *
  * Bitta bot va bitta guruhni bir nechta loyiha ishlatishi mumkin: har bir loyiha o‘z mavzusiga (Topic) yozadi.
  *
@@ -16,7 +16,7 @@
  * "Leads" varag‘iga ham yoziladi. Jadvalsiz ham ishlaydi: unda arizalar faqat Telegram'ga boradi.
  */
 
-const PROJECT_NAME = 'SOF METAL'; // guruhdagi mavzu (Topic) nomi
+const TOPIC_NAME = 'Sofmetal Lead'; // guruhdagi mavzu (Topic) nomi — arizalar shu mavzuga tushadi
 const SHEET_NAME = 'Leads';
 const DUP_MINUTES = 30; // shu raqamdan 30 daqiqa ichida qayta kelgan ariza Telegram'ga yuborilmaydi
 
@@ -231,25 +231,53 @@ function findChatId() {
 }
 
 /**
- * Guruhda Topics yoqilgandan keyin bir marta ishga tushiring (▶ Run):
- * bot PROJECT_NAME nomli mavzu ochadi va uning ID sini TG_THREAD_ID ga yozadi.
- * Bot guruhda admin bo‘lishi va "Manage topics / Управление темами" huquqi yoqilgan bo‘lishi kerak.
+ * Mavzu guruhda QO‘LDA ochilgan bo‘lsa — shuni ishga tushiring (▶ Run).
+ * TOPIC_NAME nomli mavzuni topadi va TG_THREAD_ID hamda guruhning yangi TG_CHAT_ID sini saqlaydi.
+ * Topilmasa: mavzu ichiga istalgan xabar yozing va qayta ishga tushiring.
  */
+function findTopic() {
+  const p = PropertiesService.getScriptProperties();
+  const token = p.getProperty('TG_TOKEN');
+  if (!token) throw new Error('Avval Script properties ga TG_TOKEN qo‘shing');
+  const res = tgCall(token, 'getUpdates', {});
+  if (!res.ok) throw new Error('Telegram: ' + res.description);
+  const topics = {};
+  (res.result || []).forEach(u => {
+    const m = u.message || u.edited_message;
+    if (!m || !m.chat || !m.message_thread_id) return;
+    const created = m.forum_topic_created || (m.reply_to_message && m.reply_to_message.forum_topic_created);
+    const key = m.chat.id + '#' + m.message_thread_id;
+    if (!topics[key]) topics[key] = { chat: m.chat.id, thread: m.message_thread_id, name: '' };
+    if (created) topics[key].name = created.name;
+  });
+  const list = Object.values(topics);
+  list.forEach(t => console.log(`mavzu "${t.name || '?'}" → thread ${t.thread}, guruh ${t.chat}`));
+  const hit = list.find(t => t.name.trim().toLowerCase() === TOPIC_NAME.trim().toLowerCase());
+  if (!hit) {
+    console.log(`"${TOPIC_NAME}" mavzusi topilmadi. Shu mavzu ichiga istalgan xabar yozing va findTopic ni qayta ishga tushiring.`);
+    return;
+  }
+  p.setProperty('TG_CHAT_ID', String(hit.chat));
+  p.setProperty('TG_THREAD_ID', String(hit.thread));
+  console.log(`✅ "${TOPIC_NAME}" ulandi: TG_THREAD_ID = ${hit.thread}, TG_CHAT_ID = ${hit.chat}. Endi testTelegram() ni ishga tushiring.`);
+}
+
+/** Mavzu hali yo‘q bo‘lsa: bot TOPIC_NAME nomli mavzuni o‘zi ochadi (botda "Manage topics" huquqi kerak). */
 function createTopic() {
   const p = PropertiesService.getScriptProperties();
   const token = p.getProperty('TG_TOKEN');
   let chat = p.getProperty('TG_CHAT_ID');
   if (!token || !chat) throw new Error('Avval TG_TOKEN va TG_CHAT_ID kerak (findChatId)');
-  let res = tgCall(token, 'createForumTopic', { chat_id: chat, name: PROJECT_NAME });
+  let res = tgCall(token, 'createForumTopic', { chat_id: chat, name: TOPIC_NAME });
   const mig = res && res.parameters && res.parameters.migrate_to_chat_id;
   if (!res.ok && mig) {
     chat = String(mig);
     p.setProperty('TG_CHAT_ID', chat);
-    res = tgCall(token, 'createForumTopic', { chat_id: chat, name: PROJECT_NAME });
+    res = tgCall(token, 'createForumTopic', { chat_id: chat, name: TOPIC_NAME });
   }
   if (!res.ok) throw new Error('Telegram: ' + res.description + ' — guruhda Topics yoqilganmi va botda "Manage topics" huquqi bormi?');
   p.setProperty('TG_THREAD_ID', String(res.result.message_thread_id));
-  console.log(`✅ "${PROJECT_NAME}" mavzusi ochildi (TG_THREAD_ID = ${res.result.message_thread_id}). Endi testTelegram() ni ishga tushiring.`);
+  console.log(`✅ "${TOPIC_NAME}" mavzusi ochildi (TG_THREAD_ID = ${res.result.message_thread_id}). Endi testTelegram() ni ishga tushiring.`);
 }
 
 /** Sinov arizasi: guruhga test xabar keladi (va jadval bo‘lsa — qator qo‘shiladi). */
