@@ -102,8 +102,11 @@ html{-webkit-tap-highlight-color:transparent}
 .hero-bg{display:none;position:absolute!important;inset:0;z-index:0!important;overflow:hidden;border-radius:inherit}
 .hero-bg svg,.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,15,.35) 0%,rgba(12,13,15,.55) 30%,rgba(12,13,15,.9) 58%,#0C0D0F 80%)}
-.client img{width:72%;height:46px;object-fit:contain;opacity:.88;transition:opacity .3s,filter .3s}
-.client:hover img{opacity:1;filter:invert(1)}
+.client .lg{display:grid;grid-template:100%/100%;place-items:center;width:72%;height:46px}
+.client .lg img{grid-area:1/1;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
+.client .lg .m{opacity:.88}.client .lg .c{opacity:0}
+.client.logo-on:hover{background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.client.logo-on:hover .m{opacity:0}.client.logo-on:hover .c{opacity:1}
 
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -533,7 +536,7 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
 
   .clients{grid-template-columns:repeat(3,1fr);gap:6px}
   .client{height:84px;border-radius:18px;font-size:15px;padding:8px}
-  .client img{height:30px;width:76%}
+  .client .lg{height:30px;width:76%}
   .client.more{font-size:12.5px}
 
   .about-lead{font-size:21px;text-indent:0}
@@ -1572,7 +1575,11 @@ function renderPile(){
 function renderClients(){
   const g=$('#clientsGrid');g.innerHTML='';
   CLIENT_LIST.forEach(([n,file])=>{const d=document.createElement('div');d.className='client rv';d.textContent=n;
-    if(file){const im=new Image();im.alt=n;im.decoding='async';im.onload=()=>{d.textContent='';d.appendChild(im)};im.src='img/clients/'+file}
+    if(file){const im=new Image();im.alt=n;im.className='m';im.decoding='async';
+      im.onload=()=>{const w=document.createElement('span');w.className='lg';w.appendChild(im);
+        const c=new Image();c.alt='';c.className='c';c.decoding='async';c.loading='lazy';c.setAttribute('aria-hidden','true');
+        c.onload=()=>d.classList.add('logo-on');c.src='img/clients/'+file.replace(/\.(\w+)$/,'-c.$1');w.appendChild(c);
+        d.textContent='';d.appendChild(w)};im.src='img/clients/'+file}
     g.appendChild(d)});
   const m=document.createElement('button');m.type='button';m.className='client more rv';m.dataset.open='clients_more';m.dataset.client='legal';m.innerHTML=t('cl_more');g.appendChild(m);
 }
