@@ -10,6 +10,10 @@
  *   TG_CHAT_ID  — guruh ID si, masalan -1001234567890 (findChatId() o‘zi yozib qo‘yadi)
  *   TG_THREAD_ID — guruhdagi mavzu (Topics) ID si, ixtiyoriy (findTopic() yoki createTopic() o‘zi yozib qo‘yadi)
  *
+ *   META_CAPI_TOKEN — Meta Conversions API tokeni, ixtiyoriy (Events Manager → pixel → Settings → Generate access token).
+ *                    Qo‘yilsa — har bir ariza Meta'ga serverdan ham "Lead" bo‘lib boradi (blokerlar/iOS to‘sa ham).
+ *   META_TEST_CODE  — ixtiyoriy, Events Manager → Test events kodi (sinov paytida; keyin o‘chiring).
+ *
  * Bitta bot va bitta guruhni bir nechta loyiha ishlatishi mumkin: har bir loyiha o‘z mavzusiga (Topic) yozadi.
  *
  * Skriptni Google Sheets ichidan oching (Kengaytmalar → Apps Script) — shunda har bir ariza
@@ -18,6 +22,8 @@
 
 const TOPIC_NAME = 'Sofmetal Lead'; // guruhdagi mavzu (Topic) nomi — arizalar shu mavzuga tushadi
 const SHEET_NAME = 'Leads';
+const META_PIXEL_ID = '1070793921183767'; // saytdagi CONFIG.META_PIXEL_ID bilan bir xil
+const GRAPH_VERSION = 'v23.0';
 const DUP_MINUTES = 30; // shu raqamdan 30 daqiqa ichida qayta kelgan ariza Telegram'ga yuborilmaydi
 
 const COLUMNS = [
@@ -55,7 +61,10 @@ function doPost(e) {
     const saved = saveToSheet(data);
 
     // raqam faqat ariza haqiqatan yetib borgandan keyin "eslab qolinadi"
-    if (!isDup && (tg === 'ok' || saved)) markSent(phone);
+    if (!isDup && (tg === 'ok' || saved)) {
+      markSent(phone);
+      sendCapiLead(data); // xato bo‘lsa ham saytga ta'sir qilmaydi
+    }
 
     // Telegram ham, jadval ham ishlamasa — saytga xato qaytaramiz (mijoz telefon raqamini ko‘radi)
     if (!isDup && tg !== 'ok' && !saved) return json({ ok: false, error: 'delivery_failed' });
@@ -72,10 +81,11 @@ function doPost(e) {
 function doGet() {
   const p = PropertiesService.getScriptProperties();
   return json({
-    ok: true, service: 'sofmetal-leads', version: 3,
+    ok: true, service: 'sofmetal-leads', version: 4,
     tg_token: p.getProperty('TG_TOKEN') ? 'bor' : 'YO‘Q',
     tg_chat_id: p.getProperty('TG_CHAT_ID') ? 'bor' : 'YO‘Q',
-    tg_topic: p.getProperty('TG_THREAD_ID') ? 'bor' : 'yo‘q (umumiy chat)'
+    tg_topic: p.getProperty('TG_THREAD_ID') ? 'bor' : 'yo‘q (umumiy chat)',
+    meta_capi: p.getProperty('META_CAPI_TOKEN') ? 'bor' : 'yo‘q'
   });
 }
 
@@ -162,6 +172,62 @@ function tgCall(token, method, body) {
   } catch (err) {
     return { ok: false, description: String(err) };
   }
+}
+
+/* ============================ META CONVERSIONS API (ixtiyoriy) ============================ */
+
+/** Arizani Meta'ga serverdan "Lead" sifatida yuboradi. event_id = ariza raqami — pixel bilan dublikat bo‘lmaydi. */
+function sendCapiLead(d) {
+  const p = PropertiesService.getScriptProperties();
+  const token = p.getProperty('META_CAPI_TOKEN');
+  if (!token || !META_PIXEL_ID) return 'skip';
+  try {
+    const user = {
+      ph: [sha256(String(d.phone || '').replace(/\D/g, ''))],
+      country: [sha256('uz')]
+    };
+    const fn = String(d.name || '').trim().toLowerCase().split(/\s+/)[0];
+    if (fn) user.fn = [sha256(fn)];
+    if (d.fbp) user.fbp = String(d.fbp);
+    if (d.fbc) user.fbc = String(d.fbc);
+    if (d.user_agent) user.client_user_agent = String(d.user_agent);
+    const body = {
+      data: [{
+        event_name: 'Lead',
+        event_time: Math.floor(Date.now() / 1000),
+        event_id: String(d.id || ''),
+        action_source: 'website',
+        event_source_url: String(d.page || ''),
+        user_data: user,
+        custom_data: { content_name: String(d.products || ''), content_category: String(d.volume || '') }
+      }]
+    };
+    const test = p.getProperty('META_TEST_CODE');
+    if (test) body.test_event_code = test;
+    const r = UrlFetchApp.fetch(`https://graph.facebook.com/${GRAPH_VERSION}/${META_PIXEL_ID}/events?access_token=${encodeURIComponent(token)}`, {
+      method: 'post', contentType: 'application/json', payload: JSON.stringify(body), muteHttpExceptions: true
+    });
+    const res = JSON.parse(r.getContentText() || '{}');
+    if (res.events_received) return 'ok';
+    console.warn('CAPI: ' + r.getContentText());
+    return 'error';
+  } catch (err) {
+    console.warn('CAPI: ' + err);
+    return 'error';
+  }
+}
+
+function sha256(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)
+    .map(b => ('0' + (b & 0xff).toString(16)).slice(-2)).join('');
+}
+
+/** Sinov: Meta'ga test "Lead" yuboradi. Avval META_TEST_CODE qo‘ying — Events Manager → Test events'da ko‘rinadi. */
+function testCapi() {
+  console.log('CAPI: ' + sendCapiLead({
+    id: 'SM-CAPITEST', name: 'Test', phone: '+998901112233', products: 'Арматура', volume: '5–20 тонн',
+    page: 'https://elmun-technologies.github.io/sofmetal/', user_agent: 'Mozilla/5.0 (test)'
+  }));
 }
 
 /* ============================ SHEET (ixtiyoriy) ============================ */

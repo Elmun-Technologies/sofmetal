@@ -44,6 +44,16 @@ Bitta bot va bitta guruhga bir nechta saytning arizalari tushishi mumkin — har
 
 Mavzu o‘chirib yuborilsa, arizalar yo‘qolmaydi — umumiy chatga tushadi.
 
+**E. Meta Pixel va Conversions API**
+
+Saytda pixel `1070793921183767` ulangan (SOF METAL biznesi, sofmetal reklama kabineti). Hodisalar: `PageView`, `Lead` (ariza yuborilganda, `eventID` = ariza raqami), `Contact` (telefon bosilganda), shuningdek `FormOpen` / `FormStep` (custom).
+
+Server orqali ham `Lead` yuborish (ixtiyoriy, tavsiya etiladi — blokerlar va iOS to‘sa ham lid Meta'ga yetadi):
+1. Events Manager → pixel `1070793921183767` → **Settings** → **Conversions API** → **Generate access token** → nusxalang.
+2. Apps Script → Script properties: `META_CAPI_TOKEN` = token.
+3. Sinov: `META_TEST_CODE` = Events Manager → **Test events** dagi kod → **`testCapi`** ni Run → Test events'da `Lead` ko‘rinadi → keyin `META_TEST_CODE` ni o‘chiring.
+4. **Manage deployments → ✏️ → New version → Deploy**.
+
 **Guruhga keladigan xabar:**
 - ariza raqami, mijoz ismi va kompaniyasi, telefon (Telegram'da bosiladigan bo‘ladi);
 - nima kerak, hajm, muddat, yetkazish, izoh, reklama manbasi (utm);
