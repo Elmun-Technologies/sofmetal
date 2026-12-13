@@ -10,11 +10,18 @@
 <meta property="og:description" content="Armatura, truba, list, profnastil, burchak, shveller, balka. 1200+ nomenklatura omborda.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E0262D'/%3E%3Ctext x='32' y='46' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='32' fill='%23fff' text-anchor='middle'%3EFe%3C/text%3E%3Ctext x='9' y='17' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='11' fill='%23fff'%3E26%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/onest-lat.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* til: ?lang= > saqlangan > brauzer. RU bo‘lsa, matn almashguncha sahifa yashiriladi (max 1.2s) */
+(function(){var q=(location.search.match(/[?&]lang=(ru|uz)/)||[])[1],s='';try{s=localStorage.getItem('sm_lang')||''}catch(e){}
+var l=q||s||((navigator.language||'').toLowerCase().indexOf('ru')===0?'ru':'uz');if(l==='ru'){var d=document.documentElement;d.lang='ru';d.className+=' i18n-wait'}})();</script>
 
 <style>
+@font-face{font-family:'Onest';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/onest-lat.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B7,U+00BB,U+00D7-00D8,U+00F8,U+2013-2014,U+2018-2019,U+201C-201D,U+2026}
+@font-face{font-family:'Onest';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/onest-cyr.woff2) format('woff2');unicode-range:U+0401,U+0410-044F,U+0451}
+.i18n-wait body{opacity:0;animation:i18nShow 0s 1.2s forwards}
+@keyframes i18nShow{to{opacity:1}}
+/* pastdagi bo‘limlar ekranga yaqinlashgandagina chiziladi — birinchi ekran tezroq */
+.section,.marquee{content-visibility:auto;contain-intrinsic-size:auto 900px}
 :root{
   --bg:#E6E6E6;
   --panel:#F3F3F3;
@@ -727,14 +734,14 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
   <!-- HERO -->
   <section class="hero" aria-labelledby="h1">
     <div class="hero-left">
-      <div class="hero-bg" aria-hidden="true"><svg id="heroRebarM" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice"></svg><img src="img/hero-m.jpg" alt="" onerror="this.remove()"></div>
-      <div class="hero-top rv">
+      <div class="hero-bg" aria-hidden="true"><svg id="heroRebarM" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice"></svg><img data-slot="heroM" alt=""></div>
+      <div class="hero-top">
         <span class="kicker red" data-i18n="hero_kicker">Metall treyding kompaniyasi</span>
         <span class="live" id="liveStatus"><i></i><span></span></span>
       </div>
-      <h1 id="h1" class="rv d1" data-i18n-html="hero_title"></h1>
-      <p class="hero-sub rv d2" data-i18n-html="hero_sub"></p>
-      <div class="hero-ctas rv d3">
+      <h1 id="h1" data-i18n-html="hero_title">Metall prokat<br>katta hajmda —<br><em>butun O‘zbekistonga</em></h1>
+      <p class="hero-sub" data-i18n-html="hero_sub">Ishlab chiqaruvchilardan katta partiyalarda olib, <b>qurilish kompaniyalari, pudratchilar va zavodlarga</b> yetkazamiz. Omborda 1200+ nomenklatura, har bir partiya GOST/TU sertifikati bilan — 14 hududning istalgan obyektiga.</p>
+      <div class="hero-ctas">
         <button class="btn btn-red" type="button" data-open="hero">
           <span data-i18n="hero_btn_primary">Narxni bilish</span>
           <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
@@ -746,16 +753,16 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
           <small data-i18n="hero_trust">Bizga ishonch bildirgan kompaniyalar:</small>
           <div class="ht-list"><span>UzAuto</span><span>Akfa</span><span>KIA</span><span>BYD</span><span>Coca-Cola</span><span>Ucell</span></div>
         </div>
-        <div class="badge rv">
+        <div class="badge">
           <span class="badge-num">1200+</span>
-          <span class="badge-txt" data-i18n-html="hero_badge"></span>
+          <span class="badge-txt" data-i18n-html="hero_badge">nomenklatura<br>omborda mavjud</span>
         </div>
       </div>
     </div>
 
     <div class="hero-right">
       <svg class="pipes" id="heroPipes" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Armatura"></svg>
-      <img class="hero-img" src="img/hero.jpg" alt="" onerror="this.remove()">
+      <img class="hero-img" data-slot="hero" alt="">
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="reeded" aria-hidden="true"></div>
       <div class="fe-big" aria-hidden="true"><small>26</small><b>Fe</b><span>55,845</span><em data-i18n="fe_name">Temir</em></div>
@@ -773,17 +780,17 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
 
   <!-- STATS -->
   <section class="stats" aria-label="Raqamlar">
-    <div class="stat rv"><span class="stat-l" data-i18n-html="stat1_l"></span><span class="stat-v" data-count="1200" data-suffix="+">1200+</span></div>
-    <div class="stat rv d1"><span class="stat-l" data-i18n-html="statg_l"></span><span class="stat-v" data-i18n="statg_v"></span></div>
-    <div class="stat rv d2"><span class="stat-l" data-i18n-html="stat2_l"></span><span class="stat-v" data-i18n="stat2_v"></span></div>
-    <div class="stat rv d3"><span class="stat-l" data-i18n-html="stat3_l"></span><span class="stat-v" data-i18n="stat3_v"></span></div>
+    <div class="stat rv"><span class="stat-l" data-i18n-html="stat1_l">omborda mavjud<br>nomenklatura</span><span class="stat-v" data-count="1200" data-suffix="+">1200+</span></div>
+    <div class="stat rv d1"><span class="stat-l" data-i18n-html="statg_l">yetkazib berish —<br>butun O‘zbekiston</span><span class="stat-v" data-i18n="statg_v">14 hudud</span></div>
+    <div class="stat rv d2"><span class="stat-l" data-i18n-html="stat2_l">mashinaga<br>yuklash vaqti</span><span class="stat-v" data-i18n="stat2_v">30–60 daq</span></div>
+    <div class="stat rv d3"><span class="stat-l" data-i18n-html="stat3_l">jo‘natish — to‘lov<br>tushgan kuniyoq</span><span class="stat-v" data-i18n="stat3_v">Shu kuni</span></div>
   </section>
 
   <!-- CLIENTS -->
   <section class="section panel white" id="clients" aria-labelledby="cl-h">
     <div class="sec-head">
-      <div><span class="kicker" data-i18n="cl_kicker">Mijozlarimiz</span><h2 id="cl-h" data-i18n-html="cl_title"></h2></div>
-      <p class="sec-sub" data-i18n="cl_sub"></p>
+      <div><span class="kicker" data-i18n="cl_kicker">Mijozlarimiz</span><h2 id="cl-h" data-i18n-html="cl_title">Bizga ishonch<br>bildiradigan kompaniyalar</h2></div>
+      <p class="sec-sub" data-i18n="cl_sub">Avtomobil sanoati, FMCG, telekom va yirik developerlar — talabchan mijozlar bilan ishlash bizning odatiy ishimiz.</p>
     </div>
     <div class="clients" id="clientsGrid"></div>
   </section>
@@ -791,18 +798,18 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
   <!-- ABOUT -->
   <section class="section panel white" id="about" aria-labelledby="about-h">
     <div class="sec-head">
-      <div><span class="kicker" data-i18n="about_kicker">Biz haqimizda</span><h2 id="about-h" data-i18n-html="about_title"></h2></div>
+      <div><span class="kicker" data-i18n="about_kicker">Biz haqimizda</span><h2 id="about-h" data-i18n-html="about_title">Zavod va obyekt<br>o‘rtasidagi ishonchli bo‘g‘in</h2></div>
       <div class="sec-num">01.</div>
     </div>
     <div class="about">
       <div class="about-main">
-        <p class="about-lead rv" data-i18n="about_lead"></p>
-        <div class="about-text rv d1"><p data-i18n="about_p1"></p><p data-i18n="about_p2"></p></div>
+        <p class="about-lead rv" data-i18n="about_lead">SOF METAL — O‘zbekistondagi yirik metall treyding kompaniyalaridan biri. Ishlab chiqaruvchilardan katta partiyalarda olamiz va metall prokatni qurilish obyektlarigacha yetkazamiz.</p>
+        <div class="about-text rv d1"><p data-i18n="about_p1">Murakkab buyurtmalarga ixtisoslashganmiz: obyektingizga kerak bo‘lgan butun assortimentni bitta yetkazishda jamlaymiz. Bir nechta bazani aylanib chiqish, vaqt va transportga ortiqcha pul sarflash shart emas.</p><p data-i18n="about_p2">2022 yildan beri bozordamiz. Ombor Toshkentning Yangihayot tumanida joylashgan. Mijozlarimiz — qurilish kompaniyalari, pudratchilar, ishlab chiqarish korxonalari va xususiy buyurtmachilar.</p></div>
       </div>
       <div class="who rv">
         <div class="who-top"><div><small data-i18n="who_small">mijozlar</small><div class="who-num">B2B · B2C</div></div></div>
         <hr>
-        <div><h3 data-i18n="who_title"></h3><p style="margin-top:10px" data-i18n="who_text"></p></div>
+        <div><h3 data-i18n="who_title">Kimlar bilan ishlaymiz</h3><p style="margin-top:10px" data-i18n="who_text">Ulgurji va chakana — hajmidan qat’i nazar, har bir buyurtmaga bir xil e’tibor.</p></div>
         <div class="who-pills" id="whoPills"></div>
       </div>
       <div class="pile rv d1" aria-hidden="true">
@@ -815,7 +822,7 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
   <!-- INDUSTRY EVENT -->
   <section class="section event" id="industry" aria-labelledby="ev-h">
     <div class="ev-photo rv">
-      <img src="img/event-1.jpg" alt="" loading="lazy" data-i18n-alt="ev_alt">
+      <picture><source type="image/webp" srcset="img/event-1-640.webp 640w, img/event-1-1080.webp 1080w" sizes="(max-width:980px) 100vw, 56vw"><img src="img/event-1.jpg" alt="" width="1280" height="960" loading="lazy" decoding="async" data-i18n-alt="ev_alt"></picture>
       <div class="ev-tags">
         <span class="pill" data-i18n="ev_tag1">Samarqand · dekabr 2026</span>
         <span class="pill" data-i18n="ev_tag2">2026-yil yakunlari</span>
@@ -823,8 +830,8 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
     </div>
     <div class="ev-card rv d1">
       <span class="kicker light" style="align-self:flex-start" data-i18n="ev_kicker">Soha bilan birga</span>
-      <h2 id="ev-h" data-i18n-html="ev_title"></h2>
-      <p data-i18n-html="ev_text"></p>
+      <h2 id="ev-h" data-i18n-html="ev_title">O‘zbekiston Metallurgiya Uyushmasining umumiy yig‘ilishi</h2>
+      <p data-i18n-html="ev_text">2026-yil yakunlari bo‘yicha yig‘ilishda <b>SOF METAL jamoasi</b> metallurgiya korxonalari, ishlab chiqaruvchilar va davlat tashkilotlari vakillari bilan birga ishtirok etdi. Bozorni ichkaridan bilamiz — bu mijozlarimiz uchun katta hajmlarda ham barqaror ta’minot degani.</p>
       <div class="ev-org">
         <small data-i18n="ev_org">Tashkilotchilar:</small>
         <span data-i18n="ev_org1">O‘zbekiston Metallurgiya Uyushmasi</span>
@@ -839,8 +846,8 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
   <!-- CATALOG -->
   <section class="section panel" id="catalog" aria-labelledby="cat-h">
     <div class="sec-head">
-      <div><span class="kicker" data-i18n="catalog_kicker">Katalog</span><h2 id="cat-h" data-i18n-html="catalog_title"></h2></div>
-      <p class="sec-sub" data-i18n="catalog_sub"></p>
+      <div><span class="kicker" data-i18n="catalog_kicker">Katalog</span><h2 id="cat-h" data-i18n-html="catalog_title">Omborda doim<br>mavjud pozitsiyalar</h2></div>
+      <p class="sec-sub" data-i18n="catalog_sub">Aniq o‘lcham, marka va kunlik narxni menejer ro‘yxatingiz bo‘yicha aytib beradi.</p>
       <div class="sec-num">02.</div>
     </div>
     <div class="catalog" id="catalogGrid"></div>
@@ -849,13 +856,13 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
   <!-- GEOGRAPHY -->
   <section class="section panel dark" id="geo" aria-labelledby="geo-h">
     <div class="sec-head">
-      <div><span class="kicker light" data-i18n="geo_kicker">Geografiya</span><h2 id="geo-h" data-i18n-html="geo_title"></h2></div>
+      <div><span class="kicker light" data-i18n="geo_kicker">Geografiya</span><h2 id="geo-h" data-i18n-html="geo_title">Butun O‘zbekiston bo‘ylab —<br>har qanday hajmda</h2></div>
       <div class="sec-num">03.</div>
     </div>
     <div class="geo">
       <div>
         <div class="regions" id="regions"></div>
-        <p class="geo-hint" data-i18n="geo_hint"></p>
+        <p class="geo-hint" data-i18n="geo_hint">Hududingizni bosing — menejer aynan shu manzilga yetkazish narxini hisoblaydi.</p>
       </div>
       <div class="geo-card rv">
         <svg class="geo-road" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -865,7 +872,7 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
           <path d="M282 120L40 460M318 120L560 460" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
           <circle cx="300" cy="116" r="7" fill="#fff"/><circle cx="300" cy="116" r="16" fill="none" stroke="#fff" stroke-opacity=".4"/>
         </svg>
-        <img class="slot-img" src="img/truck.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <img class="slot-img" data-slot="truck" alt="" loading="lazy">
         <div class="shade"></div>
         <span class="pill" data-i18n="geo_pill">Toshkent ombori → obyektingiz</span>
         <div class="geo-num">14</div>
@@ -873,7 +880,7 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
       </div>
     </div>
     <div class="geo-foot">
-      <p data-i18n="geo_foot"></p>
+      <p data-i18n="geo_foot">Bitta mashinadan tortib butun obyekt uchun katta partiyalargacha — obyekt grafigiga moslab yetkazamiz.</p>
       <button class="btn btn-red" type="button" data-open="geo"><span data-i18n="geo_btn">Yetkazish narxini bilish</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
     </div>
   </section>
@@ -889,32 +896,32 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
         <div class="sticker" data-i18n="cmp_sticker">taqqoslash</div>
         <div class="cmp-col l">
           <span class="cmp-tag" data-i18n="cmp_l_t">Odatda</span>
-          <ul><li data-i18n="cmp_l1"></li><li data-i18n="cmp_l2"></li><li data-i18n="cmp_l3"></li><li data-i18n="cmp_l4"></li></ul>
+          <ul><li data-i18n="cmp_l1">Har bir pozitsiya uchun alohida baza qidirasiz</li><li data-i18n="cmp_l2">Kerakli o‘lcham «keyingi haftaga» qoladi</li><li data-i18n="cmp_l3">Sertifikat va hujjatlarni so‘rab olish kerak</li><li data-i18n="cmp_l4">Yuklash uchun yarim kun navbat</li></ul>
         </div>
         <div class="cmp-col r">
           <span class="cmp-tag">SOF METAL</span>
-          <ul><li data-i18n="cmp_r1"></li><li data-i18n="cmp_r2"></li><li data-i18n="cmp_r3"></li><li data-i18n="cmp_r4"></li></ul>
+          <ul><li data-i18n="cmp_r1">Butun ro‘yxat — bitta ombor va bitta yetkazishda</li><li data-i18n="cmp_r2">1200+ nomenklatura doim omborda</li><li data-i18n="cmp_r3">Har bir partiya GOST/TU sertifikati bilan</li><li data-i18n="cmp_r4">Mashinaga yuklash — 30 daqiqadan 1 soatgacha</li></ul>
         </div>
       </div>
     </div>
     <div class="values">
-      <div class="value rv"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3 data-i18n="v1_t"></h3></div><p data-i18n="v1_d"></p></div>
-      <div class="value rv d1"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span><div><h3 data-i18n="v2_t"></h3></div><p data-i18n="v2_d"></p></div>
-      <div class="value rv d2"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3 data-i18n="v3_t"></h3></div><p data-i18n="v3_d"></p></div>
-      <div class="value rv d3"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><h3 data-i18n="v4_t"></h3></div><p data-i18n="v4_d"></p></div>
+      <div class="value rv"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3 data-i18n="v1_t">Sertifikatlangan sifat</h3></div><p data-i18n="v1_d">Har bir partiya GOST va TU standartlariga mos sifat sertifikatlari bilan yetkaziladi.</p></div>
+      <div class="value rv d1"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span><div><h3 data-i18n="v2_t">Hammasi bitta yetkazishda</h3></div><p data-i18n="v2_d">Murakkab buyurtmani bitta yetkazishda jamlaymiz — armaturadan profnastilgacha.</p></div>
+      <div class="value rv d2"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3 data-i18n="v3_t">To‘lov kuni jo‘natish</h3></div><p data-i18n="v3_d">Mablag‘ hisob raqamga tushgan kuni yoki siz uchun qulay istalgan kunda jo‘natamiz.</p></div>
+      <div class="value rv d3"><span class="v-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><h3 data-i18n="v4_t">O‘zbekiston va MDH bo‘ylab</h3></div><p data-i18n="v4_d">Metall prokatni obyektingizgacha qulay shartlarda yetkazib beramiz.</p></div>
     </div>
   </section>
 
   <!-- B2B -->
   <section class="section b2b" id="b2b" aria-labelledby="b2b-h">
     <div class="b2b-vis rv" id="b2bVis">
-      <img class="slot-img" src="img/site.jpg" alt="" loading="lazy" onerror="this.remove()">
+      <img class="slot-img" data-slot="site" alt="" loading="lazy">
       <div class="shade"></div>
       <div class="b2b-big"><b>B2B</b><span data-i18n="b2b_vis">Qurilish kompaniyalari, pudratchilar va ishlab chiqarish uchun</span></div>
     </div>
     <div class="b2b-txt rv d1">
       <span class="kicker red" data-i18n="b2b_kicker">Quruvchilar uchun</span>
-      <h2 id="b2b-h" data-i18n-html="b2b_title"></h2>
+      <h2 id="b2b-h" data-i18n-html="b2b_title">Smetani yuboring —<br>butun obyektni<br>metall bilan yopamiz</h2>
       <ul class="b2b-list" id="b2bList"></ul>
       <div class="b2b-cta">
         <button class="btn btn-red" type="button" data-open="b2b" data-client="legal"><span data-i18n="b2b_btn">Smetani yuborish</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
@@ -926,14 +933,14 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
   <!-- PROCESS -->
   <section class="section panel dark" id="process" aria-labelledby="proc-h">
     <div class="sec-head">
-      <div><span class="kicker light" data-i18n="proc_kicker">Jarayon</span><h2 id="proc-h" data-i18n-html="proc_title"></h2></div>
+      <div><span class="kicker light" data-i18n="proc_kicker">Jarayon</span><h2 id="proc-h" data-i18n-html="proc_title">Arizadan obyektgacha —<br>4 qadam</h2></div>
       <div class="sec-num">05.</div>
     </div>
     <div class="steps">
-      <div class="step rv"><span class="step-n">01</span><h3 data-i18n="p1_t"></h3><p data-i18n="p1_d"></p></div>
-      <div class="step rv d1"><span class="step-n">02</span><h3 data-i18n="p2_t"></h3><p data-i18n="p2_d"></p></div>
-      <div class="step rv d2"><span class="step-n">03</span><h3 data-i18n="p3_t"></h3><p data-i18n="p3_d"></p></div>
-      <div class="step rv d3"><span class="step-n">04</span><h3 data-i18n="p4_t"></h3><p data-i18n="p4_d"></p></div>
+      <div class="step rv"><span class="step-n">01</span><h3 data-i18n="p1_t">Ariza</h3><p data-i18n="p1_d">Saytda ariza qoldiring yoki qo‘ng‘iroq qiling. Ro‘yxat, smeta yoki chizma bo‘lsa — menejerga yuboring.</p></div>
+      <div class="step rv d1"><span class="step-n">02</span><h3 data-i18n="p2_t">Hisob-kitob</h3><p data-i18n="p2_d">Menejer pozitsiyalar, o‘lchamlar va hajmni aniqlab, joriy narx va yetkazish shartlarini aytadi.</p></div>
+      <div class="step rv d2"><span class="step-n">03</span><h3 data-i18n="p3_t">Shartnoma va to‘lov</h3><p data-i18n="p3_d">Yuridik va jismoniy shaxslar uchun. Har bir partiyaga sifat sertifikatlari beriladi.</p></div>
+      <div class="step rv d3"><span class="step-n">04</span><h3 data-i18n="p4_t">Yuklash va yetkazish</h3><p data-i18n="p4_d">To‘lov kuni yoki qulay kunda 30–60 daqiqada yuklaymiz va obyektingizga yetkazamiz.</p></div>
     </div>
     <div class="proc-foot">
       <span class="pill" data-i18n="proc_pill">Du–Sha · 9:00–19:00</span>
@@ -946,8 +953,8 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
     <div class="calc">
       <div class="calc-l">
         <span class="kicker" style="align-self:flex-start" data-i18n="calc_kicker">Kalkulyator</span>
-        <h2 id="calc-h" data-i18n-html="calc_title"></h2>
-        <p data-i18n="calc_text"></p>
+        <h2 id="calc-h" data-i18n-html="calc_title">Necha tonna<br>armatura kerak?</h2>
+        <p data-i18n="calc_text">Diametr va miqdorni kiriting — nazariy vaznni hisoblaymiz. Natijani bir tugma bilan menejerga yuboring va aniq narxni oling.</p>
         <div class="calc-res" aria-live="polite">
           <div><small data-i18n="calc_mpm">1 metr vazni</small><b id="cMpm">0,888 kg</b></div>
           <div><small data-i18n="calc_total">Umumiy uzunlik</small><b id="cLen">1 170 m</b></div>
@@ -964,17 +971,17 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
           <div class="field" style="margin:0"><label for="cL" data-i18n="calc_len">Uzunligi, m</label><input class="inp" id="cL" type="number" inputmode="decimal" min="0.1" step="0.1" value="11.7"></div>
         </div>
         <button class="btn btn-dark" type="button" id="calcBtn"><span data-i18n="calc_btn">Shu hajmga narx olish</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
-        <p class="calc-note" data-i18n="calc_note"></p>
+        <p class="calc-note" data-i18n="calc_note">Hisob GOST 5781 bo‘yicha nazariy vaznga asoslangan. Haqiqiy vazn biroz farq qilishi mumkin.</p>
       </div>
     </div>
   </section>
 
   <!-- FINAL -->
   <section class="section final" id="contacts" aria-label="Kontaktlar">
-    <div class="f-photo"><svg id="finalPipes" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><img class="slot-img" src="img/final.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+    <div class="f-photo"><svg id="finalPipes" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><img class="slot-img" data-slot="final" alt="" loading="lazy"></div>
     <div class="f-dark">
-      <div class="big" data-i18n-html="final_a"></div>
-      <div class="big r" data-i18n-html="final_b"></div>
+      <div class="big" data-i18n-html="final_a">Bitta<br>ariza</div>
+      <div class="big r" data-i18n-html="final_b">butun<br>obyekt<br>uchun</div>
     </div>
     <div class="f-red">
       <div class="f-red-top">
@@ -986,8 +993,8 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
         <h2 data-i18n="contact_title">aloqadamiz.</h2>
         <div class="f-info">
           <a class="js-phone-link" href="tel:+998781137999" data-track="call_final"><span class="js-phone-view">+998 78 113 79 99</span></a>
-          <span data-i18n="contact_hours"></span>
-          <span data-i18n="contact_addr"></span>
+          <span data-i18n="contact_hours">Du–Sha · 9:00–19:00</span>
+          <span data-i18n="contact_addr">Toshkent, Yangihayot tumani, mo‘ljal: Yangihayot texnoparki</span>
         </div>
       </div>
       <button class="f-cta" type="button" data-open="final"><span data-i18n="contact_btn">Ariza qoldirish</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 18L18 6M8 6h10v10"/></svg></button>
@@ -1025,56 +1032,56 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
       <!-- step 1 -->
       <div class="m-step act" data-step="1">
         <h3 id="mTitle" data-i18n="m_s1_t">Qaysi metall prokat kerak?</h3>
-        <p class="m-hint" data-i18n="m_s1_h"></p>
+        <p class="m-hint" data-i18n="m_s1_h">Bir nechtasini tanlash mumkin</p>
         <div class="opts" id="optProducts" role="group"></div>
-        <button type="button" class="m-quick" id="mQuick"><span data-i18n="m_quick"></span> →</button>
+        <button type="button" class="m-quick" id="mQuick"><span data-i18n="m_quick">Shoshyapsizmi? Faqat telefon qoldiring</span> →</button>
       </div>
 
       <!-- step 2 -->
       <div class="m-step" data-step="2">
         <h3 data-i18n="m_s2_t">Taxminan qancha hajm?</h3>
-        <p class="m-hint" data-i18n="m_s2_h"></p>
+        <p class="m-hint" data-i18n="m_s2_h">Aniq bilmasangiz — taxminiysini tanlang</p>
         <div class="opts col" id="optVolume" role="radiogroup"></div>
       </div>
 
       <!-- step 3 -->
       <div class="m-step" data-step="3">
         <h3 data-i18n="m_s3_t">Qachon va qanday?</h3>
-        <div class="grp"><span class="flabel" data-i18n="g_when"></span><div class="opts" id="optWhen" role="radiogroup"></div></div>
-        <div class="grp"><span class="flabel" data-i18n="g_deliv"></span><div class="opts" id="optDeliv" role="radiogroup"></div></div>
-        <div class="grp"><span class="flabel" data-i18n="g_client"></span><div class="opts" id="optClient" role="radiogroup"></div></div>
+        <div class="grp"><span class="flabel" data-i18n="g_when">Qachon kerak?</span><div class="opts" id="optWhen" role="radiogroup"></div></div>
+        <div class="grp"><span class="flabel" data-i18n="g_deliv">Qanday olasiz?</span><div class="opts" id="optDeliv" role="radiogroup"></div></div>
+        <div class="grp"><span class="flabel" data-i18n="g_client">Kim nomidan? (ixtiyoriy)</span><div class="opts" id="optClient" role="radiogroup"></div></div>
       </div>
 
       <!-- step 4 -->
       <div class="m-step" data-step="4">
         <h3 data-i18n="m_s4_t">Narxni kimga aytaylik?</h3>
-        <p class="m-hint" data-i18n="m_s4_h"></p>
+        <p class="m-hint" data-i18n="m_s4_h">Menejer ro‘yxatingiz bo‘yicha joriy narx va yetkazish narxini aytadi</p>
         <div class="field" id="fName">
           <label for="inName" data-i18n="f_name">Ismingiz</label>
-          <input class="inp" id="inName" name="name" type="text" autocomplete="given-name" maxlength="60" data-i18n-ph="f_name_ph">
-          <div class="f-msg" data-i18n="e_name"></div>
+          <input class="inp" id="inName" name="name" type="text" autocomplete="given-name" maxlength="60" data-i18n-ph="f_name_ph" placeholder="Masalan, Aziz">
+          <div class="f-msg" data-i18n="e_name">Ismingizni kiriting</div>
         </div>
         <div class="field" id="fCompany" hidden>
           <label for="inCompany" data-i18n="f_company">Kompaniya nomi (ixtiyoriy)</label>
-          <input class="inp" id="inCompany" name="organization" type="text" autocomplete="organization" maxlength="80" data-i18n-ph="f_company_ph">
+          <input class="inp" id="inCompany" name="organization" type="text" autocomplete="organization" maxlength="80" data-i18n-ph="f_company_ph" placeholder="Masalan, «Qurilish Invest» MChJ">
         </div>
         <div class="field" id="fPhone">
           <label for="inPhone" data-i18n="f_phone">Telefon raqamingiz</label>
           <div class="phone-wrap"><span>+998</span><input id="inPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(90) 123-45-67" maxlength="20"></div>
           <div class="f-msg" id="phoneMsg"></div>
         </div>
-        <div class="grp"><span class="flabel" data-i18n="f_method"></span><div class="opts" id="optMethod" role="radiogroup"></div></div>
+        <div class="grp"><span class="flabel" data-i18n="f_method">Qanday bog‘lanaylik?</span><div class="opts" id="optMethod" role="radiogroup"></div></div>
         <div class="field">
           <label for="inComment" data-i18n="f_comment">Izoh</label>
-          <textarea class="inp" id="inComment" name="comment" rows="2" maxlength="600" data-i18n-ph="f_comment_ph"></textarea>
+          <textarea class="inp" id="inComment" name="comment" rows="2" maxlength="600" data-i18n-ph="f_comment_ph" placeholder="Masalan: Ø12 — 3 t, profnastil — 40 list, Chilonzorga yetkazish"></textarea>
         </div>
         <input class="hp" type="text" name="company_site" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="consent" id="fConsent">
           <input type="checkbox" id="inConsent">
           <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M5 12l5 5 9-10"/></svg></span>
-          <span data-i18n="f_consent"></span>
+          <span data-i18n="f_consent">Arizani o‘zim to‘ldirdim va SOF METAL menejeri ko‘rsatilgan raqamga bog‘lanishiga roziman</span>
         </label>
-        <p class="m-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span data-i18n="m_privacy"></span></p>
+        <p class="m-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span data-i18n="m_privacy">Ma’lumotlaringiz faqat buyurtma bo‘yicha aloqa uchun ishlatiladi va uchinchi shaxslarga berilmaydi.</span></p>
       </div>
 
       <div class="m-err" id="mErr" role="alert"></div>
@@ -1101,7 +1108,7 @@ textarea.inp{height:auto;min-height:88px;padding:14px 18px;resize:vertical;line-
       </a>
       <p class="ok-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span id="okTip"></span></p>
       <div class="ok-save">
-        <div><b data-i18n="s_save_t"></b><small id="okSave"></small></div>
+        <div><b data-i18n="s_save_t">Raqamimizni saqlab qo‘ying</b><small id="okSave"></small></div>
         <button class="btn btn-white btn-sm" type="button" id="vcfBtn"><span data-i18n="s_vcf">Kontaktni saqlash</span></button>
       </div>
       <div class="m-actions"><button class="btn btn-light grow" type="button" data-close data-i18n="s_close">Yopish</button></div>
@@ -1130,7 +1137,9 @@ const CONFIG = {
   DUP_WINDOW_MIN: 30,            // shu raqamdan takroriy ariza bloklanadi (daqiqa)
   // Ish vaqtida menejer necha daqiqada qo‘ng‘iroq qiladi. Raqam qo‘ysangiz (masalan 15) — tasdiqlash
   // oynasida «15 daqiqa ichida» deb aniq yoziladi. null — «tez orada».
-  CALLBACK_MIN: null
+  CALLBACK_MIN: null,
+  // Qo‘shimcha rasmlar (img/ papkasida). Bo‘sh — rasm yuklanmaydi, metall uslubidagi fon ko‘rinadi.
+  IMAGES: { hero: '', heroM: '', truck: '', site: '', final: '' }
 };
 
 /* ===================== DATA ===================== */
@@ -1608,6 +1617,7 @@ function renderModalOpts(){
 
 function applyLang(lang){
   LANG = (lang==='ru')?'ru':'uz';
+  document.documentElement.classList.remove('i18n-wait');
   document.documentElement.lang = LANG==='ru'?'ru':'uz';
   try{localStorage.setItem('sm_lang',LANG)}catch(e){}
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG?'true':'false'));
@@ -1836,9 +1846,13 @@ const hdr=$('.header');addEventListener('scroll',()=>hdr.classList.toggle('scrol
 
 /* Meta Pixel (loads only if ID set) */
 if(CONFIG.META_PIXEL_ID){
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  // fbq navbati darhol yaratiladi (hodisalar yo‘qolmaydi), fbevents.js esa sahifa yuklangandan keyin
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];const go=()=>{t=b.createElement(e);t.async=!0;t.src=v;b.head.appendChild(t)};if(b.readyState==='complete')setTimeout(go,0);else addEventListener('load',()=>setTimeout(go,0))}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init',CONFIG.META_PIXEL_ID);fbq('track','PageView');
 }
+
+/* image slots */
+$$('img[data-slot]').forEach(im=>{const f=CONFIG.IMAGES[im.dataset.slot];if(f){im.decoding='async';im.src=f;im.onerror=()=>im.remove()}else im.remove()});
 
 /* lang switch */
 $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
@@ -1853,9 +1867,16 @@ $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.
 setInterval(renderLive,60000);
 
 /* init */
-rebarSVG($('#heroPipes'),11,-24);
-rebarSVG($('#heroRebarM'),5,-58);
-rebarSVG($('#finalPipes'),23,-64);
+/* metall vizuallar: faqat ko‘rinadiganini chizamiz (DOM kichik — sahifa tezroq) */
+(function(){
+  const drawn=new Set(),draw=(sel,seed,ang)=>{if(drawn.has(sel))return;drawn.add(sel);rebarSVG($(sel),seed,ang)};
+  const mq=matchMedia('(max-width:760px)');
+  const hero=()=>mq.matches?draw('#heroRebarM',5,-58):draw('#heroPipes',11,-24);
+  hero();(mq.addEventListener?mq.addEventListener('change',hero):mq.addListener(hero));
+  const fp=$('#finalPipes');
+  if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();draw('#finalPipes',23,-64)}},{rootMargin:'600px'});o.observe(fp.parentElement)}
+  else draw('#finalPipes',23,-64);
+})();
 /* mobile bar: show after hero CTAs leave the screen */
 (function(){const bar=$('.mbar'),cta=$('.hero-ctas');if(!bar||!cta)return;
   if(!('IntersectionObserver' in window)){bar.classList.add('show');return}
