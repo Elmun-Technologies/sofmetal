@@ -32,6 +32,18 @@ Ariza saytdan Google Apps Script'ga, u yerdan menejerlarning Telegram guruhiga b
 
 > Skript kodini keyin o‘zgartirsangiz: **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**. Shunda URL o‘zgarmaydi.
 
+**D. Bitta guruh — bir nechta loyiha (Topics)**
+
+Bitta bot va bitta guruhga bir nechta saytning arizalari tushishi mumkin — har bir loyiha o‘z mavzusiga (Topic) yozadi.
+1. Telegram guruh → nomini bosing → ✏️ **Изменить** → **Темы (Topics)** ni yoqing → Сохранить.
+2. Guruh → **Администраторы** → botni tanlang → **Управление темами** yoqilgan bo‘lsin.
+3. Apps Script'da **`createTopic`** ni tanlab ▶ Run bosing — bot `PROJECT_NAME` («SOF METAL») nomli mavzu ochadi va `TG_THREAD_ID` ni o‘zi saqlaydi.
+   Topics yoqilganda guruh ID si o‘zgaradi — skript yangi ID ni avtomatik topib saqlaydi, `findChatId` ni qayta ishga tushirish shart emas.
+4. **`testTelegram`** → test ariza «SOF METAL» mavzusiga kelishi kerak. So‘ng **Manage deployments → ✏️ → New version → Deploy**.
+5. Ikkinchi loyiha: o‘sha `TG_TOKEN` va `TG_CHAT_ID` ni (yangi ID ni!) uning Script properties'iga ko‘chiring, `PROJECT_NAME` ni o‘zgartiring va `createTopic` ni ishga tushiring.
+
+Mavzu o‘chirib yuborilsa, arizalar yo‘qolmaydi — umumiy chatga tushadi.
+
 **Guruhga keladigan xabar:**
 - ariza raqami, mijoz ismi va kompaniyasi, telefon (Telegram'da bosiladigan bo‘ladi);
 - nima kerak, hajm, muddat, yetkazish, izoh, reklama manbasi (utm);

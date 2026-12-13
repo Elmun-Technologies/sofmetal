@@ -8,11 +8,15 @@
  * Script Properties (Loyiha sozlamalari → Script properties):
  *   TG_TOKEN    — @BotFather bergan bot token (majburiy)
  *   TG_CHAT_ID  — guruh ID si, masalan -1001234567890 (findChatId() o‘zi yozib qo‘yadi)
+ *   TG_THREAD_ID — guruhdagi mavzu (Topics) ID si, ixtiyoriy (createTopic() o‘zi yozib qo‘yadi)
+ *
+ * Bitta bot va bitta guruhni bir nechta loyiha ishlatishi mumkin: har bir loyiha o‘z mavzusiga (Topic) yozadi.
  *
  * Skriptni Google Sheets ichidan oching (Kengaytmalar → Apps Script) — shunda har bir ariza
  * "Leads" varag‘iga ham yoziladi. Jadvalsiz ham ishlaydi: unda arizalar faqat Telegram'ga boradi.
  */
 
+const PROJECT_NAME = 'SOF METAL'; // guruhdagi mavzu (Topic) nomi
 const SHEET_NAME = 'Leads';
 const DUP_MINUTES = 30; // shu raqamdan 30 daqiqa ichida qayta kelgan ariza Telegram'ga yuborilmaydi
 
@@ -68,9 +72,10 @@ function doPost(e) {
 function doGet() {
   const p = PropertiesService.getScriptProperties();
   return json({
-    ok: true, service: 'sofmetal-leads', version: 2,
+    ok: true, service: 'sofmetal-leads', version: 3,
     tg_token: p.getProperty('TG_TOKEN') ? 'bor' : 'YO‘Q',
-    tg_chat_id: p.getProperty('TG_CHAT_ID') ? 'bor' : 'YO‘Q'
+    tg_chat_id: p.getProperty('TG_CHAT_ID') ? 'bor' : 'YO‘Q',
+    tg_topic: p.getProperty('TG_THREAD_ID') ? 'bor' : 'yo‘q (umumiy chat)'
   });
 }
 
@@ -115,13 +120,37 @@ function notifyTelegram(d) {
     reply_markup: { inline_keyboard: [[{ text: '✈️ Написать в Telegram', url: 'https://t.me/' + d.phone }]] }
   };
 
-  let res = tgCall(token, 'sendMessage', body);
+  let res = tgSend(token, body);
   if (!res.ok) {
     // zaxira: formatlashsiz va tugmasiz oddiy matn
     console.warn('Telegram HTML send failed: ' + res.description);
-    res = tgCall(token, 'sendMessage', { chat_id: chat, text: lines.join('\n').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') });
+    res = tgSend(token, { chat_id: body.chat_id, text: lines.join('\n').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') });
   }
   return res.ok ? 'ok' : ('error: ' + res.description);
+}
+
+/**
+ * Guruhga yuboradi: mavzu (Topic) bo‘lsa — o‘sha mavzuga.
+ * Topics yoqilganda Telegram guruhni "supergroup"ga aylantiradi va ID o‘zgaradi — yangi ID avtomatik saqlanadi.
+ * Mavzu o‘chirib yuborilgan bo‘lsa — ariza yo‘qolmasligi uchun umumiy chatga yuboriladi.
+ */
+function tgSend(token, body) {
+  const props = PropertiesService.getScriptProperties();
+  const thread = props.getProperty('TG_THREAD_ID');
+  if (thread) body.message_thread_id = Number(thread);
+  let res = tgCall(token, 'sendMessage', body);
+  const mig = res && res.parameters && res.parameters.migrate_to_chat_id;
+  if (!res.ok && mig) {
+    props.setProperty('TG_CHAT_ID', String(mig));
+    body.chat_id = mig;
+    res = tgCall(token, 'sendMessage', body);
+  }
+  if (!res.ok && body.message_thread_id && /thread|topic/i.test(res.description || '')) {
+    console.warn('Mavzu topilmadi, umumiy chatga yuborildi: ' + res.description);
+    delete body.message_thread_id;
+    res = tgCall(token, 'sendMessage', body);
+  }
+  return res;
 }
 
 function tgCall(token, method, body) {
@@ -199,6 +228,28 @@ function findChatId() {
   } else {
     console.log('Bir nechta guruh topildi — kerakli ID ni TG_CHAT_ID ga qo‘lda yozing.');
   }
+}
+
+/**
+ * Guruhda Topics yoqilgandan keyin bir marta ishga tushiring (▶ Run):
+ * bot PROJECT_NAME nomli mavzu ochadi va uning ID sini TG_THREAD_ID ga yozadi.
+ * Bot guruhda admin bo‘lishi va "Manage topics / Управление темами" huquqi yoqilgan bo‘lishi kerak.
+ */
+function createTopic() {
+  const p = PropertiesService.getScriptProperties();
+  const token = p.getProperty('TG_TOKEN');
+  let chat = p.getProperty('TG_CHAT_ID');
+  if (!token || !chat) throw new Error('Avval TG_TOKEN va TG_CHAT_ID kerak (findChatId)');
+  let res = tgCall(token, 'createForumTopic', { chat_id: chat, name: PROJECT_NAME });
+  const mig = res && res.parameters && res.parameters.migrate_to_chat_id;
+  if (!res.ok && mig) {
+    chat = String(mig);
+    p.setProperty('TG_CHAT_ID', chat);
+    res = tgCall(token, 'createForumTopic', { chat_id: chat, name: PROJECT_NAME });
+  }
+  if (!res.ok) throw new Error('Telegram: ' + res.description + ' — guruhda Topics yoqilganmi va botda "Manage topics" huquqi bormi?');
+  p.setProperty('TG_THREAD_ID', String(res.result.message_thread_id));
+  console.log(`✅ "${PROJECT_NAME}" mavzusi ochildi (TG_THREAD_ID = ${res.result.message_thread_id}). Endi testTelegram() ni ishga tushiring.`);
 }
 
 /** Sinov arizasi: guruhga test xabar keladi (va jadval bo‘lsa — qator qo‘shiladi). */
