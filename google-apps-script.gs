@@ -14,9 +14,9 @@
  *                    Qo‘yilsa — har bir ariza Meta'ga serverdan ham "Lead" bo‘lib boradi (blokerlar/iOS to‘sa ham).
  *   META_TEST_CODE  — ixtiyoriy, Events Manager → Test events kodi (sinov paytida; keyin o‘chiring).
  *
- *   DESK_TOKEN      — SOF METAL CRM (desk) kaliti, ixtiyoriy. Qo‘yilsa — har bir ariza Telegram'dan keyin CRM'ga ham
- *                    yuboriladi. Kalit faqat ariza yaratishga ruxsat beradi; uni kodga EMAS, faqat shu yerga yozing.
- *                    Qo‘yilmasa — hammasi avvalgidek ishlaydi, CRM'ga hech narsa ketmaydi.
+ *   DESK_TOKEN      — SOF METAL CRM (desk) kaliti, ixtiyoriy: kodda DESK_TOKEN_DEFAULT allaqachon bor.
+ *                    Bu yerga yozilsa — koddagi kalit o‘rniga shu ishlatiladi (kalit almashtirilganda qulay).
+ *                    Kalit faqat ariza yaratishga ruxsat beradi: CRM'ni ko‘rish yoki o‘zgartirish mumkin emas.
  *
  * Bitta bot va bitta guruhni bir nechta loyiha ishlatishi mumkin: har bir loyiha o‘z mavzusiga (Topic) yozadi.
  *
@@ -30,6 +30,8 @@ const META_PIXEL_ID = '1070793921183767'; // saytdagi CONFIG.META_PIXEL_ID bilan
 const GRAPH_VERSION = 'v23.0';
 const DUP_MINUTES = 30; // shu raqamdan 30 daqiqa ichida qayta kelgan ariza Telegram'ga yuborilmaydi
 const DESK_URL = 'https://desk.sofmetal.uz/api/v1/leads'; // SOF METAL CRM — arizani qabul qiluvchi manzil
+// SOF METAL CRM kaliti — faqat ariza yaratadi (o‘qish yo‘q). Script properties'dagi DESK_TOKEN bo‘lsa, o‘sha ustun.
+const DESK_TOKEN_DEFAULT = 'sm_lead_EFp1xq3qMWXInkt4URu9yAI0gYZHMODxfmavtWfv';
 
 const COLUMNS = [
   ['id', 'Заявка'], ['created_tashkent', 'Время (Ташкент)'], ['name', 'Имя'], ['phone', 'Телефон'],
@@ -94,7 +96,7 @@ function doGet() {
     tg_chat_id: p.getProperty('TG_CHAT_ID') ? 'bor' : 'YO‘Q',
     tg_topic: p.getProperty('TG_THREAD_ID') ? 'bor' : 'yo‘q (umumiy chat)',
     meta_capi: p.getProperty('META_CAPI_TOKEN') ? 'bor' : 'yo‘q',
-    desk: p.getProperty('DESK_TOKEN') ? 'bor' : 'yo‘q'
+    desk: (p.getProperty('DESK_TOKEN') || DESK_TOKEN_DEFAULT) ? 'bor' : 'yo‘q'
   });
 }
 
@@ -186,12 +188,12 @@ function tgCall(token, method, body) {
 /* ============================ SOF METAL CRM (ixtiyoriy) ============================ */
 
 /**
- * Arizani SOF METAL CRM'ga (desk) yuboradi. DESK_TOKEN bo‘lmasa — hech narsa qilmaydi.
+ * Arizani SOF METAL CRM'ga (desk) yuboradi. Kalit bo‘lmasa — hech narsa qilmaydi.
  * Xato bo‘lsa faqat log'ga yoziladi: sayt va Telegram'ga ta'sir qilmaydi.
  * Bir xil ariza (bir xil `id`) qayta yuborilsa, CRM ikkinchi marta yaratmaydi.
  */
 function notifyDesk(d) {
-  const token = PropertiesService.getScriptProperties().getProperty('DESK_TOKEN');
+  const token = PropertiesService.getScriptProperties().getProperty('DESK_TOKEN') || DESK_TOKEN_DEFAULT;
   if (!token) return 'skip';
   try {
     const body = {};
@@ -213,7 +215,7 @@ function notifyDesk(d) {
   }
 }
 
-/** Sinov: CRM'ga test ariza yuboradi (avval DESK_TOKEN qo‘ying). CRM'da «Сделки» → «Новые» da paydo bo‘ladi — keyin uni o‘chiring. */
+/** Sinov: CRM'ga test ariza yuboradi. CRM'da «Сделки» → «Новые» da paydo bo‘ladi — keyin uni o‘chiring. */
 function testDesk() {
   console.log('CRM: ' + notifyDesk({
     id: 'SM-DESKTEST-' + Date.now(), name: 'Test', phone: '+998901112233', products: 'Арматура', volume: '5–20 тонн',
