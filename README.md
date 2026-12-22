@@ -57,12 +57,12 @@ Server orqali ham `Lead` yuborish (ixtiyoriy, tavsiya etiladi — blokerlar va i
 **F. SOF METAL CRM'ga ulash (ixtiyoriy)**
 
 Har bir ariza Telegram'dan keyin SOF METAL CRM'ga ham yuboriladi (menejerlar «Сделки»da ko‘radi). Telegram avvalgidek ishlaydi.
-1. Kalitni SOF METAL'dan oling (`sm_lead_…`). Kalit **faqat ariza yaratishga** ruxsat beradi — CRM'ni ko‘rish yoki o‘zgartirish mumkin emas.
-2. Apps Script → Script properties: `DESK_TOKEN` = kalit. **Kalitni kodga va GitHub'ga yozmang.**
+1. Kalit kodga allaqachon yozilgan (`DESK_TOKEN_DEFAULT`). U **faqat ariza yaratishga** ruxsat beradi — CRM'ni ko‘rish yoki o‘zgartirish mumkin emas.
+2. Apps Script'dagi `Code.gs` ni shu reponing `google-apps-script.gs` bilan almashtiring → **Save**.
 3. Sinov: **`testDesk`** ni Run → log'da `CRM: ok` chiqishi kerak (test arizani SOF METAL o‘chiradi).
 4. **Manage deployments → ✏️ → New version → Deploy**.
 
-`DESK_TOKEN` qo‘yilmasa — CRM'ga hech narsa ketmaydi. CRM javob bermasa — xato faqat log'ga yoziladi, mijoz uchun forma odatdagidek ishlaydi.
+Kalit almashtirilsa: Script properties'ga `DESK_TOKEN` = yangi kalit (koddagisidan ustun). CRM javob bermasa — xato faqat log'ga yoziladi, mijoz uchun forma odatdagidek ishlaydi.
 `/exec` havolasini brauzerda ochsangiz, `desk: bor` — kalit qo‘yilgan.
 
 **Guruhga keladigan xabar:**
