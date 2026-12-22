@@ -14,6 +14,10 @@
  *                    Qo‘yilsa — har bir ariza Meta'ga serverdan ham "Lead" bo‘lib boradi (blokerlar/iOS to‘sa ham).
  *   META_TEST_CODE  — ixtiyoriy, Events Manager → Test events kodi (sinov paytida; keyin o‘chiring).
  *
+ *   DESK_TOKEN      — SOF METAL CRM (desk) kaliti, ixtiyoriy. Qo‘yilsa — har bir ariza Telegram'dan keyin CRM'ga ham
+ *                    yuboriladi. Kalit faqat ariza yaratishga ruxsat beradi; uni kodga EMAS, faqat shu yerga yozing.
+ *                    Qo‘yilmasa — hammasi avvalgidek ishlaydi, CRM'ga hech narsa ketmaydi.
+ *
  * Bitta bot va bitta guruhni bir nechta loyiha ishlatishi mumkin: har bir loyiha o‘z mavzusiga (Topic) yozadi.
  *
  * Skriptni Google Sheets ichidan oching (Kengaytmalar → Apps Script) — shunda har bir ariza
@@ -25,6 +29,7 @@ const SHEET_NAME = 'Leads';
 const META_PIXEL_ID = '1070793921183767'; // saytdagi CONFIG.META_PIXEL_ID bilan bir xil
 const GRAPH_VERSION = 'v23.0';
 const DUP_MINUTES = 30; // shu raqamdan 30 daqiqa ichida qayta kelgan ariza Telegram'ga yuborilmaydi
+const DESK_URL = 'https://desk.sofmetal.uz/api/v1/leads'; // SOF METAL CRM — arizani qabul qiluvchi manzil
 
 const COLUMNS = [
   ['id', 'Заявка'], ['created_tashkent', 'Время (Ташкент)'], ['name', 'Имя'], ['phone', 'Телефон'],
@@ -66,6 +71,9 @@ function doPost(e) {
       sendCapiLead(data); // xato bo‘lsa ham saytga ta'sir qilmaydi
     }
 
+    // CRM'ga nusxa — Telegram'dan keyin; CRM javob bermasa ham sayt va Telegram ishlayveradi
+    if (!isDup) notifyDesk(data);
+
     // Telegram ham, jadval ham ishlamasa — saytga xato qaytaramiz (mijoz telefon raqamini ko‘radi)
     if (!isDup && tg !== 'ok' && !saved) return json({ ok: false, error: 'delivery_failed' });
     return json({ ok: true, id: data.id });
@@ -85,7 +93,8 @@ function doGet() {
     tg_token: p.getProperty('TG_TOKEN') ? 'bor' : 'YO‘Q',
     tg_chat_id: p.getProperty('TG_CHAT_ID') ? 'bor' : 'YO‘Q',
     tg_topic: p.getProperty('TG_THREAD_ID') ? 'bor' : 'yo‘q (umumiy chat)',
-    meta_capi: p.getProperty('META_CAPI_TOKEN') ? 'bor' : 'yo‘q'
+    meta_capi: p.getProperty('META_CAPI_TOKEN') ? 'bor' : 'yo‘q',
+    desk: p.getProperty('DESK_TOKEN') ? 'bor' : 'yo‘q'
   });
 }
 
@@ -172,6 +181,45 @@ function tgCall(token, method, body) {
   } catch (err) {
     return { ok: false, description: String(err) };
   }
+}
+
+/* ============================ SOF METAL CRM (ixtiyoriy) ============================ */
+
+/**
+ * Arizani SOF METAL CRM'ga (desk) yuboradi. DESK_TOKEN bo‘lmasa — hech narsa qilmaydi.
+ * Xato bo‘lsa faqat log'ga yoziladi: sayt va Telegram'ga ta'sir qilmaydi.
+ * Bir xil ariza (bir xil `id`) qayta yuborilsa, CRM ikkinchi marta yaratmaydi.
+ */
+function notifyDesk(d) {
+  const token = PropertiesService.getScriptProperties().getProperty('DESK_TOKEN');
+  if (!token) return 'skip';
+  try {
+    const body = {};
+    ['id', 'created_tashkent', 'name', 'phone', 'contact_method', 'products', 'volume', 'timing', 'delivery',
+     'client_type', 'company', 'comment', 'calc', 'quick_form', 'lang', 'source', 'work_time',
+     'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid',
+     'fill_seconds', 'page', 'referrer'].forEach(k => { if (d[k] !== undefined && d[k] !== null && d[k] !== '') body[k] = d[k]; });
+    const r = UrlFetchApp.fetch(DESK_URL, {
+      method: 'post', contentType: 'application/json', payload: JSON.stringify(body),
+      headers: { Authorization: 'Bearer ' + token }, muteHttpExceptions: true
+    });
+    const code = r.getResponseCode();
+    if (code === 200 || code === 201) return 'ok';
+    console.warn('CRM: ' + code + ' ' + r.getContentText().slice(0, 300));
+    return 'error ' + code;
+  } catch (err) {
+    console.warn('CRM: ' + err);
+    return 'error';
+  }
+}
+
+/** Sinov: CRM'ga test ariza yuboradi (avval DESK_TOKEN qo‘ying). CRM'da «Сделки» → «Новые» da paydo bo‘ladi — keyin uni o‘chiring. */
+function testDesk() {
+  console.log('CRM: ' + notifyDesk({
+    id: 'SM-DESKTEST-' + Date.now(), name: 'Test', phone: '+998901112233', products: 'Арматура', volume: '5–20 тонн',
+    contact_method: 'Звонок', comment: 'Тестовая заявка — удалить', lang: 'RU', source: 'test',
+    created_tashkent: Utilities.formatDate(new Date(), 'Asia/Tashkent', 'dd.MM.yyyy HH:mm')
+  }));
 }
 
 /* ============================ META CONVERSIONS API (ixtiyoriy) ============================ */
